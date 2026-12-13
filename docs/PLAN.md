@@ -284,3 +284,16 @@ State {
 - [x] **F8** Gimnasio procedural, katas, Rosetta, mecanografía
 - [x] **F9** Verificación del contenido con toolchains, tests, prueba de humo
 - [x] **F10** README, CI y despliegue
+
+---
+
+## 13. Versión 1.1: teoría a fondo y preparación de entrevistas
+
+Petición: la teoría daba demasiado por sabido, y hacían falta ejercicios desde fáciles hasta casi imposibles para preparar entrevistas, incluidas las de empresas de alta tecnología.
+
+- [x] **Teoría en tarjetas**: cada lección se divide en 4–7 tarjetas (idea con analogía → cómo funciona → ejemplo con salida → errores comunes → en entrevistas → resumen). Bloques `out` con la salida real, avisos de error común y de entrevista, tablas y listas.
+- [x] **Teoría reescrita** en las 9 rutas originales (158 lecciones) sin asumir conocimientos previos, en `src/content/theory/*.md`.
+- [x] **Ejemplos de teoría verificados**: todo bloque de código seguido de su salida se ejecuta con el compilador real.
+- [x] **Ruta Entrevistas** (21 lecciones): método, complejidad y 15 patrones de algoritmos, diseño de estructuras, diseño de sistemas y entrevista conductual.
+- [x] **82 problemas con 5 niveles** (Fácil → Casi imposible), pistas progresivas, código de apoyo precargado (`ListNode`, `TreeNode`) y tests con entradas grandes que rechazan soluciones lentas.
+- [x] Tests de calidad: cada lección con ≥ 3 tarjetas; cada problema con pistas, tests y explicación.
