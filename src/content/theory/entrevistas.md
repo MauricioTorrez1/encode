@@ -641,3 +641,371 @@ Una lista ordenada que alguien «giró»: `[4, 5, 6, 7, 0, 1, 2]`. Al partirla p
 Para encontrar el mínimo: si `nums[medio] > nums[der]`, el punto de giro está a la derecha; si no, está en la izquierda (incluido el medio).
 
 ?> palabras clave: «ordenado», «rotado», «mínimo valor que…», «máximo valor tal que…», y restricciones como n ≤ 10⁹ que impiden recorrer todo.
+
+=== iv-linked ===
+
+## La idea: cadenas de nodos
+
+Una **lista enlazada** es una cadena de nodos; cada uno guarda un valor y una referencia al siguiente (`next`). La lista se maneja por su primer nodo: la **cabeza**.
+
+```text
+cabeza
+  ↓
+[1|•]──►[2|•]──►[3|•]──►None
+```
+
+En las entrevistas, la dificultad no es el algoritmo sino **no perder referencias**: si cambias un `next` sin haber guardado antes a dónde apuntaba, pierdes el resto de la lista.
+
+> Dibuja siempre las flechas en papel antes y después de cada cambio.
+
+---
+
+## Recorrer e invertir
+
+Para invertir, recorres la lista girando cada flecha. Necesitas tres referencias: el anterior, el actual y el siguiente (que guardas antes de girar).
+
+```python
+class ListNode:
+    def __init__(self, val, next=None):
+        self.val, self.next = val, next
+
+def invertir(cabeza):
+    anterior = None
+    actual = cabeza
+    while actual:
+        siguiente = actual.next   # 1. guarda el resto
+        actual.next = anterior    # 2. gira la flecha
+        anterior = actual         # 3. avanza
+        actual = siguiente
+    return anterior
+
+nodo = invertir(ListNode(1, ListNode(2, ListNode(3))))
+while nodo:
+    print(nodo.val, end=" ")
+    nodo = nodo.next
+```
+
+```out
+3 2 1
+```
+
+---
+
+## El nodo ficticio (*dummy*)
+
+Muchos problemas (fusionar listas, borrar nodos) tienen casos especiales cuando cambia la cabeza. El truco: crea un **nodo falso** delante de la cabeza. Así la cabeza real es un nodo «normal» más, y al final devuelves `dummy.next`.
+
+```text
+dummy ──► [1] ──► [2] ──► [3]
+```
+
+---
+
+## Punteros lento y rápido
+
+Dos punteros que avanzan a distinta velocidad resuelven varios problemas clásicos:
+
+- **Detectar un ciclo** (algoritmo de Floyd, «la liebre y la tortuga»): el rápido avanza 2, el lento 1. Si hay ciclo, el rápido acaba alcanzando al lento; si no, llega a `None`.
+- **Encontrar el medio**: cuando el rápido llega al final, el lento está en el medio.
+- **El n-ésimo desde el final**: adelanta un puntero n pasos y luego mueve los dos a la vez.
+
+```python
+class ListNode:
+    def __init__(self, val, next=None):
+        self.val, self.next = val, next
+
+def tiene_ciclo(cabeza):
+    lento = rapido = cabeza
+    while rapido and rapido.next:
+        lento = lento.next
+        rapido = rapido.next.next
+        if lento is rapido:
+            return True
+    return False
+
+a = ListNode(1, ListNode(2, ListNode(3)))
+a.next.next.next = a.next          # 3 vuelve a apuntar a 2
+print(tiene_ciclo(a))
+```
+
+```out
+True
+```
+
+?> los problemas de listas enlazadas casi siempre tienen solución O(n) de tiempo y O(1) de espacio; si usas una lista auxiliar, te pedirán que lo hagas sin ella.
+
+=== iv-tree ===
+
+## La idea: pensar en recursión
+
+Un árbol binario es un nodo con un **hijo izquierdo** y un **hijo derecho**, y cada hijo es, a su vez, un árbol. Por eso casi todos los problemas de árboles se resuelven igual:
+
+1. **Caso base**: el árbol vacío (`None`).
+2. **Pregunta** la respuesta a los dos subárboles (recursión).
+3. **Combina** esas respuestas con el nodo actual.
+
+```text
+        3
+       / \
+      9   20
+         /  \
+        15   7
+```
+
+> No intentes seguir mentalmente toda la recursión. Confía en que la llamada para el hijo devuelve lo correcto, y piensa solo en cómo combinar.
+
+---
+
+## Ejemplo: la profundidad
+
+La profundidad de un árbol es 1 (el nodo actual) más la profundidad del hijo más profundo:
+
+```python
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def profundidad(nodo):
+    if nodo is None:
+        return 0
+    return 1 + max(profundidad(nodo.left), profundidad(nodo.right))
+
+raiz = TreeNode(3, TreeNode(9), TreeNode(20, TreeNode(15), TreeNode(7)))
+print(profundidad(raiz))
+```
+
+```out
+3
+```
+
+---
+
+## DFS y BFS en árboles
+
+- **DFS** (recursión): preorden (nodo, izq, der), **inorden** (izq, nodo, der) y postorden (izq, der, nodo). El inorden de un **BST** sale ordenado.
+- **BFS** (por niveles): una **cola** con los nodos del nivel actual.
+
+```python
+from collections import deque
+
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def por_niveles(raiz):
+    if not raiz:
+        return []
+    res, cola = [], deque([raiz])
+    while cola:
+        nivel = []
+        for _ in range(len(cola)):    # solo los de este nivel
+            n = cola.popleft()
+            nivel.append(n.val)
+            if n.left: cola.append(n.left)
+            if n.right: cola.append(n.right)
+        res.append(nivel)
+    return res
+
+raiz = TreeNode(3, TreeNode(9), TreeNode(20, TreeNode(15), TreeNode(7)))
+print(por_niveles(raiz))
+```
+
+```out
+[[3], [9, 20], [15, 7]]
+```
+
+---
+
+## Pasar información hacia abajo
+
+A veces la recursión necesita **contexto** de los antepasados. Por ejemplo, para validar un BST no basta con comparar cada nodo con sus hijos: todo el subárbol izquierdo debe ser menor que el nodo. Se pasan **límites** hacia abajo:
+
+```text
+validar(nodo, mínimo, máximo)
+  izquierda → validar(left, mínimo, nodo.val)
+  derecha   → validar(right, nodo.val, máximo)
+```
+
+!> El error clásico: comprobar solo `left.val < nodo.val < right.val`. Un nieto puede romper la regla aunque cada padre e hijo la cumplan.
+
+?> en árboles, di siempre la complejidad: O(n) de tiempo (visitas cada nodo) y O(h) de espacio por la pila de recursión, donde h es la altura.
+
+=== iv-heap ===
+
+## La idea: siempre a mano el más pequeño
+
+Un **heap** (montículo) es una estructura que te da el elemento **más pequeño** en O(1) y permite insertar y sacar en **O(log n)**. Es la implementación de una **cola de prioridad**: como la sala de urgencias, donde se atiende primero al más grave, no al que llegó antes.
+
+En Python se usa el módulo `heapq` sobre una lista normal:
+
+```python
+import heapq
+
+h = []
+for x in [5, 1, 8, 3]:
+    heapq.heappush(h, x)
+print(h[0])              # el mínimo
+print(heapq.heappop(h))  # sácalo
+print(heapq.heappop(h))
+```
+
+```out
+1
+1
+3
+```
+
+> `heapq` es un heap **mínimo**. Para un heap máximo, guarda los números en negativo.
+
+---
+
+## Patrón: los k mayores
+
+Para quedarte con los k mayores de un millón de números no hace falta ordenarlos todos (O(n log n)). Mantén un heap mínimo de tamaño k: si llega uno mayor que el mínimo del heap, sustituyes.
+
+```python
+import heapq
+
+def k_mayores(nums, k):
+    h = []
+    for x in nums:
+        heapq.heappush(h, x)
+        if len(h) > k:
+            heapq.heappop(h)     # expulsa el más pequeño
+    return sorted(h, reverse=True)
+
+print(k_mayores([3, 1, 5, 12, 2, 11], 3))
+```
+
+```out
+[12, 11, 5]
+```
+
+Coste: O(n log k), mucho mejor que ordenar todo cuando k es pequeño.
+
+---
+
+## Patrón: mezclar listas ordenadas
+
+Para fusionar k listas ordenadas, mete en el heap el primer elemento de cada lista. Sacas el menor, y metes el siguiente de su misma lista. El heap siempre tiene como mucho k elementos.
+
+```python
+import heapq
+
+listas = [[1, 4, 7], [2, 5], [3, 6, 9]]
+print(list(heapq.merge(*listas)))
+```
+
+```out
+[1, 2, 3, 4, 5, 6, 7, 9]
+```
+
+?> pistas para usar un heap: «los k mayores/menores/más cercanos/más frecuentes», «la mediana de un flujo de datos», «procesar siempre lo más urgente», «fusionar k cosas ordenadas».
+
+=== iv-graph ===
+
+## La idea: todo puede ser un grafo
+
+Muchos problemas son grafos disfrazados: una cuadrícula (cada celda conectada con sus vecinas), cursos con prerrequisitos, palabras que difieren en una letra, ciudades y vuelos.
+
+Antes de programar, pregúntate:
+
+1. ¿Qué son los **nodos**?
+2. ¿Qué son las **aristas** (conexiones)?
+3. ¿Busco **recorrer todo**, el **camino más corto** o un **orden**?
+
+---
+
+## Cuadrículas: contar islas
+
+En una cuadrícula de tierra (`"1"`) y agua (`"0"`), cada celda es un nodo conectado con arriba, abajo, izquierda y derecha. Una **isla** es un grupo conectado de tierra.
+
+Recorre la cuadrícula; cada vez que encuentres tierra no visitada, has encontrado una isla nueva: explórala entera (DFS o BFS) marcando sus celdas como visitadas.
+
+```python
+def contar_islas(mapa):
+    filas, cols = len(mapa), len(mapa[0])
+    vistos = set()
+    def explorar(f, c):
+        pila = [(f, c)]
+        while pila:
+            f, c = pila.pop()
+            if (f, c) in vistos or not (0 <= f < filas and 0 <= c < cols) or mapa[f][c] == "0":
+                continue
+            vistos.add((f, c))
+            pila += [(f + 1, c), (f - 1, c), (f, c + 1), (f, c - 1)]
+    islas = 0
+    for f in range(filas):
+        for c in range(cols):
+            if mapa[f][c] == "1" and (f, c) not in vistos:
+                islas += 1
+                explorar(f, c)
+    return islas
+
+print(contar_islas(["110", "010", "001"]))
+```
+
+```out
+2
+```
+
+---
+
+## Camino más corto: BFS
+
+En un grafo **sin pesos**, BFS visita los nodos por distancia: primero los que están a 1 paso, luego a 2… El primer momento en que llegas al destino es el camino más corto.
+
+```text
+cola ← (inicio, 0)
+mientras la cola no esté vacía:
+    nodo, distancia ← sacar
+    si nodo es el destino: devuelve distancia
+    para cada vecino no visitado:
+        marcar visitado; meter (vecino, distancia + 1)
+```
+
+!> Marca los nodos como visitados **al meterlos** en la cola, no al sacarlos; si no, el mismo nodo puede entrar muchas veces.
+
+> Si las aristas tienen pesos distintos (kilómetros, minutos), BFS no basta: se usa **Dijkstra**, que es BFS con un heap.
+
+---
+
+## Orden con dependencias: ordenación topológica
+
+«Para hacer el curso B necesitas el A». Es un grafo **dirigido**. Un orden válido existe si **no hay ciclos**.
+
+Algoritmo de **Kahn**:
+
+1. Cuenta cuántos prerrequisitos tiene cada nodo (**grado de entrada**).
+2. Mete en una cola los que tienen 0.
+3. Saca uno, añádelo al orden y resta 1 a quienes dependían de él; si alguno llega a 0, a la cola.
+4. Si al final no salieron todos, hay un ciclo.
+
+```python
+from collections import deque
+
+def orden(n, prereqs):
+    hijos = [[] for _ in range(n)]
+    grado = [0] * n
+    for curso, previo in prereqs:
+        hijos[previo].append(curso)
+        grado[curso] += 1
+    cola = deque(i for i in range(n) if grado[i] == 0)
+    res = []
+    while cola:
+        x = cola.popleft()
+        res.append(x)
+        for h in hijos[x]:
+            grado[h] -= 1
+            if grado[h] == 0:
+                cola.append(h)
+    return res if len(res) == n else []
+
+print(orden(4, [(1, 0), (2, 0), (3, 1), (3, 2)]))
+```
+
+```out
+[0, 1, 2, 3]
+```
+
+?> pistas: «islas», «regiones», «conectados» → DFS/BFS; «mínimo número de pasos» → BFS; «prerrequisitos», «orden de compilación», «dependencias» → ordenación topológica.
