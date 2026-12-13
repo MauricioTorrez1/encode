@@ -2,7 +2,7 @@
 // `track()` asigna ids estables (`<lessonId>#<n>`) y el lenguaje por defecto de la ruta.
 import type { GitSim } from '../git/engine'
 import type {
-  AskEx, BugEx, CodeEx, Ex, FillEx, GitEx, Lang, Lesson, Level, ListenEx, MatchEx, McEx, NumEx,
+  AskEx, BugEx, CodeEx, Difficulty, Ex, FillEx, GitEx, Lang, Lesson, Level, ListenEx, MatchEx, McEx, NumEx,
   OrderEx, ParsonsEx, PredictEx, Track, Unit, WordsEx,
 } from './types'
 
@@ -67,6 +67,13 @@ export const code = (
   ...(typeof check === 'string' ? { out: dedent(check) } : { tests: check }),
 })
 
+/** Problema de entrevista: código Python con tests, nivel de 1 a 5 y pistas progresivas. */
+export const problem = (p: {
+  q: string; level: Difficulty; starter: string; solution: string; tests: [string, string][]; hints: string[]; why: string; prelude?: string
+}): Draft<CodeEx> => ({
+  t: 'code', q: p.q, level: p.level, starter: dedent(p.starter), solution: dedent(p.solution), tests: p.tests, hints: p.hints, why: p.why, lang: 'python', prelude: p.prelude ? dedent(p.prelude) : undefined,
+})
+
 export const git = (
   q: string, setup: string[], solution: string[], check: (g: GitSim) => boolean, hint?: string, why?: string,
 ): Draft<GitEx> => ({ t: 'git', q, setup, solution, check, hint, why })
@@ -104,4 +111,22 @@ export function track(id: string, lang: Lang | undefined, units: UnitDraft[]): T
       })),
     })),
   }
+}
+
+/**
+ * Sustituye la teoría de las lecciones por la de un archivo Markdown con secciones `=== id-de-lección ===`.
+ * Así la teoría larga se escribe como Markdown normal, sin escapar comillas invertidas.
+ */
+export function withTheory(t: Track, md: string): Track {
+  const sections = new Map<string, string>()
+  const parts = md.split(/^=== ([\w-]+) ===\s*$/m)
+  for (let i = 1; i < parts.length; i += 2) sections.set(parts[i], parts[i + 1].trim())
+  for (const id of sections.keys()) {
+    if (!t.units.some((u) => u.lessons.some((l) => l.id === id))) throw new Error(`Teoría para una lección inexistente: ${id}`)
+  }
+  for (const u of t.units) for (const l of u.lessons) {
+    const th = sections.get(l.id)
+    if (th) l.theory = th
+  }
+  return t
 }

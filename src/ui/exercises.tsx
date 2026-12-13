@@ -71,7 +71,7 @@ function Predict({ ex, answer, setAnswer, checked }: ExProps<PredictEx>) {
   return (
     <>
       <CodeBlock code={ex.code} lang={ex.lang} />
-      <label className="field-label">Salida{rows > 1 ? ` (${rows} líneas)` : ''}</label>
+      <label className="field-label">Output{rows > 1 ? ` (${rows} líneas)` : ''}</label>
       {rows > 1 ? (
         <textarea className="input mono" rows={rows} value={value} disabled={checked} onChange={(e) => setAnswer(e.target.value || null)} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Escribe la salida exacta, línea por línea" />
       ) : (
@@ -239,6 +239,8 @@ function CodeLab({ ex, checked, submit }: ExProps<CodeEx>) {
   const [src, setSrc] = useState(ex.starter)
   const [run, setRun] = useState<RunState>({ kind: 'idle' })
   const [reveal, setReveal] = useState(false)
+  const [hintsShown, setHintsShown] = useState(0)
+  const hints = ex.hints ?? []
   const isPy = ex.lang === 'python'
   useEffect(() => { if (isPy) warmPython() }, [isPy])
 
@@ -246,7 +248,7 @@ function CodeLab({ ex, checked, submit }: ExProps<CodeEx>) {
     setRun({ kind: 'running', note: isPy ? 'Ejecutando Python en tu navegador…' : 'Compilando en el playground…' })
     if (isPy) {
       let res: PyResult
-      try { res = await runPython(src, ex.tests ?? []) } catch (e) { res = { stdout: '', tests: [], error: (e as Error).message } }
+      try { res = await runPython(src, ex.tests ?? [], ex.prelude ?? '') } catch (e) { res = { stdout: '', tests: [], error: (e as Error).message } }
       const pass = !res.error && (ex.tests ? res.tests.every((t) => t.ok) : normOut(res.stdout) === normOut(ex.out ?? ''))
       setRun({ kind: 'py', res, pass })
       if (pass) { sfx.ok(); submit(true) } else sfx.bad()
@@ -261,13 +263,27 @@ function CodeLab({ ex, checked, submit }: ExProps<CodeEx>) {
 
   return (
     <div className="lab">
+      {ex.prelude && (
+        <details className="prelude">
+          <summary>Helpers ya cargados (puedes usarlos)</summary>
+          <CodeBlock code={ex.prelude} lang={ex.lang} />
+        </details>
+      )}
       <Editor value={src} onChange={setSrc} lang={ex.lang} disabled={checked} />
-      {ex.out !== undefined && <div className="lab-expect"><span className="field-label">Salida esperada</span><pre className="code out">{ex.out}</pre></div>}
+      {ex.out !== undefined && <div className="lab-expect"><span className="field-label">Output esperado</span><pre className="code out">{ex.out}</pre></div>}
       {!checked && (
-        <div className="row gap">
+        <div className="row gap wrap">
           <Key onClick={execute} disabled={run.kind === 'running'}><Icon name="play" size={18} fill /> {run.kind === 'running' ? 'Ejecutando…' : 'Ejecutar'}</Key>
+          {hintsShown < hints.length && <Key variant="ghost" onClick={() => setHintsShown(hintsShown + 1)}><Icon name="bulb" size={18} /> Pista {hintsShown + 1}/{hints.length}</Key>}
           <Key variant="ghost" onClick={() => setSrc(ex.starter)}><Icon name="redo" size={18} /> Reiniciar</Key>
-          {!reveal && <Key variant="ghost" onClick={() => setReveal(true)}><Icon name="eye" size={18} /> Ver solución</Key>}
+          {!reveal && (hintsShown >= hints.length || run.kind !== 'idle') && <Key variant="ghost" onClick={() => setReveal(true)}><Icon name="eye" size={18} /> Ver solución</Key>}
+        </div>
+      )}
+      {hintsShown > 0 && (
+        <div className="hint-box">
+          {hints.slice(0, hintsShown).map((h, i) => (
+            <div key={i} className="hint-item"><Icon name="bulb" size={18} /><p><span className="hint-n">PISTA {i + 1} · </span>{inline(h)}</p></div>
+          ))}
         </div>
       )}
       {run.kind === 'running' && <p className="hint">{run.note}</p>}
@@ -292,7 +308,7 @@ function CodeLab({ ex, checked, submit }: ExProps<CodeEx>) {
           {!run.pass && !run.stderr && <p className="hint">La salida no coincide con la esperada.</p>}
         </div>
       )}
-      {run.kind === 'offline' && <p className="hint">No se pudo contactar con el compilador en línea. Compara tu código con la solución y evalúate con honestidad.</p>}
+      {run.kind === 'offline' && <p className="hint">No se pudo contactar con el playground online. Compara tu código con la solución y evalúate con honestidad.</p>}
       {reveal && !checked && (
         <div className="lab-sol">
           <span className="field-label">Solución modelo</span>

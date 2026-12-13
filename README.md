@@ -17,8 +17,13 @@
 | **Redes** | OSI, IP y subredes, DNS, TCP, HTTP/3, TLS, NAT, VLAN, redes en la nube, tiempo real |
 | **Diseño de sistemas** | Estimaciones, caché, sharding, CAP, colas, APIs, microservicios, observabilidad y dos casos completos |
 | **Inglés** | A1 → C1 centrado en el trabajo técnico: standups, code reviews, emails, entrevistas |
+| **Entrevistas** | El método para entrevistas técnicas y los patrones de algoritmos (hashing, dos punteros, ventana deslizante, pilas, búsqueda binaria, listas, árboles, heaps, grafos, backtracking, programación dinámica, greedy, bits, tries, union-find), diseño de sistemas y entrevista conductual. **82 problemas de Fácil a Casi imposible** con pistas progresivas y tests reales |
 
-Cada ruta se organiza en **unidades por nivel** (Básico → Intermedio → Avanzado → Experto) con **lecciones de 3–6 minutos** y un **jefe** al final de cada unidad (80 % para aprobar, también sirve para saltar la unidad).
+Cada ruta se organiza en **unidades por nivel** (Básico → Intermedio → Avanzado → Experto) y un **jefe** al final de cada unidad (80 % para aprobar, también sirve para saltar la unidad).
+
+**La teoría no da nada por sabido.** Cada lección se explica en **tarjetas** que se recorren paso a paso: la idea con una analogía cotidiana, cómo funciona por dentro, ejemplos de código con su **salida real**, los errores más comunes, qué te preguntarán en una entrevista y un resumen. En total, 179 lecciones y más de 800 tarjetas.
+
+**Problemas de entrevista con 5 niveles**: Fácil, Media, Difícil, Experto y Casi imposible (los temidos *hard* de las empresas top: mediana de dos arrays, agua atrapada, expresiones regulares, orden alienígena…). Cada uno trae pistas que se revelan de una en una, tests que se ejecutan en tu navegador (algunos con entradas grandes que rechazan soluciones lentas) y la explicación de la complejidad.
 
 ### Entrenamiento diario
 
@@ -53,42 +58,75 @@ Requiere Node 22+. `npm run dev` y `npm run build` copian el runtime de Pyodide 
 npm run verify:content
 ```
 
-Ejecuta **cada snippet** de `predict`, `fill`, `parsons`, `code`, Rosetta y katas con `python3`, `java` (21+), `go` y `rustc`, y comprueba que la salida coincide con la declarada. Ningún ejercicio de código llega a producción sin pasar.
+Ejecuta **cada snippet** de `predict`, `fill`, `parsons`, `code`, Rosetta, katas, problemas de entrevista y **los ejemplos de la teoría** (más de 800) con `python3`, `java` (21+), `go` y `rustc`, y comprueba que la salida coincide con la declarada. Ningún ejemplo de código llega a producción sin pasar.
 
-### Prueba de humo en navegador
+### Smoke test en navegador
 
 ```bash
 npm run build && npx vite preview --port 4173 &
 node scripts/smoke.mjs          # SHOTS=dir para guardar capturas
 ```
 
-Recorre onboarding, lecciones, Pyodide (incluido un bucle infinito), el simulador de git, gimnasio, pantallas y persistencia. Necesita Playwright (`NODE_PATH` global o `npm i -D playwright`).
+Recorre onboarding, lecciones, Pyodide (incluido un loop infinito), el simulador de git, gimnasio, pantallas y persistencia. Necesita Playwright (`NODE_PATH` global o `npm i -D playwright`).
 
 ## Estructura
 
 ```
-src/content/    DSL, tipos, rutas (tracks/*.ts), katas y Rosetta
+src/content/    DSL, tipos, rutas (tracks/*.ts), teoría (theory/*.md), katas y Rosetta
 src/engine/     Lógica pura y testeada: store, xp, racha, SRS, misiones, logros, sesiones, gimnasio
 src/git/        Simulador de git (motor) + terminal y grafo
 src/runners/    Python (Pyodide en un Worker), Go/Rust/Java (playgrounds en línea) y envoltorios de snippets
 src/screens/    Pantallas · src/ui/ componentes y los 13 tipos de ejercicio
-scripts/        Copia de Pyodide, verificación de contenido, prueba de humo
+scripts/        Copia de Pyodide, verificación de contenido, smoke test
 ```
 
 ## Añadir contenido
 
-Las lecciones se escriben con un DSL compacto (`src/content/dsl.ts`):
+**Vocabulario**: escribe como se habla en un equipo de desarrollo: *stack*, *heap*, *queue*, *branch*, *merge*, *request*, *header*, *deploy*, *debuggear*, *thread*, *lock*, *loop*, *edge cases*, *two pointers*… La primera vez que aparece un término puede llevar la glosa en español entre paréntesis («Stack (pila)»). `python3 scripts/jargon.py` aplica esta convención a la teoría y a los ejercicios sin tocar el código; la ruta de Inglés queda fuera porque sus traducciones son parte del ejercicio.
+
+**Teoría** — en `src/content/theory/<ruta>.md`, una sección por lección:
+
+````md
+=== py-vars ===
+
+## La idea: etiquetas con nombre
+
+Explicación con una analogía…
+
+---
+
+## Cómo funciona
+
+```
+edad = 30
+print(edad + 1)
+```
+
+```out
+31
+```
+
+!> Error común: …
+
+?> En una entrevista: …
+````
+
+- `---` separa tarjetas; `## Título` da nombre a cada una.
+- Un bloque de código seguido de un bloque ```` ```out ```` se **ejecuta y se verifica**.
+- `> ` idea clave, `!> ` error común, `?> ` consejo de entrevista; tablas Markdown y listas numeradas.
+
+**Ejercicios** — en `src/content/tracks/*.ts` con un DSL compacto (`src/content/dsl.ts`):
 
 ```ts
-lesson('py-vars', 'Variables y tipos', `teoría en markdown ligero…`, [
+lesson('py-vars', 'Variables y tipos', '', [
   predict(`print(7 // 2)`, '3', 'Explicación mostrada tras responder'),
   mc('¿Qué tipo tiene 10 / 2?', ['float', 'int', 'str'], 'La PRIMERA opción es la correcta; se barajan al mostrar'),
   fill(`x = ___ + 1`, ['41'], 'Los huecos son ___; usa ~~ para alternativas', '42'),
-  code('Escribe doble(n)', `def doble(n):\n    pass`, `def doble(n):\n    return n * 2`, [['doble(4)', '8']]),
+  problem({ q: '…', level: 3, starter, solution, tests: [['f(2)', '4']], hints: ['…', '…'], why: '…' }),
 ])
 ```
 
-Tipos: `mc`, `tf`, `predict`, `fill`, `gap`, `parsons`, `bug`, `match`, `order`, `ask`, `num`, `code`, `git`, `words`, `listen`. Tras editar, ejecuta `npm test` (estructura, retos de git y corrector) y `npm run verify:content` (compiladores reales).
+Tipos: `mc`, `tf`, `predict`, `fill`, `gap`, `parsons`, `bug`, `match`, `order`, `ask`, `num`, `code`, `problem`, `git`, `words`, `listen`. Tras editar, ejecuta `npm test` (estructura, calidad pedagógica, retos de git y corrector) y `npm run verify:content` (compiladores reales).
 
 ## Ejecución de código
 

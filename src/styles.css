@@ -123,7 +123,30 @@ textarea.input { resize: vertical; line-height: 1.5; }
 .md-table th, .md-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
 .md-table th { background: var(--surface2); font: 600 0.74rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
 .md-table tr:last-child td { border-bottom: 0; }
-.md-note { display: flex; gap: 10px; background: var(--brand-soft); border-radius: 12px; padding: 12px 14px; color: var(--text); font-size: 0.96rem; }
+.md-ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+.md-ol li::marker { color: var(--brand-text); font-family: var(--mono); font-weight: 700; }
+.code.prose { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.86rem; }
+.md-out { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: -6px; }
+.md-out-l { display: block; font: 700 0.66rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--surface2); padding: 7px 14px; }
+.md-out pre { margin: 0; padding: 10px 14px; font: 500 0.88rem/1.55 var(--mono); white-space: pre-wrap; color: var(--ok); background: var(--bg2); }
+.md-warn { background: var(--bad-soft) !important; } .md-warn svg { color: var(--bad) !important; }
+.md-job { background: color-mix(in oklab, var(--xp) 14%, var(--surface)) !important; } .md-job svg { color: var(--xp) !important; }
+.md-note-l { font-weight: 700; }
+.theory-sec + .theory-sec { border-top: 1px dashed var(--line2); padding-top: 18px; margin-top: 18px; }
+.theory-h { font-size: 1.15rem; margin-bottom: 12px; color: var(--brand-text); }
+.linkbtn { font: 600 0.82rem/1 var(--font); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
+.linkbtn:hover { color: var(--text); }
+.pages-dots { display: flex; gap: 6px; } .pages-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--line2); transition: all 0.2s; }
+.pages-dots span.on { width: 22px; background: var(--brand); } .pages-dots span.seen { background: color-mix(in oklab, var(--brand) 45%, var(--line2)); }
+.page-h { font-size: 1.45rem; line-height: 1.2; margin-top: -4px; }
+.prelude { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+.prelude summary { cursor: pointer; font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+.prelude .code { margin-top: 10px; font-size: 0.8rem; }
+.hint-box { display: flex; flex-direction: column; gap: 8px; }
+.hint-item { display: flex; gap: 10px; background: color-mix(in oklab, var(--gold) 12%, var(--surface)); border-radius: 12px; padding: 11px 14px; font-size: 0.95rem; animation: rise 0.2s; }
+.hint-item svg { color: var(--gold); margin-top: 3px; } .hint-n { font: 700 0.72rem/1.6 var(--mono); color: var(--gold); white-space: nowrap; }
+.lvl-4 { color: #ff8fd0; background: color-mix(in oklab, #ff8fd0 16%, transparent); } .lvl-5 { color: #fff; background: linear-gradient(90deg, #ff6676, #b79bff); }
+.md-note { gap: 10px; background: var(--brand-soft); border-radius: 12px; padding: 12px 14px; color: var(--text); font-size: 0.96rem; }
 .md-note svg { color: var(--brand-text); margin-top: 3px; }
 
 /* ── Tecla de ruta ── */
@@ -308,7 +331,8 @@ textarea.input { resize: vertical; line-height: 1.5; }
 .lab, .gitlab { display: flex; flex-direction: column; gap: 12px; }
 .lab-expect, .lab-sol, .lab-out { display: flex; flex-direction: column; gap: 8px; }
 .test { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.86rem; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
-.test code { font-size: 0.84rem; } .test span { color: var(--muted); }
+.test code { font-size: 0.84rem; overflow-wrap: anywhere; word-break: break-word; white-space: pre-wrap; min-width: 0; }
+.test > span { min-width: 0; overflow-wrap: anywhere; } .test span { color: var(--muted); }
 .test.ok { border-color: var(--ok-edge); } .test.ok svg { color: var(--ok); } .test.bad { border-color: var(--bad-edge); } .test.bad svg { color: var(--bad); }
 .words { display: flex; flex-direction: column; gap: 18px; }
 .words-slot { min-height: 62px; border-bottom: 2px solid var(--line2); display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; align-content: flex-start; }

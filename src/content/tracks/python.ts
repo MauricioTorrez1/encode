@@ -1,23 +1,9 @@
-import { ask, bug, code, fill, lesson, match, mc, order, parsons, predict, tf, track, unit } from '../dsl'
+import theory from '../theory/python.md?raw'
+import { ask, bug, code, fill, lesson, match, mc, order, parsons, predict, tf, track, unit, withTheory } from '../dsl'
 
-export default track('python', 'python', [
-  unit('py1', 'Primeros pasos', 'basico', 'Variables, texto, decisiones, bucles y funciones: el vocabulario mínimo para escribir programas.', [
-    lesson('py-vars', 'Variables y tipos', `
-      Una **variable** es un nombre que apunta a un valor. Python deduce el tipo solo:
-
-      \`\`\`
-      edad = 30          # int
-      precio = 9.99      # float
-      nombre = "Ada"     # str
-      activo = True      # bool
-      print(type(edad))  # <class 'int'>
-      \`\`\`
-
-      - \`/\` siempre devuelve \`float\`; \`//\` es división entera; \`%\` es el resto; \`**\` es potencia.
-      - Convierte entre tipos con \`int()\`, \`float()\`, \`str()\`.
-
-      > Python es de tipado dinámico pero fuerte: \`"3" + 4\` es un error, no \`7\` ni \`"34"\`.
-    `, [
+export default withTheory(track('python', 'python', [
+  unit('py1', 'Primeros pasos', 'basico', 'Variables, texto, decisiones, loops y funciones: el vocabulario mínimo para escribir programas.', [
+    lesson('py-vars', 'Variables y tipos', '', [
       predict(`
         a = 7
         b = 2
@@ -44,21 +30,7 @@ export default track('python', 'python', [
       predict(`print(2 ** 10)`, '1024', '`**` es el operador de potencia.'),
     ]),
 
-    lesson('py-str', 'Strings', `
-      Los strings son secuencias **inmutables** de caracteres. Los **f-strings** insertan valores:
-
-      \`\`\`
-      lang = "Python"
-      print(f"Hola, {lang}!")        # Hola, Python!
-      print(lang[0], lang[-1])       # P n
-      print(lang[0:3])               # Pyt
-      print(lang.upper(), len(lang)) # PYTHON 6
-      \`\`\`
-
-      - Los índices empiezan en 0; los negativos cuentan desde el final.
-      - El slice \`s[a:b]\` incluye \`a\` y excluye \`b\`.
-      - Métodos útiles: \`.lower()\`, \`.strip()\`, \`.split()\`, \`.replace()\`, \`"-".join(lista)\`.
-    `, [
+    lesson('py-str', 'Strings', '', [
       predict(`
         s = "encode"
         print(s[0], s[-1], s[1:4])`, 'e e nco', 'Índice 0 → "e", índice -1 → "e", slice 1:4 → "nco".'),
@@ -83,23 +55,7 @@ export default track('python', 'python', [
         [['iniciales("ada lovelace")', '"AL"'], ['iniciales("grace brewster hopper")', '"GBH"'], ['iniciales("linus")', '"L"']]),
     ]),
 
-    lesson('py-cond', 'Condicionales', `
-      \`if\`, \`elif\` y \`else\` ejecutan bloques según una condición. La **sangría** (4 espacios) define el bloque:
-
-      \`\`\`
-      nota = 7
-      if nota >= 9:
-          print("sobresaliente")
-      elif nota >= 5:
-          print("aprobado")
-      else:
-          print("suspenso")
-      \`\`\`
-
-      - Comparadores: \`==\`, \`!=\`, \`<\`, \`<=\`, \`>\`, \`>=\`. Lógicos: \`and\`, \`or\`, \`not\`.
-      - Valores **falsy**: \`0\`, \`""\`, \`[]\`, \`{}\`, \`None\`, \`False\`. Todo lo demás es truthy.
-      - Expresión condicional: \`x = a if condicion else b\`.
-    `, [
+    lesson('py-cond', 'Condicionales', '', [
       predict(`
         n = 15
         if n % 3 == 0 and n % 5 == 0:
@@ -133,25 +89,7 @@ export default track('python', 'python', [
             print("frio")`, undefined, 'calor'),
     ]),
 
-    lesson('py-loops', 'Bucles', `
-      \`for\` recorre cualquier iterable; \`while\` repite mientras se cumpla una condición.
-
-      \`\`\`
-      for i in range(3):        # 0, 1, 2
-          print(i)
-
-      for letra in "git":       # recorre caracteres
-          print(letra)
-
-      n = 3
-      while n > 0:
-          n -= 1
-      \`\`\`
-
-      - \`range(inicio, fin, paso)\` excluye \`fin\`.
-      - \`break\` sale del bucle; \`continue\` salta a la siguiente vuelta.
-      - \`enumerate(lista)\` da índice y valor; \`zip(a, b)\` recorre dos listas a la vez.
-    `, [
+    lesson('py-loops', 'Loops', '', [
       predict(`
         total = 0
         for i in range(1, 5):
@@ -184,7 +122,7 @@ export default track('python', 'python', [
         while n > 0:
             print(n)
             n += 1
-        print("fin")`, 4, 'El contador debe decrecer (`n -= 1`). Con `n += 1` la condición nunca deja de cumplirse: bucle infinito.'),
+        print("fin")`, 4, 'El contador debe decrecer (`n -= 1`). Con `n += 1` la condición nunca deja de cumplirse: loop infinito.'),
       mc('¿Cuántas veces se ejecuta el cuerpo de `for i in range(2, 8, 2)`?', ['3', '4', '6', '2'], 'Produce 2, 4 y 6: tres valores.'),
       code('Escribe `cuenta_atras(n)`: devuelve una lista desde n hasta 1. `cuenta_atras(3)` → `[3, 2, 1]`.', `
         def cuenta_atras(n):
@@ -194,23 +132,7 @@ export default track('python', 'python', [
         [['cuenta_atras(3)', '[3, 2, 1]'], ['cuenta_atras(1)', '[1]'], ['cuenta_atras(0)', '[]']]),
     ]),
 
-    lesson('py-func', 'Funciones', `
-      Una función empaqueta lógica con nombre. \`def\` la define; \`return\` devuelve el resultado.
-
-      \`\`\`
-      def saludar(nombre, saludo="Hola"):
-          return f"{saludo}, {nombre}"
-
-      saludar("Ada")                  # 'Hola, Ada'
-      saludar("Ada", saludo="Hey")    # argumento por nombre
-      \`\`\`
-
-      - Sin \`return\`, la función devuelve \`None\`.
-      - \`*args\` recoge argumentos posicionales extra en una tupla; \`**kwargs\`, los nombrados en un dict.
-      - Las variables creadas dentro son **locales**.
-
-      > Nunca uses un valor mutable (\`[]\`, \`{}\`) como argumento por defecto: se comparte entre llamadas.
-    `, [
+    lesson('py-func', 'Funciones', '', [
       predict(`
         def doble(n):
             return n * 2
@@ -254,21 +176,7 @@ export default track('python', 'python', [
   ]),
 
   unit('py2', 'Estructuras de datos', 'basico', 'Listas, diccionarios, sets y tuplas: dónde guardar los datos y cómo recorrerlos.', [
-    lesson('py-list', 'Listas y slicing', `
-      Una lista es una secuencia **mutable** y ordenada.
-
-      \`\`\`
-      nums = [3, 1, 2]
-      nums.append(4)        # [3, 1, 2, 4]
-      nums.sort()           # [1, 2, 3, 4] (in situ)
-      nums[1:3]             # [2, 3]
-      nums[::-1]            # copia invertida
-      \`\`\`
-
-      - \`.append(x)\`, \`.pop()\`, \`.insert(i, x)\`, \`.remove(x)\`, \`x in lista\`.
-      - \`sorted(lista)\` devuelve una lista **nueva**; \`lista.sort()\` ordena la original y devuelve \`None\`.
-      - \`b = a\` no copia: ambos nombres apuntan a la misma lista. Copia con \`a.copy()\` o \`a[:]\`.
-    `, [
+    lesson('py-list', 'Listas y slicing', '', [
       predict(`
         nums = [1, 2, 3, 4, 5]
         print(nums[1:4])
@@ -299,23 +207,7 @@ export default track('python', 'python', [
         [['segundo_mayor([1, 5, 3])', '3'], ['segundo_mayor([4, 4, 2])', '2'], ['segundo_mayor([10, 9, 10, 8])', '9']]),
     ]),
 
-    lesson('py-dict', 'Diccionarios y sets', `
-      Un **dict** asocia claves con valores; un **set** guarda elementos únicos. Ambos buscan en O(1).
-
-      \`\`\`
-      user = {"nombre": "Ada", "edad": 36}
-      user["rol"] = "admin"          # añadir o modificar
-      user.get("email", "sin email") # sin KeyError
-      for clave, valor in user.items():
-          print(clave, valor)
-
-      vistos = {1, 2, 2, 3}          # {1, 2, 3}
-      \`\`\`
-
-      - \`d[clave]\` lanza \`KeyError\` si no existe; \`d.get(clave)\` devuelve \`None\`.
-      - Operaciones de set: \`a | b\` (unión), \`a & b\` (intersección), \`a - b\` (diferencia).
-      - Los dicts conservan el orden de inserción.
-    `, [
+    lesson('py-dict', 'Diccionarios y sets', '', [
       predict(`
         stock = {"manzana": 3}
         stock["pera"] = 5
@@ -352,21 +244,7 @@ export default track('python', 'python', [
         [['contar(["a", "b", "a"])', '{"a": 2, "b": 1}'], ['contar([])', '{}']]),
     ]),
 
-    lesson('py-tuple', 'Tuplas y desempaquetado', `
-      Una **tupla** es una secuencia inmutable. Sirve para agrupar valores y para devolver varios.
-
-      \`\`\`
-      punto = (3, 4)
-      x, y = punto               # desempaquetado
-      a, b = b, a                # intercambio sin variable temporal
-      primero, *resto = [1, 2, 3, 4]   # resto = [2, 3, 4]
-
-      def min_max(nums):
-          return min(nums), max(nums)   # devuelve una tupla
-      \`\`\`
-
-      Al ser inmutables y *hashables*, las tuplas pueden ser claves de un dict o elementos de un set.
-    `, [
+    lesson('py-tuple', 'Tuplas y desempaquetado', '', [
       predict(`
         a, b = 1, 2
         a, b = b, a
@@ -396,20 +274,7 @@ export default track('python', 'python', [
         bb`),
     ]),
 
-    lesson('py-comp', 'Comprehensions', `
-      Una **comprehension** construye una colección en una sola expresión legible:
-
-      \`\`\`
-      cuadrados = [n * n for n in range(5)]             # [0, 1, 4, 9, 16]
-      pares = [n for n in range(10) if n % 2 == 0]      # con filtro
-      longitudes = {p: len(p) for p in ["go", "rust"]}  # dict
-      unicos = {c.lower() for c in "AaBb"}              # set
-      \`\`\`
-
-      Estructura: \`[expresión for elemento in iterable if condición]\`.
-
-      > Si necesitas varias líneas o efectos secundarios, usa un bucle normal: gana la legibilidad.
-    `, [
+    lesson('py-comp', 'Comprehensions', '', [
       predict(`print([n * 2 for n in range(4)])`, '[0, 2, 4, 6]'),
       predict(`
         palabras = ["git", "python", "go"]
@@ -435,26 +300,7 @@ export default track('python', 'python', [
   ]),
 
   unit('py3', 'Python real', 'intermedio', 'Errores, archivos, módulos y clases: lo que separa un script de un programa.', [
-    lesson('py-err', 'Excepciones', `
-      Cuando algo falla, Python **lanza una excepción**. Captúrala con \`try/except\`:
-
-      \`\`\`
-      try:
-          n = int("abc")
-      except ValueError as e:
-          print("no es un número:", e)
-      else:
-          print("sin errores")      # solo si no hubo excepción
-      finally:
-          print("siempre se ejecuta")
-      \`\`\`
-
-      - Captura excepciones **concretas**; un \`except:\` desnudo oculta bugs.
-      - Lanza las tuyas con \`raise ValueError("mensaje")\`.
-      - Define excepciones propias heredando de \`Exception\`.
-
-      > Filosofía EAFP: en Python es idiomático intentar y manejar el error, más que comprobar antes.
-    `, [
+    lesson('py-err', 'Excepciones', '', [
       predict(`
         try:
             print(10 / 0)
@@ -504,22 +350,7 @@ export default track('python', 'python', [
         [['a_entero("42", 0)', '42'], ['a_entero("x", -1)', '-1'], ['a_entero(" 7 ", 0)', '7']]),
     ]),
 
-    lesson('py-files', 'Archivos y with', `
-      \`with\` abre un recurso y garantiza que se cierra, incluso si hay un error:
-
-      \`\`\`
-      with open("notas.txt", "w", encoding="utf-8") as f:
-          f.write("hola\\n")
-
-      with open("notas.txt", encoding="utf-8") as f:
-          for linea in f:            # línea a línea, sin cargar todo en memoria
-              print(linea.strip())
-      \`\`\`
-
-      - Modos: \`"r"\` leer, \`"w"\` sobrescribir, \`"a"\` añadir, \`"b"\` binario.
-      - \`pathlib.Path\` es la forma moderna de manejar rutas: \`Path("data") / "a.txt"\`.
-      - Para JSON: \`json.load(f)\`, \`json.dump(obj, f)\`, \`json.loads(texto)\`, \`json.dumps(obj)\`.
-    `, [
+    lesson('py-files', 'Archivos y with', '', [
       mc('¿Qué ventaja tiene `with open(...) as f:` frente a `f = open(...)`?', ['Cierra el archivo automáticamente, incluso si hay una excepción', 'Lee el archivo más rápido', 'Permite abrir archivos más grandes', 'Convierte el contenido a UTF-8'], 'Es un *context manager*: garantiza la limpieza al salir del bloque.'),
       predict(`
         import json
@@ -541,29 +372,7 @@ export default track('python', 'python', [
         print(json.dumps({"ok": True, "items": [1, 2]}))`, '{"ok": true, "items": [1, 2]}', 'En JSON los booleanos van en minúscula y solo se usan comillas dobles.'),
     ]),
 
-    lesson('py-mod', 'Módulos y entornos', `
-      Un **módulo** es un archivo \`.py\`; un **paquete**, una carpeta de módulos.
-
-      \`\`\`
-      import math
-      from collections import Counter
-      import numpy as np            # alias
-
-      if __name__ == "__main__":    # solo al ejecutar el archivo directamente
-          main()
-      \`\`\`
-
-      Cada proyecto debe tener su **entorno virtual** para aislar dependencias:
-
-      \`\`\`bash
-      python -m venv .venv
-      source .venv/bin/activate
-      pip install requests
-      pip freeze > requirements.txt
-      \`\`\`
-
-      > Hoy, \`uv\` y \`pyproject.toml\` son la forma moderna de gestionar proyectos y dependencias.
-    `, [
+    lesson('py-mod', 'Módulos y entornos', '', [
       mc('¿Para qué sirve un entorno virtual?', ['Aislar las dependencias de cada proyecto', 'Ejecutar Python más rápido', 'Cifrar el código fuente', 'Compilar Python a binario'], 'Así dos proyectos pueden usar versiones distintas de la misma librería sin conflicto.'),
       predict(`
         from collections import Counter
@@ -584,27 +393,7 @@ export default track('python', 'python', [
       ]),
     ]),
 
-    lesson('py-oop', 'Clases', `
-      Una **clase** define datos (atributos) y comportamiento (métodos).
-
-      \`\`\`
-      class Cuenta:
-          def __init__(self, titular, saldo=0):
-              self.titular = titular
-              self.saldo = saldo
-
-          def depositar(self, cantidad):
-              self.saldo += cantidad
-
-      class CuentaPremium(Cuenta):          # herencia
-          def depositar(self, cantidad):
-              super().depositar(cantidad * 1.01)
-      \`\`\`
-
-      - \`__init__\` inicializa el objeto; \`self\` es la instancia.
-      - \`super()\` llama a la versión de la clase madre.
-      - \`@property\` expone un método como si fuera un atributo.
-    `, [
+    lesson('py-oop', 'Clases', '', [
       predict(`
         class Contador:
             def __init__(self):
@@ -678,29 +467,7 @@ export default track('python', 'python', [
         [['(lambda p: (p.apilar(1), p.apilar(2), p.desapilar())[-1])(Pila())', '2'], ['Pila().vacia()', 'True'], ['(lambda p: (p.apilar(1), p.vacia())[-1])(Pila())', 'False']]),
     ]),
 
-    lesson('py-dunder', 'Métodos especiales y dataclasses', `
-      Los métodos \`__dunder__\` conectan tus clases con la sintaxis de Python:
-
-      \`\`\`
-      class Vector:
-          def __init__(self, x, y): self.x, self.y = x, y
-          def __repr__(self): return f"Vector({self.x}, {self.y})"
-          def __add__(self, o): return Vector(self.x + o.x, self.y + o.y)
-          def __eq__(self, o): return (self.x, self.y) == (o.x, o.y)
-          def __len__(self): return 2
-      \`\`\`
-
-      \`@dataclass\` genera \`__init__\`, \`__repr__\` y \`__eq__\` por ti:
-
-      \`\`\`
-      from dataclasses import dataclass
-
-      @dataclass
-      class Punto:
-          x: int
-          y: int = 0
-      \`\`\`
-    `, [
+    lesson('py-dunder', 'Métodos especiales y dataclasses', '', [
       predict(`
         from dataclasses import dataclass
 
@@ -755,25 +522,8 @@ export default track('python', 'python', [
     ]),
   ]),
 
-  unit('py4', 'Python idiomático', 'avanzado', 'Generadores, decoradores, tipos y las herramientas funcionales de la biblioteca estándar.', [
-    lesson('py-iter', 'Iteradores y generadores', `
-      Un **generador** produce valores bajo demanda con \`yield\`, sin construir la lista entera:
-
-      \`\`\`
-      def contar(hasta):
-          n = 1
-          while n <= hasta:
-              yield n          # pausa aquí y devuelve n
-              n += 1
-
-      for x in contar(3): ...        # 1, 2, 3
-      suma = sum(n * n for n in range(1_000_000))   # expresión generadora
-      \`\`\`
-
-      - Es **perezoso**: calcula cada valor cuando se pide, con memoria constante.
-      - Solo se puede recorrer **una vez**.
-      - \`next(gen)\` pide el siguiente valor; al agotarse lanza \`StopIteration\`.
-    `, [
+  unit('py4', 'Python idiomático', 'avanzado', 'Generadores, decoradores, tipos y las herramientas funcionales de la librería estándar.', [
+    lesson('py-iter', 'Iteradores y generadores', '', [
       predict(`
         def pares(limite):
             n = 0
@@ -813,25 +563,7 @@ export default track('python', 'python', [
         [['list(trozos([1, 2, 3, 4, 5], 2))', '[[1, 2], [3, 4], [5]]'], ['list(trozos([], 3))', '[]']]),
     ]),
 
-    lesson('py-deco', 'Closures y decoradores', `
-      Las funciones son valores: se pueden pasar, devolver y guardar. Una **closure** recuerda las variables del ámbito donde nació. Un **decorador** es una función que envuelve a otra:
-
-      \`\`\`
-      import functools, time
-
-      def cronometrar(func):
-          @functools.wraps(func)            # conserva nombre y docstring
-          def envoltura(*args, **kwargs):
-              t = time.perf_counter()
-              resultado = func(*args, **kwargs)
-              print(f"{func.__name__}: {time.perf_counter() - t:.3f}s")
-              return resultado
-          return envoltura
-
-      @cronometrar                # equivale a: lento = cronometrar(lento)
-      def lento(): ...
-      \`\`\`
-    `, [
+    lesson('py-deco', 'Closures y decoradores', '', [
       predict(`
         def multiplicador(n):
             def por(x):
@@ -880,27 +612,8 @@ export default track('python', 'python', [
             return envoltura`),
     ]),
 
-    lesson('py-types', 'Type hints', `
-      Las anotaciones de tipo documentan y permiten que \`mypy\` o \`pyright\` detecten bugs **antes** de ejecutar. Python no las comprueba en tiempo de ejecución.
-
-      \`\`\`
-      def buscar(usuarios: dict[int, str], id: int) -> str | None:
-          return usuarios.get(id)
-
-      from typing import Protocol, TypeVar
-
-      class Volador(Protocol):          # tipado estructural («duck typing» verificado)
-          def volar(self) -> str: ...
-
-      T = TypeVar("T")
-      def primero(items: list[T]) -> T:
-          return items[0]
-      \`\`\`
-
-      - \`X | None\` indica un valor opcional.
-      - \`list[int]\`, \`dict[str, float]\`, \`tuple[int, ...]\`, \`Callable[[int], str]\`.
-    `, [
-      tf('Python lanza un error en tiempo de ejecución si pasas un `str` a un parámetro anotado como `int`.', false, 'Las anotaciones no se comprueban al ejecutar: son para herramientas como mypy/pyright y para los lectores del código.'),
+    lesson('py-types', 'Type hints', '', [
+      tf('Python lanza un error en runtime si pasas un `str` a un parámetro anotado como `int`.', false, 'Las anotaciones no se comprueban al ejecutar: son para herramientas como mypy/pyright y para los lectores del código.'),
       mc('¿Qué significa el tipo de retorno `-> str | None`?', ['Devuelve un string o None', 'Devuelve un string y None a la vez', 'No devuelve nada', 'Devuelve un booleano'], 'Es una unión: quien llame debe contemplar el caso `None`.'),
       predict(`
         def duplicar(x: int) -> int:
@@ -921,24 +634,7 @@ export default track('python', 'python', [
       mc('¿Qué herramienta analiza los tipos sin ejecutar el código?', ['mypy', 'pip', 'pytest', 'venv'], 'mypy y pyright son verificadores estáticos de tipos.'),
     ]),
 
-    lesson('py-tools', 'functools, itertools y collections', `
-      La biblioteca estándar resuelve la mayoría de patrones de datos:
-
-      \`\`\`
-      from collections import Counter, defaultdict, deque
-      from itertools import chain, groupby, islice, pairwise
-      from functools import reduce, partial
-
-      Counter("banana").most_common(1)     # [('a', 3)]
-      grupos = defaultdict(list)           # valor por defecto: lista vacía
-      cola = deque([1, 2]); cola.appendleft(0)   # O(1) en ambos extremos
-      list(chain([1, 2], [3]))             # [1, 2, 3]
-      \`\`\`
-
-      - \`sorted(items, key=...)\`, \`min/max(..., key=...)\`: ordena o elige por un criterio.
-      - \`any()\` y \`all()\` evalúan condiciones sobre un iterable y cortocircuitan.
-      - \`zip(a, b)\` empareja; \`enumerate(a, start=1)\` numera.
-    `, [
+    lesson('py-tools', 'functools, itertools y collections', '', [
       predict(`
         from collections import defaultdict
 
@@ -973,28 +669,8 @@ export default track('python', 'python', [
     ]),
   ]),
 
-  unit('py5', 'Nivel experto', 'experto', 'Concurrencia, testing profesional y rendimiento: cómo se comporta Python en producción.', [
-    lesson('py-async', 'asyncio', `
-      \`asyncio\` ejecuta muchas tareas de **E/S** (red, disco) en un solo hilo, cediendo el control en cada \`await\`:
-
-      \`\`\`
-      import asyncio
-
-      async def descargar(url):
-          await asyncio.sleep(1)        # simula E/S sin bloquear
-          return url
-
-      async def main():
-          resultados = await asyncio.gather(descargar("a"), descargar("b"))
-          # ~1 s en total, no 2
-
-      asyncio.run(main())
-      \`\`\`
-
-      - \`async def\` define una **corrutina**; llamarla no la ejecuta: hay que hacer \`await\`.
-      - \`asyncio.gather\` y \`TaskGroup\` ejecutan corrutinas concurrentemente.
-      - Una llamada bloqueante (\`time.sleep\`, \`requests.get\`) congela **todo** el bucle de eventos.
-    `, [
+  unit('py5', 'Nivel experto', 'experto', 'Concurrencia, testing profesional y performance: cómo se comporta Python en producción.', [
+    lesson('py-async', 'asyncio', '', [
       predict(`
         import asyncio
 
@@ -1008,7 +684,7 @@ export default track('python', 'python', [
         asyncio.run(main())`, `
         rapida
         lenta`, 'Ambas corren a la vez; termina primero la que espera menos.'),
-      mc('¿Qué ocurre si llamas a `time.sleep(5)` dentro de una corrutina?', ['Bloquea todo el bucle de eventos durante 5 s', 'Solo pausa esa corrutina', 'Lanza una excepción', 'Se convierte en `asyncio.sleep` automáticamente'], 'Solo hay un hilo: una llamada bloqueante impide avanzar a todas las tareas. Usa `await asyncio.sleep()`.'),
+      mc('¿Qué ocurre si llamas a `time.sleep(5)` dentro de una corrutina?', ['Bloquea todo el loop de eventos durante 5 s', 'Solo pausa esa corrutina', 'Lanza una excepción', 'Se convierte en `asyncio.sleep` automáticamente'], 'Solo hay un thread: una llamada bloqueante impide avanzar a todas las tareas. Usa `await asyncio.sleep()`.'),
       predict(`
         import asyncio
 
@@ -1019,7 +695,7 @@ export default track('python', 'python', [
             print(await asyncio.gather(doble(1), doble(2), doble(3)))
 
         asyncio.run(main())`, '[2, 4, 6]', '`gather` devuelve los resultados en el orden de los argumentos.'),
-      mc('¿Para qué tipo de carga es ideal asyncio?', ['Muchas operaciones de E/S concurrentes (peticiones HTTP, sockets)', 'Cálculo numérico intensivo', 'Procesamiento de imágenes en paralelo', 'Cualquier bucle `for` largo'], 'asyncio brilla cuando las tareas pasan la mayor parte del tiempo esperando. Para CPU usa procesos.'),
+      mc('¿Para qué tipo de carga es ideal asyncio?', ['Muchas operaciones de E/S concurrentes (requests HTTP, sockets)', 'Cálculo numérico intensivo', 'Procesamiento de imágenes en paralelo', 'Cualquier loop `for` largo'], 'asyncio brilla cuando las tareas pasan la mayor parte del tiempo esperando. Para CPU usa procesos.'),
       fill(`
         import asyncio
 
@@ -1031,24 +707,9 @@ export default track('python', 'python', [
       tf('Llamar a una función `async def` ejecuta su cuerpo inmediatamente.', false, 'Devuelve un objeto corrutina. No se ejecuta hasta que se le hace `await` o se programa como tarea.'),
     ]),
 
-    lesson('py-gil', 'GIL, hilos y procesos', `
-      En CPython, el **GIL** (Global Interpreter Lock) solo deja a un hilo ejecutar bytecode a la vez.
-
-      - **Hilos** (\`threading\`, \`ThreadPoolExecutor\`): útiles para **E/S**, porque el GIL se libera mientras se espera.
-      - **Procesos** (\`multiprocessing\`, \`ProcessPoolExecutor\`): paralelismo real para **CPU**; cada proceso tiene su intérprete y su GIL.
-      - **asyncio**: concurrencia cooperativa en un hilo, para muchísima E/S.
-
-      \`\`\`
-      from concurrent.futures import ThreadPoolExecutor
-
-      with ThreadPoolExecutor(max_workers=8) as pool:
-          paginas = list(pool.map(descargar, urls))
-      \`\`\`
-
-      > Desde Python 3.13 existe una compilación experimental *free-threaded* sin GIL.
-    `, [
-      mc('Tienes que redimensionar 10 000 imágenes (CPU intensivo). ¿Qué usas?', ['`ProcessPoolExecutor`', '`ThreadPoolExecutor`', '`asyncio.gather`', 'Un bucle `for` con `time.sleep`'], 'El trabajo de CPU necesita procesos para usar varios núcleos: los hilos compiten por el GIL.'),
-      mc('Tienes que hacer 500 peticiones HTTP. ¿Qué enfoque es el más adecuado?', ['asyncio o un pool de hilos', 'Un proceso del sistema por cada petición', 'Un bucle secuencial, una petición tras otra', 'Dividir el trabajo entre los núcleos con multiprocessing'], 'Es E/S: el tiempo se va esperando a la red. Hilos o asyncio son ligeros y suficientes; los procesos añaden coste sin beneficio.'),
+    lesson('py-gil', 'GIL, threads y procesos', '', [
+      mc('Tienes que redimensionar 10 000 imágenes (CPU intensivo). ¿Qué usas?', ['`ProcessPoolExecutor`', '`ThreadPoolExecutor`', '`asyncio.gather`', 'Un loop `for` con `time.sleep`'], 'El trabajo de CPU necesita procesos para usar varios núcleos: los threads compiten por el GIL.'),
+      mc('Tienes que hacer 500 requests HTTP. ¿Qué enfoque es el más adecuado?', ['asyncio o un thread pool', 'Un proceso del sistema por cada request', 'Un loop secuencial, un request tras otro', 'Dividir el trabajo entre los núcleos con multiprocessing'], 'Es E/S: el tiempo se va esperando a la red. Threads o asyncio son ligeros y suficientes; los procesos añaden coste sin beneficio.'),
       predict(`
         from concurrent.futures import ThreadPoolExecutor
 
@@ -1057,9 +718,9 @@ export default track('python', 'python', [
 
         with ThreadPoolExecutor() as pool:
             print(list(pool.map(cuadrado, [1, 2, 3])))`, '[1, 4, 9]', '`pool.map` conserva el orden de entrada.'),
-      tf('El GIL impide que dos hilos de Python ejecuten bytecode exactamente al mismo tiempo.', true, 'Por eso los hilos no aceleran el cómputo puro en CPython.'),
+      tf('El GIL impide que dos threads de Python ejecuten bytecode exactamente al mismo tiempo.', true, 'Por eso los threads no aceleran el cómputo puro en CPython.'),
       match('Empareja cada carga con la herramienta adecuada', [
-        ['Scraping de 1 000 URLs', 'asyncio o hilos'],
+        ['Scraping de 1 000 URLs', 'asyncio o threads'],
         ['Entrenar un modelo en CPU', 'Procesos'],
         ['Servidor con 10 000 websockets', 'asyncio'],
         ['Comprimir muchos archivos', 'ProcessPoolExecutor'],
@@ -1082,34 +743,9 @@ export default track('python', 'python', [
         print(total)`, '4000', 'El `Lock` protege la sección crítica: `total += 1` no es atómico.'),
     ]),
 
-    lesson('py-test', 'Testing con pytest', `
-      \`pytest\` descubre funciones \`test_*\` y usa \`assert\` normal:
-
-      \`\`\`
-      import pytest
-
-      def test_suma():
-          assert sumar(2, 3) == 5
-
-      def test_division_por_cero():
-          with pytest.raises(ZeroDivisionError):
-              dividir(1, 0)
-
-      @pytest.mark.parametrize("entrada, esperado", [(2, 4), (3, 9)])
-      def test_cuadrado(entrada, esperado):
-          assert cuadrado(entrada) == esperado
-
-      @pytest.fixture
-      def cliente():
-          return crear_cliente_de_prueba()
-      \`\`\`
-
-      - Una **fixture** prepara datos o recursos y se inyecta por nombre.
-      - **Mock**: sustituye dependencias externas (red, reloj, base de datos).
-      - Patrón AAA: *Arrange* (preparar), *Act* (ejecutar), *Assert* (verificar).
-    `, [
+    lesson('py-test', 'Testing con pytest', '', [
       mc('¿Cómo compruebas en pytest que una función lanza `ValueError`?', ['`with pytest.raises(ValueError):`', '`assert ValueError`', '`try: ... except: pass`', '`pytest.expect(ValueError)`'], 'El test falla si dentro del bloque no se lanza esa excepción.'),
-      order('Ordena las fases de un test (patrón AAA)', ['Arrange: preparar los datos', 'Act: ejecutar el código bajo prueba', 'Assert: verificar el resultado']),
+      order('Ordena las fases de un test (patrón AAA)', ['Arrange: preparar los datos', 'Act: ejecutar el código bajo test', 'Assert: verificar el resultado']),
       mc('¿Qué es una fixture?', ['Una función que prepara datos o recursos para los tests', 'Un test que siempre falla', 'Un informe de cobertura', 'Un tipo de aserción'], 'pytest la ejecuta e inyecta su resultado en los tests que la piden por nombre.'),
       fill(`
         import pytest
@@ -1117,7 +753,7 @@ export default track('python', 'python', [
         @pytest.mark.___("n, esperado", [(1, 1), (2, 4), (3, 9)])
         def test_cuadrado(n, esperado):
             assert n * n == esperado`, ['parametrize'], 'Genera un test independiente por cada tupla de datos.'),
-      mc('Tu función llama a una API de pagos. ¿Cómo la pruebas en un test unitario?', ['Sustituyendo el cliente de la API por un mock', 'Llamando a la API real en cada test', 'No se puede probar', 'Añadiendo `time.sleep` antes de cada llamada'], 'Un test unitario debe ser rápido, determinista y sin efectos externos.'),
+      mc('Tu función llama a una API de pagos. ¿Cómo la pruebas en un unit test?', ['Sustituyendo el cliente de la API por un mock', 'Llamando a la API real en cada test', 'No se puede probar', 'Añadiendo `time.sleep` antes de cada llamada'], 'Un unit test debe ser rápido, determinista y sin efectos externos.'),
       match('Empareja cada tipo de test con su alcance', [
         ['Unitario', 'Una función o clase aislada'],
         ['Integración', 'Varios componentes juntos (p. ej. con la base de datos)'],
@@ -1125,22 +761,8 @@ export default track('python', 'python', [
       ]),
     ]),
 
-    lesson('py-perf', 'Rendimiento', `
-      Regla de oro: **mide antes de optimizar** (\`timeit\`, \`cProfile\`).
-
-      - Elige la estructura correcta: \`in\` es O(1) en \`set\`/\`dict\` y O(n) en \`list\`.
-      - Une strings con \`"".join(partes)\`; concatenar con \`+=\` en un bucle puede ser O(n²).
-      - Usa las funciones nativas (\`sum\`, \`min\`, \`sorted\`): están escritas en C.
-      - Generadores para datos grandes; \`__slots__\` para millones de objetos pequeños.
-      - Cachea resultados caros con \`functools.lru_cache\`.
-      - Para cómputo numérico: NumPy vectoriza en C.
-
-      \`\`\`
-      import timeit
-      timeit.timeit("x in s", setup="s = set(range(10**5)); x = 99999", number=10**5)
-      \`\`\`
-    `, [
-      mc('¿Cuál es la forma eficiente de construir un string a partir de 100 000 fragmentos?', ['`"".join(fragmentos)`', '`s += fragmento` dentro de un bucle', '`s = s + fragmento` dentro de un bucle', '`str(fragmentos)`'], '`join` calcula el tamaño final y copia una sola vez.'),
+    lesson('py-perf', 'Performance', '', [
+      mc('¿Cuál es la forma eficiente de construir un string a partir de 100 000 fragmentos?', ['`"".join(fragmentos)`', '`s += fragmento` dentro de un loop', '`s = s + fragmento` dentro de un loop', '`str(fragmentos)`'], '`join` calcula el tamaño final y copia una sola vez.'),
       mc('`x in coleccion` se ejecuta millones de veces. ¿Qué tipo debe tener `coleccion`?', ['`set`', '`list`', '`tuple`', '`str`'], 'La pertenencia en un set es O(1) de media; en list/tuple es O(n).'),
       predict(`
         from functools import lru_cache
@@ -1154,10 +776,10 @@ export default track('python', 'python', [
             return n * n
 
         lento(4); lento(4); lento(5)
-        print(llamadas)`, '2', 'La segunda llamada con 4 sale de la caché: el cuerpo solo se ejecuta dos veces.'),
+        print(llamadas)`, '2', 'La segunda llamada con 4 sale de la cache: el cuerpo solo se ejecuta dos veces.'),
       order('Ordena el proceso correcto para optimizar', ['Escribir código correcto y legible', 'Medir con un profiler para encontrar el cuello de botella', 'Optimizar solo ese punto', 'Volver a medir para confirmar la mejora']),
-      tf('`sum(lista)` suele ser más rápido que un bucle `for` que acumula en una variable.', true, 'Las funciones nativas iteran en C, sin el coste del bytecode por elemento.'),
+      tf('`sum(lista)` suele ser más rápido que un loop `for` que acumula en una variable.', true, 'Las funciones nativas iteran en C, sin el coste del bytecode por elemento.'),
       mc('¿Para qué sirve `__slots__` en una clase?', ['Reduce la memoria por instancia al eliminar el `__dict__`', 'Hace los métodos asíncronos', 'Permite herencia múltiple', 'Cifra los atributos'], 'Útil cuando hay millones de instancias pequeñas.'),
     ]),
   ]),
-])
+]), theory)

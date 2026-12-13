@@ -5,6 +5,7 @@ import {
   Gift, GitBranch, Globe, House, Info, Keyboard, Languages, Layers, Lightbulb, Lock, LockOpen, Map as MapIcon, Moon,
   Network, Pencil, Play, Rocket, RotateCcw, Settings, Shuffle, SkipForward, Skull, Snowflake, Sparkles, Star, Store, Sun,
   Sunrise, Swords, Target, Terminal, Timer, Trash2, TrendingUp, Trophy, Upload, User, Volume2, VolumeX, X, Zap,
+  TriangleAlert, Briefcase, Mountain, Gauge, Puzzle, Footprints,
   type LucideIcon,
 } from 'lucide-react'
 import { useRef, type ButtonHTMLAttributes, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
@@ -21,7 +22,8 @@ const ICONS: Record<string, LucideIcon> = {
   redo: RotateCcw, settings: Settings, shuffle: Shuffle, skip: SkipForward, skull: Skull, snow: Snowflake,
   sparkles: Sparkles, star: Star, store: Store, sun: Sun, sunrise: Sunrise, swords: Swords, target: Target,
   terminal: Terminal, timer: Timer, trash: Trash2, trend: TrendingUp, trophy: Trophy, upload: Upload, user: User,
-  volume: Volume2, mute: VolumeX, x: X, zap: Zap,
+  volume: Volume2, mute: VolumeX, x: X, zap: Zap, alert: TriangleAlert, briefcase: Briefcase, mountain: Mountain,
+  gauge: Gauge, puzzle: Puzzle, steps: Footprints,
 }
 
 export function Icon({ name, size = 20, fill, className }: { name: string; size?: number; fill?: boolean; className?: string }) {
@@ -159,19 +161,31 @@ export function Md({ text, lang }: { text: string; lang?: Lang }) {
   while (i < lines.length) {
     const line = lines[i]
     if (line.startsWith('```')) {
-      const l = (line.slice(3).trim() || lang) as Lang | undefined
+      const info = line.slice(3).trim()
       const buf: string[] = []
       i++
       while (i < lines.length && !lines[i].startsWith('```')) buf.push(lines[i++])
       i++
-      blocks.push(<CodeBlock key={k++} code={buf.join('\n')} lang={l} />)
+      if (info === 'out') blocks.push(<div key={k++} className="md-out"><span className="md-out-l">Output</span><pre>{buf.join('\n')}</pre></div>)
+      else if (info === 'prose') blocks.push(<pre key={k++} className="code prose">{buf.join('\n')}</pre>)
+      else blocks.push(<CodeBlock key={k++} code={buf.join('\n')} lang={(info || lang) as Lang | undefined} />)
     } else if (/^#+ /.test(line)) {
       blocks.push(<h3 key={k++} className="md-h">{inline(line.replace(/^#+ /, ''))}</h3>)
       i++
-    } else if (line.startsWith('> ')) {
+    } else if (/^[!?]?> /.test(line)) {
+      // > idea clave · !> error común · ?> en entrevistas
+      const kind = line[0] === '!' ? 'warn' : line[0] === '?' ? 'job' : 'note'
+      const prefix = kind === 'note' ? 2 : 3
       const buf: string[] = []
-      while (i < lines.length && lines[i].startsWith('> ')) buf.push(lines[i++].slice(2))
-      blocks.push(<div key={k++} className="md-note"><Icon name="bulb" size={18} /><p>{inline(buf.join(' '))}</p></div>)
+      while (i < lines.length && lines[i].startsWith(line.slice(0, prefix))) buf.push(lines[i++].slice(prefix))
+      const icon = kind === 'warn' ? 'alert' : kind === 'job' ? 'briefcase' : 'bulb'
+      const label = kind === 'warn' ? 'Error común' : kind === 'job' ? 'En una entrevista' : null
+      blocks.push(
+        <div key={k++} className={`md-note md-${kind}`}>
+          <Icon name={icon} size={18} />
+          <p>{label && <strong className="md-note-l">{label}: </strong>}{inline(buf.join(' '))}</p>
+        </div>,
+      )
     } else if (line.startsWith('|')) {
       const rows: string[][] = []
       while (i < lines.length && lines[i].startsWith('|')) {
@@ -186,6 +200,10 @@ export function Md({ text, lang }: { text: string; lang?: Lang }) {
           </table>
         </div>,
       )
+    } else if (/^\d+\. /.test(line)) {
+      const items: string[] = []
+      while (i < lines.length && /^\d+\. /.test(lines[i])) items.push(lines[i++].replace(/^\d+\. /, ''))
+      blocks.push(<ol key={k++} className="md-ol">{items.map((it, j) => <li key={j}>{inline(it)}</li>)}</ol>)
     } else if (/^[-*] /.test(line)) {
       const items: string[] = []
       while (i < lines.length && /^[-*] /.test(lines[i])) items.push(lines[i++].slice(2))
@@ -194,7 +212,7 @@ export function Md({ text, lang }: { text: string; lang?: Lang }) {
       i++
     } else {
       const buf: string[] = []
-      while (i < lines.length && lines[i].trim() && !/^(```|#+ |> |[-*] |\|)/.test(lines[i])) buf.push(lines[i++])
+      while (i < lines.length && lines[i].trim() && !/^(```|#+ |[!?]?> |[-*] |\||\d+\. )/.test(lines[i])) buf.push(lines[i++])
       blocks.push(<p key={k++}>{inline(buf.join(' '))}</p>)
     }
   }
@@ -210,5 +228,30 @@ export function TrackKey({ glyph, color, size = 56 }: { glyph: string; color: st
     <span className="trackkey" style={{ '--c': color, width: size, height: size, fontSize: size * (glyph.length > 2 ? 0.3 : 0.36) } as CSSProperties}>
       {glyph}
     </span>
+  )
+}
+
+export interface TheoryPage { title?: string; body: string }
+
+/** Divide la teoría en tarjetas por líneas `---`. Un `## Título` al inicio da nombre a la tarjeta. */
+export function splitPages(theory: string): TheoryPage[] {
+  return theory.split(/\n-{3,}\n/).map((chunk) => {
+    const body = chunk.trim()
+    const m = body.match(/^## (.+)\n?/)
+    return m ? { title: m[1].trim(), body: body.slice(m[0].length).trim() } : { body }
+  }).filter((p) => p.body || p.title)
+}
+
+/** Teoría completa en una sola vista (para el botón «Ver concepto» durante la práctica). */
+export function Theory({ text, lang }: { text: string; lang?: Lang }) {
+  return (
+    <div className="theory-all">
+      {splitPages(text).map((p, i) => (
+        <section key={i} className="theory-sec">
+          {p.title && <h3 className="theory-h">{p.title}</h3>}
+          <Md text={p.body} lang={lang} />
+        </section>
+      ))}
+    </div>
   )
 }

@@ -1,28 +1,9 @@
-import { ask, bug, code, fill, lesson, match, mc, order, predict, tf, track, unit } from '../dsl'
+import theory from '../theory/go.md?raw'
+import { ask, bug, code, fill, lesson, match, mc, order, predict, tf, track, unit, withTheory } from '../dsl'
 
-export default track('go', 'go', [
+export default withTheory(track('go', 'go', [
   unit('go1', 'Sintaxis', 'basico', 'Paquetes, variables, control de flujo, funciones, slices y maps: Go en una tarde.', [
-    lesson('go-basics', 'Paquetes y variables', `
-      Todo programa Go empieza en el paquete \`main\`, función \`main\`:
-
-      \`\`\`
-      package main
-
-      import "fmt"
-
-      func main() {
-          var edad int = 30        // declaración explícita
-          nombre := "Ada"          // := declara e infiere (solo dentro de funciones)
-          const pi = 3.14159       // constante
-          fmt.Println(nombre, edad, pi)
-      }
-      \`\`\`
-
-      - **Tipado estático** con inferencia. Tipos: \`int\`, \`float64\`, \`string\`, \`bool\`, \`byte\`, \`rune\`.
-      - Toda variable tiene un **valor cero**: \`0\`, \`""\`, \`false\`, \`nil\`.
-      - Una variable o import **sin usar** es un error de compilación.
-      - \`gofmt\` formatea el código: en Go no se discute el estilo.
-    `, [
+    lesson('go-basics', 'Paquetes y variables', '', [
       predict(`
         a := 7
         b := 2
@@ -48,26 +29,7 @@ export default track('go', 'go', [
       ask('¿Qué herramienta formatea automáticamente el código Go?', ['gofmt', 'go fmt'], '`go fmt` ejecuta `gofmt` sobre el paquete. Es la norma en toda la comunidad.'),
     ]),
 
-    lesson('go-ctrl', 'Control de flujo', `
-      Go tiene un único bucle, \`for\`, con varias formas:
-
-      \`\`\`
-      for i := 0; i < 3; i++ { }        // clásico
-      for n < 100 { n *= 2 }            // como while
-      for { break }                     // infinito
-      for i, v := range []string{"a", "b"} { }   // recorrer colecciones
-
-      if x := calcular(); x > 0 { }     // sentencia previa, ámbito local
-      switch dia {
-      case "sab", "dom": fmt.Println("finde")
-      default:           fmt.Println("laboral")
-      }
-      \`\`\`
-
-      - No hay paréntesis en las condiciones, pero las llaves son obligatorias.
-      - \`switch\` no hace *fallthrough* por defecto: no necesita \`break\`.
-      - \`range\` sobre un entero (\`for i := range 3\`) existe desde Go 1.22.
-    `, [
+    lesson('go-ctrl', 'Control de flujo', '', [
       predict(`
         total := 0
         for i := 1; i <= 4; i++ {
@@ -99,7 +61,7 @@ export default track('go', 'go', [
         for i := ___ 3 {
             fmt.Print(i, " ")
         }`, ['range'], 'Desde Go 1.22 se puede hacer `range` sobre un entero.', '0 1 2'),
-      mc('¿Cuántas palabras clave de bucle tiene Go?', ['Una: `for`', 'Dos: `for` y `while`', 'Tres: `for`, `while` y `do`', 'Una: `loop`'], 'Todas las formas de iterar se escriben con `for`.'),
+      mc('¿Cuántas palabras clave de loop tiene Go?', ['Una: `for`', 'Dos: `for` y `while`', 'Tres: `for`, `while` y `do`', 'Una: `loop`'], 'Todas las formas de iterar se escriben con `for`.'),
       bug(`
         x := 3
         if (x > 2)
@@ -108,29 +70,7 @@ export default track('go', 'go', [
         }`, 2, 'La llave de apertura debe ir en la misma línea que la condición.'),
     ]),
 
-    lesson('go-func', 'Funciones', `
-      \`\`\`
-      func sumar(a, b int) int {
-          return a + b
-      }
-
-      func dividir(a, b float64) (float64, error) {      // varios valores de retorno
-          if b == 0 {
-              return 0, errors.New("division por cero")
-          }
-          return a / b, nil
-      }
-
-      resultado, err := dividir(1, 2)
-      if err != nil { ... }
-      \`\`\`
-
-      - El tipo se escribe **después** del nombre.
-      - Devolver \`(valor, error)\` es el patrón central de Go.
-      - \`_\` descarta un valor: \`_, err := f()\`.
-      - Las funciones son valores: \`func(x int) int { return x * 2 }\`. Pueden ser *closures*.
-      - \`defer\` pospone una llamada hasta que la función termine: ideal para cerrar recursos.
-    `, [
+    lesson('go-func', 'Funciones', '', [
       predict(`
         func cuadrado(n int) int {
             return n * n
@@ -191,22 +131,7 @@ export default track('go', 'go', [
       mc('¿Para qué sirve `defer file.Close()`?', ['Garantiza que el archivo se cierre al terminar la función, pase lo que pase', 'Cierra el archivo inmediatamente', 'Cierra el archivo en otra goroutine', 'Evita que el archivo se abra'], 'La llamada se pospone hasta el `return` de la función que la contiene.'),
     ]),
 
-    lesson('go-slice', 'Slices', `
-      Un **slice** es una vista dinámica sobre un array subyacente: puntero + longitud + capacidad.
-
-      \`\`\`
-      nums := []int{1, 2, 3}
-      nums = append(nums, 4)         // devuelve el slice resultante: hay que reasignar
-      sub := nums[1:3]               // [2 3] — comparte memoria con nums
-      len(nums); cap(nums)
-      copia := make([]int, len(nums))
-      copy(copia, nums)
-      \`\`\`
-
-      - \`append\` puede reservar un array nuevo cuando se llena la capacidad.
-      - Dos slices pueden compartir el mismo array: modificar uno puede afectar al otro.
-      - Un slice \`nil\` es válido, tiene longitud 0 y se puede usar con \`append\`.
-    `, [
+    lesson('go-slice', 'Slices', '', [
       predict(`
         nums := []int{1, 2, 3}
         nums = append(nums, 4, 5)
@@ -257,22 +182,7 @@ export default track('go', 'go', [
         }`, '[10 20 40]'),
     ]),
 
-    lesson('go-map', 'Maps', `
-      \`\`\`
-      edades := map[string]int{"ana": 30}
-      edades["luis"] = 25
-      delete(edades, "ana")
-
-      edad, ok := edades["eva"]     // idiom «coma ok»
-      if !ok { fmt.Println("no existe") }
-
-      for clave, valor := range edades { }   // el orden NO está garantizado
-      \`\`\`
-
-      - Leer una clave inexistente devuelve el **valor cero** (no un error). Usa «coma ok» para distinguir.
-      - Escribir en un map \`nil\` provoca *panic*: crea el map con \`make\` o con un literal.
-      - Los maps **no son seguros** para acceso concurrente sin sincronización.
-    `, [
+    lesson('go-map', 'Maps', '', [
       predict(`
         stock := map[string]int{"cafe": 2}
         stock["cafe"] += 3
@@ -323,30 +233,7 @@ export default track('go', 'go', [
   ]),
 
   unit('go2', 'Tipos propios', 'intermedio', 'Structs, punteros, interfaces y errores: el modelo de tipos de Go.', [
-    lesson('go-struct', 'Structs y métodos', `
-      Go no tiene clases: tiene **structs** y **métodos** asociados a un tipo.
-
-      \`\`\`
-      type Punto struct {
-          X, Y int
-      }
-
-      func (p Punto) Suma() int {         // receptor por valor (copia)
-          return p.X + p.Y
-      }
-
-      func (p *Punto) Mover(dx int) {     // receptor puntero (modifica el original)
-          p.X += dx
-      }
-
-      p := Punto{X: 1, Y: 2}
-      p.Mover(5)
-      \`\`\`
-
-      - Los campos y métodos con **mayúscula** son exportados (públicos); con minúscula, privados al paquete.
-      - Usa receptor puntero cuando el método modifica el struct o el struct es grande.
-      - La **composición** (embeber un struct dentro de otro) reemplaza a la herencia.
-    `, [
+    lesson('go-struct', 'Structs y métodos', '', [
       predict(`
         type Punto struct{ X, Y int }
 
@@ -404,22 +291,7 @@ export default track('go', 'go', [
         }`, '1 99 true', 'Los structs se copian al asignarlos y son comparables si todos sus campos lo son.'),
     ]),
 
-    lesson('go-ptr', 'Punteros', `
-      Un **puntero** guarda la dirección de una variable. \`&\` toma la dirección; \`*\` la desreferencia.
-
-      \`\`\`
-      x := 10
-      p := &x          // p es *int
-      *p = 20          // modifica x
-      fmt.Println(x)   // 20
-      \`\`\`
-
-      - Go pasa **todo por valor**: para que una función modifique algo, pasa un puntero.
-      - No hay aritmética de punteros.
-      - El valor cero de un puntero es \`nil\`; desreferenciar \`nil\` provoca *panic*.
-      - \`new(T)\` y \`&T{}\` crean un puntero a un valor nuevo.
-      - Maps y slices ya contienen una referencia interna: normalmente no necesitas punteros a ellos.
-    `, [
+    lesson('go-ptr', 'Punteros', '', [
       predict(`
         x := 10
         p := &x
@@ -454,25 +326,7 @@ export default track('go', 'go', [
       tf('En Go, pasar un struct grande a una función siempre copia el struct entero, salvo que pases un puntero.', true, 'Por eso los structs grandes suelen pasarse (y tener métodos) por puntero.'),
     ]),
 
-    lesson('go-iface', 'Interfaces', `
-      Una **interfaz** es un conjunto de métodos. Un tipo la cumple **implícitamente**: no hay \`implements\`.
-
-      \`\`\`
-      type Figura interface {
-          Area() float64
-      }
-
-      type Cuadrado struct{ Lado float64 }
-      func (c Cuadrado) Area() float64 { return c.Lado * c.Lado }
-
-      func describir(f Figura) { fmt.Println(f.Area()) }
-      describir(Cuadrado{3})        // funciona sin declarar nada
-      \`\`\`
-
-      - Las interfaces pequeñas son las mejores: \`io.Reader\` y \`error\` tienen un solo método.
-      - **Acepta interfaces, devuelve structs.**
-      - \`any\` (alias de \`interface{}\`) acepta cualquier valor. Para recuperar el tipo: \`v, ok := x.(string)\` o un \`switch x.(type)\`.
-    `, [
+    lesson('go-iface', 'Interfaces', '', [
       predict(`
         type Figura interface{ Area() int }
 
@@ -526,29 +380,7 @@ export default track('go', 'go', [
       mc('¿Qué significa «acepta interfaces, devuelve structs»?', ['Las funciones piden el comportamiento mínimo y devuelven tipos concretos', 'Las funciones nunca devuelven interfaces ni punteros', 'Los structs deben tener siempre una interfaz', 'Las interfaces son más rápidas que los structs'], 'Así quien llama puede pasar cualquier implementación, pero recibe un tipo concreto con todas sus capacidades.'),
     ]),
 
-    lesson('go-err', 'Errores', `
-      En Go los errores son **valores**, no excepciones: \`error\` es una interfaz con un método \`Error() string\`.
-
-      \`\`\`
-      var ErrNoEncontrado = errors.New("no encontrado")
-
-      func buscar(id int) (*Usuario, error) {
-          if id == 0 {
-              return nil, fmt.Errorf("buscar %d: %w", id, ErrNoEncontrado)   // %w envuelve
-          }
-          ...
-      }
-
-      u, err := buscar(0)
-      if errors.Is(err, ErrNoEncontrado) { ... }          // atraviesa la cadena
-      var pe *PathError
-      if errors.As(err, &pe) { ... }                      // extrae un tipo concreto
-      \`\`\`
-
-      - Comprueba \`if err != nil\` justo después de cada llamada que pueda fallar.
-      - Añade contexto al propagar, con \`fmt.Errorf("...: %w", err)\`.
-      - \`panic\` es para errores irrecuperables (bugs), no para el flujo normal.
-    `, [
+    lesson('go-err', 'Errores', '', [
       predict(`
         err := errors.New("fallo")
         fmt.Println(err)
@@ -591,22 +423,7 @@ export default track('go', 'go', [
   ]),
 
   unit('go3', 'Concurrencia', 'avanzado', 'Goroutines, channels, select, sync y context: el superpoder de Go.', [
-    lesson('go-gor', 'Goroutines', `
-      Una **goroutine** es una función ejecutándose de forma concurrente, muy ligera (unos KB de pila): se pueden lanzar cientos de miles.
-
-      \`\`\`
-      go func() {
-          fmt.Println("en otra goroutine")
-      }()
-      \`\`\`
-
-      - \`go f()\` lanza \`f\` y **no espera** a que termine: si \`main\` acaba, el programa termina con ellas.
-      - Para esperar se usa \`sync.WaitGroup\` o channels.
-      - El *scheduler* de Go reparte las goroutines entre los hilos del sistema.
-      - Concurrencia no es paralelismo: concurrencia es **estructura**; paralelismo, ejecución simultánea.
-
-      > «No te comuniques compartiendo memoria; comparte memoria comunicándote.»
-    `, [
+    lesson('go-gor', 'Goroutines', '', [
       predict(`
         func main() {
             var wg sync.WaitGroup
@@ -644,28 +461,12 @@ export default track('go', 'go', [
             }()
         }
         wg.Wait()
-        fmt.Println(total)`, '5050', 'El `Mutex` evita la condición de carrera sobre `total`.'),
-      tf('Lanzar mil goroutines es costoso, como lanzar mil hilos del sistema operativo.', false, 'Cada goroutine empieza con una pila de pocos KB que crece según se necesita; es barato lanzar cientos de miles.'),
-      mc('¿Qué herramienta detecta condiciones de carrera en Go?', ['`go run -race` / `go test -race`', '`go vet` únicamente', '`gofmt`', '`go mod tidy`'], 'El *race detector* instrumenta el programa y avisa de accesos concurrentes sin sincronizar.'),
+        fmt.Println(total)`, '5050', 'El `Mutex` evita la race condition sobre `total`.'),
+      tf('Lanzar mil goroutines es costoso, como lanzar mil threads del sistema operativo.', false, 'Cada goroutine empieza con un stack de pocos KB que crece según se necesita; es barato lanzar cientos de miles.'),
+      mc('¿Qué herramienta detecta race conditions en Go?', ['`go run -race` / `go test -race`', '`go vet` únicamente', '`gofmt`', '`go mod tidy`'], 'El *race detector* instrumenta el programa y avisa de accesos concurrentes sin sincronizar.'),
     ]),
 
-    lesson('go-chan', 'Channels', `
-      Un **channel** es una tubería tipada para comunicar goroutines.
-
-      \`\`\`
-      ch := make(chan int)        // sin búfer: emisor y receptor se sincronizan
-      go func() { ch <- 42 }()    // enviar
-      v := <-ch                   // recibir (bloquea hasta que hay valor)
-
-      buf := make(chan string, 2) // con búfer: no bloquea hasta llenarse
-      close(buf)                  // el emisor cierra; el receptor ve que no hay más
-      for msg := range buf { }    // recibe hasta que se cierra
-      \`\`\`
-
-      - Enviar o recibir en un channel sin búfer **bloquea** hasta que el otro lado está listo.
-      - Solo el **emisor** debe cerrar un channel. Enviar a un channel cerrado provoca *panic*.
-      - Un deadlock ocurre cuando todas las goroutines están bloqueadas: Go lo detecta y aborta.
-    `, [
+    lesson('go-chan', 'Channels', '', [
       predict(`
         func main() {
             ch := make(chan int)
@@ -707,7 +508,7 @@ export default track('go', 'go', [
             ch := make(chan int)
             ch <- 1
             fmt.Println(<-ch)
-        }`, 3, 'Con un channel sin búfer, el envío bloquea esperando a un receptor que nunca llega: *deadlock*.'),
+        }`, 3, 'Con un channel sin buffer, el envío bloquea esperando a un receptor que nunca llega: *deadlock*.'),
       mc('¿Quién debería cerrar un channel?', ['El emisor, cuando no enviará más', 'El receptor', 'Cualquiera, da igual', 'Nadie: se cierra solo'], 'Cerrar un channel dos veces, o enviar a uno cerrado, provoca *panic*.'),
       fill(`
         func main() {
@@ -720,29 +521,7 @@ export default track('go', 'go', [
         }`, ['close'], 'Recibir de un channel cerrado y vacío devuelve el valor cero y `ok == false`.', 'hola true false'),
     ]),
 
-    lesson('go-select', 'select y sync', `
-      \`select\` espera a **varios channels** a la vez y ejecuta el primero que esté listo:
-
-      \`\`\`
-      select {
-      case v := <-datos:
-          procesar(v)
-      case <-time.After(time.Second):
-          fmt.Println("timeout")
-      case <-ctx.Done():
-          return
-      default:
-          // si ningún caso está listo, no bloquea
-      }
-      \`\`\`
-
-      El paquete \`sync\` ofrece primitivas de bajo nivel:
-
-      - \`Mutex\` / \`RWMutex\`: exclusión mutua.
-      - \`WaitGroup\`: esperar a un grupo de goroutines.
-      - \`Once\`: ejecutar algo una sola vez (inicialización perezosa).
-      - \`sync/atomic\`: contadores atómicos sin candado.
-    `, [
+    lesson('go-select', 'select y sync', '', [
       predict(`
         func main() {
             a := make(chan string, 1)
@@ -803,29 +582,7 @@ export default track('go', 'go', [
       ]),
     ]),
 
-    lesson('go-ctx', 'context', `
-      \`context.Context\` propaga **cancelaciones, plazos y valores** a través de las llamadas. Es el primer parámetro de toda función que haga E/S o pueda tardar:
-
-      \`\`\`
-      ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
-      defer cancel()                      // libera recursos siempre
-
-      func descargar(ctx context.Context, url string) error {
-          req, _ := http.NewRequestWithContext(ctx, "GET", url, nil)
-          ...
-      }
-
-      select {
-      case <-ctx.Done():
-          return ctx.Err()                // context.Canceled o context.DeadlineExceeded
-      case r := <-resultado: ...
-      }
-      \`\`\`
-
-      - Al cancelar un contexto, se cancelan también todos sus hijos.
-      - \`WithCancel\`, \`WithTimeout\`, \`WithDeadline\`, \`WithValue\`.
-      - No guardes un contexto en un struct: pásalo como primer argumento.
-    `, [
+    lesson('go-ctx', 'context', '', [
       predict(`
         func main() {
             ctx, cancel := context.WithCancel(context.Background())
@@ -844,7 +601,7 @@ export default track('go', 'go', [
                 fmt.Println("tarde")
             }
         }`, 'context deadline exceeded'),
-      mc('¿Dónde debe ir `context.Context` en la firma de una función?', ['Como primer parámetro', 'Como último parámetro', 'Como campo de un struct', 'Como variable global'], 'Es la convención de toda la biblioteca estándar y del ecosistema.'),
+      mc('¿Dónde debe ir `context.Context` en la firma de una función?', ['Como primer parámetro', 'Como último parámetro', 'Como campo de un struct', 'Como variable global'], 'Es la convención de toda la librería estándar y del ecosistema.'),
       mc('¿Por qué hacer `defer cancel()` justo después de crear un contexto con timeout?', ['Libera los recursos asociados aunque no se llegue al plazo', 'Para que el timeout dure más', 'Para evitar que otras goroutines lo usen', 'Es solo una costumbre sin efecto'], 'Sin `cancel`, el temporizador y los hijos del contexto siguen vivos hasta que vence.'),
       fill(`
         func trabajar(ctx context.Context) string {
@@ -861,36 +618,12 @@ export default track('go', 'go', [
             cancel()
             fmt.Println(trabajar(ctx))
         }`, ['Done'], undefined, 'cancelado'),
-      tf('Cancelar un contexto padre cancela también a todos sus contextos hijos.', true, 'Así se detiene en cascada todo el trabajo asociado a una petición.'),
+      tf('Cancelar un contexto padre cancela también a todos sus contextos hijos.', true, 'Así se detiene en cascada todo el trabajo asociado a un request.'),
     ]),
   ]),
 
-  unit('go4', 'Go profesional', 'experto', 'Genéricos, testing, HTTP/JSON y rendimiento: Go en producción.', [
-    lesson('go-gen', 'Genéricos', `
-      Desde Go 1.18 puedes escribir funciones y tipos parametrizados:
-
-      \`\`\`
-      func Mapear[T, U any](xs []T, f func(T) U) []U {
-          out := make([]U, 0, len(xs))
-          for _, x := range xs { out = append(out, f(x)) }
-          return out
-      }
-
-      type Number interface { ~int | ~int64 | ~float64 }     // restricción: unión de tipos
-
-      func Sumar[T Number](xs []T) T {
-          var total T
-          for _, x := range xs { total += x }
-          return total
-      }
-
-      type Pila[T any] struct{ items []T }
-      \`\`\`
-
-      - \`any\` = sin restricción; \`comparable\` = permite \`==\`; \`cmp.Ordered\` = permite \`<\`.
-      - La biblioteca estándar ya trae \`slices\`, \`maps\` y \`cmp\`: \`slices.Sort\`, \`slices.Contains\`, \`maps.Keys\`.
-      - Úsalos cuando evites duplicar código; no por defecto.
-    `, [
+  unit('go4', 'Go profesional', 'experto', 'Generics, testing, HTTP/JSON y performance: Go en producción.', [
+    lesson('go-gen', 'Generics', '', [
       predict(`
         func Sumar[T int | float64](xs []T) T {
             var total T
@@ -950,44 +683,13 @@ export default track('go', 'go', [
         }`, ['Ordered'], '`cmp.Ordered` agrupa los tipos que admiten `<`, `>`.', '9 b'),
     ]),
 
-    lesson('go-test', 'Testing y tooling', `
-      El testing está en la biblioteca estándar. Archivos \`*_test.go\`, funciones \`TestXxx\`:
-
-      \`\`\`
-      func TestSumar(t *testing.T) {
-          casos := []struct {
-              nombre   string
-              a, b     int
-              esperado int
-          }{
-              {"positivos", 2, 3, 5},
-              {"negativos", -1, -2, -3},
-          }
-          for _, c := range casos {                 // table-driven tests
-              t.Run(c.nombre, func(t *testing.T) {
-                  if got := Sumar(c.a, c.b); got != c.esperado {
-                      t.Errorf("Sumar(%d,%d) = %d, quería %d", c.a, c.b, got, c.esperado)
-                  }
-              })
-          }
-      }
-      \`\`\`
-
-      \`\`\`bash
-      go test ./...           # todos los paquetes
-      go test -race -cover    # detector de carreras y cobertura
-      go vet ./...            # análisis estático
-      go mod init / tidy      # módulos y dependencias
-      \`\`\`
-
-      Los **benchmarks** (\`func BenchmarkXxx(b *testing.B)\`) y el **fuzzing** también vienen incluidos.
-    `, [
+    lesson('go-test', 'Testing y tooling', '', [
       ask('¿Qué comando ejecuta los tests de todos los paquetes del proyecto?', ['go test ./...'], 'El patrón `./...` significa «este directorio y todos los de debajo».'),
       mc('¿Cómo debe llamarse el archivo de tests de `calculadora.go`?', ['`calculadora_test.go`', '`test_calculadora.go`', '`calculadora.test.go`', '`tests/calculadora.go`'], 'El sufijo `_test.go` es lo que reconoce `go test`.'),
       mc('¿Qué es un *table-driven test*?', ['Un test que recorre una tabla de casos (entrada y resultado esperado)', 'Un test de una base de datos', 'Un test que solo se ejecuta en Linux', 'Un test generado automáticamente'], 'Es el estilo idiomático en Go: añadir un caso es añadir una fila.'),
       match('Empareja cada herramienta con su función', [
         ['`go vet`', 'Detecta construcciones sospechosas'],
-        ['`go test -race`', 'Detecta condiciones de carrera'],
+        ['`go test -race`', 'Detecta race conditions'],
         ['`go mod tidy`', 'Sincroniza las dependencias del go.mod'],
         ['`go build`', 'Compila el programa a un binario'],
       ]),
@@ -1000,30 +702,7 @@ export default track('go', 'go', [
       tf('Go necesita un framework externo para ejecutar tests y benchmarks.', false, 'El paquete `testing` y el comando `go test` ya los incluyen.'),
     ]),
 
-    lesson('go-http', 'HTTP y JSON', `
-      Con solo la biblioteca estándar puedes montar una API:
-
-      \`\`\`
-      type Tarea struct {
-          ID     int    \`json:"id"\`
-          Titulo string \`json:"titulo"\`
-          Hecha  bool   \`json:"hecha,omitempty"\`
-      }
-
-      mux := http.NewServeMux()
-      mux.HandleFunc("GET /tareas/{id}", func(w http.ResponseWriter, r *http.Request) {
-          id := r.PathValue("id")
-          w.Header().Set("Content-Type", "application/json")
-          json.NewEncoder(w).Encode(Tarea{ID: 1, Titulo: "aprender Go"})
-      })
-      http.ListenAndServe(":8080", mux)
-      \`\`\`
-
-      - Las **struct tags** controlan cómo se serializa cada campo.
-      - \`json.Marshal(v)\` → \`[]byte\`; \`json.Unmarshal(data, &v)\` → rellena \`v\`.
-      - Configura **timeouts** en el servidor y en el cliente; los valores por defecto no tienen.
-      - \`httptest\` permite probar *handlers* sin red.
-    `, [
+    lesson('go-http', 'HTTP y JSON', '', [
       predict(`
         type Tarea struct {
             ID     int    \`json:"id"\`
@@ -1060,24 +739,7 @@ export default track('go', 'go', [
       mc('¿Qué riesgo tiene `http.ListenAndServe` con un `http.Server` sin timeouts configurados?', ['Un cliente lento puede mantener conexiones abiertas indefinidamente', 'No arranca el servidor', 'Solo acepta una conexión', 'No puede devolver JSON'], 'En producción se configuran `ReadTimeout`, `WriteTimeout` e `IdleTimeout`.'),
     ]),
 
-    lesson('go-perf', 'Rendimiento', `
-      **Mide antes de optimizar.** Go trae las herramientas:
-
-      \`\`\`bash
-      go test -bench=. -benchmem          # tiempo y asignaciones por operación
-      go test -cpuprofile cpu.out
-      go tool pprof cpu.out               # dónde se va la CPU
-      go build -gcflags=-m                # análisis de escape: ¿stack o heap?
-      \`\`\`
-
-      Reglas prácticas:
-
-      - Reduce **asignaciones** en el camino caliente: preasigna con \`make([]T, 0, n)\`.
-      - Usa \`strings.Builder\` para concatenar en bucles.
-      - \`sync.Pool\` reutiliza objetos temporales.
-      - Evita copiar structs grandes en bucles (usa índices o punteros).
-      - El **recolector de basura** de Go es concurrente y de baja latencia; ajústalo con \`GOGC\` y \`GOMEMLIMIT\`.
-    `, [
+    lesson('go-perf', 'Performance', '', [
       predict(`
         var sb strings.Builder
         for i := 0; i < 3; i++ {
@@ -1088,7 +750,7 @@ export default track('go', 'go', [
       mc('¿Qué herramienta muestra qué funciones consumen más CPU?', ['`pprof`', '`gofmt`', '`go vet`', '`go doc`'], '`go tool pprof` analiza perfiles de CPU y memoria.'),
       order('Ordena el proceso correcto de optimización', ['Escribir un benchmark que reproduzca el problema', 'Perfilar para localizar el cuello de botella', 'Optimizar solo ese punto', 'Volver a ejecutar el benchmark para comprobar la mejora']),
       tf('Una variable local siempre vive en el stack en Go.', false, 'Si «escapa» (p. ej. se devuelve su puntero), el compilador la coloca en el heap. `-gcflags=-m` lo muestra.'),
-      mc('¿Para qué sirve `sync.Pool`?', ['Reutilizar objetos temporales para reducir la presión sobre el GC', 'Limitar el número de goroutines', 'Compartir datos entre procesos', 'Hacer un pool de conexiones a la base de datos'], 'Es ideal para búferes que se crean y descartan constantemente.'),
+      mc('¿Para qué sirve `sync.Pool`?', ['Reutilizar objetos temporales para reducir la presión sobre el GC', 'Limitar el número de goroutines', 'Compartir datos entre procesos', 'Hacer un pool de conexiones a la base de datos'], 'Es ideal para buffers que se crean y descartan constantemente.'),
     ]),
   ]),
-])
+]), theory)

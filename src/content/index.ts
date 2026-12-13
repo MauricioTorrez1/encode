@@ -12,6 +12,7 @@ export const TRACKS: TrackMeta[] = [
   { id: 'redes', name: 'Redes', tagline: 'Cómo viajan tus paquetes', glyph: 'IP', color: '#b79bff' },
   { id: 'sistemas', name: 'Diseño de sistemas', tagline: 'Arquitecturas que escalan', glyph: 'Sys', color: '#5fe0a8' },
   { id: 'ingles', name: 'Inglés', tagline: 'English for developers, A1 → C1', glyph: 'En', color: '#ff86c8' },
+  { id: 'entrevistas', name: 'Entrevistas', tagline: 'Patrones y problemas de fácil a casi imposible', glyph: '{ }', color: '#ffd166', lang: 'python' },
 ]
 
 export const CODE_TRACKS = ['python', 'java', 'go', 'rust']
@@ -27,6 +28,7 @@ const LOADERS: Record<string, () => Promise<{ default: Track }>> = {
   redes: () => import('./tracks/redes'),
   sistemas: () => import('./tracks/sistemas'),
   ingles: () => import('./tracks/ingles'),
+  entrevistas: () => import('./tracks/entrevistas'),
 }
 
 export interface Content {

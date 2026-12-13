@@ -10,30 +10,37 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { KATAS } from '../src/content/katas'
 import { CODE_LANGS, ROSETTA } from '../src/content/rosetta'
-import fund from '../src/content/tracks/fund'
-import git from '../src/content/tracks/git'
-import go from '../src/content/tracks/go'
-import ingles from '../src/content/tracks/ingles'
-import java from '../src/content/tracks/java'
-import python from '../src/content/tracks/python'
-import redes from '../src/content/tracks/redes'
-import rust from '../src/content/tracks/rust'
-import sistemas from '../src/content/tracks/sistemas'
+import { ALL_TRACKS } from '../src/content/all'
 import type { Lang } from '../src/content/types'
 import { PY_HARNESS, type PyResult } from '../src/runners/pyharness'
 import { fillBlanks, normOut, wrap } from '../src/runners/wrap'
 
 const RUNNABLE: Lang[] = ['python', 'java', 'go', 'rust']
-interface Job { id: string; lang: Lang; code: string; expect?: string; tests?: [string, string][] }
+interface Job { id: string; lang: Lang; code: string; expect?: string; tests?: [string, string][]; prelude?: string }
 
 const jobs: Job[] = []
-for (const t of [fund, python, java, go, rust, git, redes, sistemas, ingles]) {
+for (const t of ALL_TRACKS) {
   for (const u of t.units) for (const l of u.lessons) for (const e of l.ex) {
     if (!e.lang || !RUNNABLE.includes(e.lang)) continue
     if (e.t === 'predict') jobs.push({ id: e.id, lang: e.lang, code: e.code, expect: e.out })
     if (e.t === 'fill' && e.out !== undefined) jobs.push({ id: e.id, lang: e.lang, code: fillBlanks(e.code, e.ans), expect: e.out })
     if (e.t === 'parsons' && e.out !== undefined) jobs.push({ id: e.id, lang: e.lang, code: e.lines.join('\n'), expect: e.out })
-    if (e.t === 'code') jobs.push({ id: e.id, lang: e.lang, code: e.solution, expect: e.out, tests: e.tests })
+    if (e.t === 'code') jobs.push({ id: e.id, lang: e.lang, code: e.solution, expect: e.out, tests: e.tests, prelude: e.prelude })
+  }
+}
+// Ejemplos de la teoría: un bloque de código seguido de un bloque ```out se ejecuta y se compara.
+const TRACK_LANG: Record<string, Lang> = { python: 'python', java: 'java', go: 'go', rust: 'rust' }
+for (const t of ALL_TRACKS) {
+  for (const u of t.units) for (const l of u.lessons) {
+    const fences = [...l.theory.matchAll(/```([^\n]*)\n([\s\S]*?)\n```/g)]
+    fences.forEach((f, i) => {
+      const next = fences[i + 1]
+      if (!next || next[1].trim() !== 'out') return
+      const between = l.theory.slice(f.index! + f[0].length, next.index)
+      if (between.trim()) return
+      const lang = (f[1].trim() || TRACK_LANG[t.id]) as Lang
+      if (RUNNABLE.includes(lang)) jobs.push({ id: `${l.id}:teoría#${i + 1}`, lang, code: f[2], expect: next[2] })
+    })
   }
 }
 for (const r of ROSETTA) for (const l of CODE_LANGS) jobs.push({ id: `rosetta:${r.id}:${l}`, lang: l, code: r.code[l], expect: r.out })
@@ -63,8 +70,8 @@ async function run(job: Job): Promise<string> {
     const src = wrap(job.lang, job.code)
     let res: { stdout: string; stderr: string; code: number }
     if (job.lang === 'python' && job.tests) {
-      const driver = `${PY_HARNESS}\nimport sys, json\njob = json.load(sys.stdin)\nprint(__encode_run(job["code"], job["tests"]))`
-      res = await sh('python3', ['-c', driver], dir, JSON.stringify({ code: src, tests: job.tests }))
+      const driver = `${PY_HARNESS}\nimport sys, json\njob = json.load(sys.stdin)\nprint(__encode_run(job["code"], job["tests"], job.get("prelude") or ""))`
+      res = await sh('python3', ['-c', driver], dir, JSON.stringify({ code: src, tests: job.tests, prelude: job.prelude }))
       const r = JSON.parse(res.stdout) as PyResult
       if (r.error) problem = `error: ${r.error}`
       else {

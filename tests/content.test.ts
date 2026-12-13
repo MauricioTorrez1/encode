@@ -2,21 +2,13 @@
 import { describe, expect, it } from 'vitest'
 import { KATAS } from '../src/content/katas'
 import { indexContent } from '../src/content'
-import fund from '../src/content/tracks/fund'
-import git from '../src/content/tracks/git'
-import go from '../src/content/tracks/go'
-import ingles from '../src/content/tracks/ingles'
-import java from '../src/content/tracks/java'
-import python from '../src/content/tracks/python'
-import redes from '../src/content/tracks/redes'
-import rust from '../src/content/tracks/rust'
-import sistemas from '../src/content/tracks/sistemas'
+import { ALL_TRACKS } from '../src/content/all'
 import type { Ex } from '../src/content/types'
 import { scenario } from '../src/git/engine'
 import { ALT } from '../src/runners/wrap'
 import { grade, type Answer } from '../src/engine/check'
 
-const tracks = [fund, python, java, go, rust, git, redes, sistemas, ingles]
+const tracks = ALL_TRACKS
 const content = indexContent(tracks)
 const all = [...content.ex.values()]
 
@@ -110,5 +102,30 @@ describe('la respuesta correcta de cada ejercicio es aceptada por el corrector',
   it('las respuestas incorrectas típicas se rechazan', () => {
     const mcs = all.map((x) => x.ex).filter((e) => e.t === 'mc')
     for (const e of mcs) if (e.t === 'mc') expect(grade(e, (e.ans + 1) % e.opts.length)).toBe(false)
+  })
+})
+
+describe('calidad pedagógica', () => {
+  // Toda la teoría vive en src/content/theory/<ruta>.md, en tarjetas separadas por ---.
+  for (const t of ALL_TRACKS) {
+    it(`${t.id}: cada lección tiene teoría en varias tarjetas con resumen o consejo`, () => {
+      for (const u of t.units) for (const l of u.lessons) {
+        const pages = l.theory.split(/\n-{3,}\n/)
+        expect(pages.length, `${l.id}: tarjetas`).toBeGreaterThanOrEqual(3)
+        expect(l.theory.length, `${l.id}: longitud`).toBeGreaterThan(1200)
+      }
+    })
+  }
+  it('los problemas con nivel tienen pistas, tests y explicación', () => {
+    const problems = all.map((x) => x.ex).filter((e) => e.t === 'code' && e.level)
+    expect(problems.length).toBeGreaterThanOrEqual(60)
+    for (const e of problems) {
+      if (e.t !== 'code') continue
+      expect(e.hints?.length ?? 0, `${e.id}: pistas`).toBeGreaterThanOrEqual(2)
+      expect(e.tests?.length ?? 0, `${e.id}: tests`).toBeGreaterThanOrEqual(2)
+      expect((e.why ?? '').length, `${e.id}: explicación`).toBeGreaterThan(30)
+    }
+    const levels = new Set(problems.map((e) => (e.t === 'code' ? e.level : 0)))
+    expect([...levels].sort()).toEqual([1, 2, 3, 4, 5])
   })
 })

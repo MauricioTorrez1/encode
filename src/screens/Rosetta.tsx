@@ -27,7 +27,7 @@ export function RosettaScreen() {
                     <div key={l}><span className={`langtag lang-${l}`}>{LANG_NAME[l]}</span><CodeBlock code={r.code[l]} lang={l} /></div>
                   ))}
                 </div>
-                <p className="muted small">Salida de los cuatro: <code className="ic">{r.out.replace(/\n/g, ' ⏎ ')}</code></p>
+                <p className="muted small">Output de los cuatro: <code className="ic">{r.out.replace(/\n/g, ' ⏎ ')}</code></p>
               </>
             )}
           </section>
