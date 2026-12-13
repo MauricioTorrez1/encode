@@ -1,28 +1,9 @@
-import { ask, bug, code, fill, lesson, match, mc, order, parsons, predict, tf, track, unit } from '../dsl'
+import theory from '../theory/java.md?raw'
+import { ask, bug, code, fill, lesson, match, mc, order, parsons, predict, tf, track, unit, withTheory } from '../dsl'
 
-export default track('java', 'java', [
+export default withTheory(track('java', 'java', [
   unit('jv1', 'Sintaxis', 'basico', 'Tipos estáticos, control de flujo, strings y arrays: la base de todo programa Java.', [
-    lesson('j-hello', 'Estructura y tipos', `
-      Todo el código Java vive dentro de una **clase**, y el programa empieza en \`main\`:
-
-      \`\`\`
-      public class Main {
-          public static void main(String[] args) {
-              int edad = 30;            // entero de 32 bits
-              double precio = 9.99;     // decimal de 64 bits
-              boolean activo = true;
-              char inicial = 'A';       // un carácter: comillas simples
-              String nombre = "Ada";    // objeto: comillas dobles
-              var total = edad * 2;     // var infiere el tipo (int)
-              System.out.println(nombre + " " + total);
-          }
-      }
-      \`\`\`
-
-      - Java es de **tipado estático**: el tipo se fija al compilar.
-      - Tipos primitivos: \`int\`, \`long\`, \`double\`, \`boolean\`, \`char\`… No son objetos.
-      - Dividir dos \`int\` da un \`int\`: \`7 / 2\` es \`3\`.
-    `, [
+    lesson('j-hello', 'Estructura y tipos', '', [
       predict(`
         int a = 7;
         int b = 2;
@@ -56,25 +37,7 @@ export default track('java', 'java', [
       ask('¿Cómo se llama el método donde empieza a ejecutarse un programa Java?', ['main', 'main()'], 'La JVM busca `public static void main(String[] args)`.'),
     ]),
 
-    lesson('j-ctrl', 'Control de flujo', `
-      \`\`\`
-      if (nota >= 5) { ... } else if (nota >= 3) { ... } else { ... }
-
-      for (int i = 0; i < 3; i++) { ... }
-      for (String s : lista) { ... }        // for-each
-      while (n > 0) { n--; }
-
-      String tipo = switch (dia) {           // switch como expresión
-          case "SAB", "DOM" -> "finde";
-          default -> "laboral";
-      };
-      \`\`\`
-
-      - La condición debe ser un \`boolean\` (no vale un \`int\` como en C).
-      - \`&&\` y \`||\` cortocircuitan; \`!\` niega.
-      - El \`switch\` con flechas no necesita \`break\` y devuelve un valor.
-      - Operador ternario: \`cond ? a : b\`.
-    `, [
+    lesson('j-ctrl', 'Control de flujo', '', [
       predict(`
         int total = 0;
         for (int i = 1; i <= 4; i++) {
@@ -115,24 +78,7 @@ export default track('java', 'java', [
       mc('¿Qué imprime `System.out.println(5 > 3 && 2 > 4);`?', ['false', 'true', '1', 'No compila'], '`&&` exige que ambas condiciones sean verdaderas.'),
     ]),
 
-    lesson('j-str', 'Strings', `
-      \`String\` es un **objeto inmutable**: cada operación devuelve uno nuevo.
-
-      \`\`\`
-      String s = "Hola Mundo";
-      s.length();            // 10
-      s.charAt(0);           // 'H'
-      s.substring(0, 4);     // "Hola"
-      s.toUpperCase();       // "HOLA MUNDO"
-      s.contains("Mun");     // true
-      s.split(" ");          // ["Hola", "Mundo"]
-      String.format("%s tiene %d", "Ada", 36);
-      \`\`\`
-
-      > Compara contenido con \`.equals()\`. El operador \`==\` compara **referencias**: si son el mismo objeto.
-
-      Para concatenar en un bucle usa \`StringBuilder\`: evita crear miles de strings intermedios.
-    `, [
+    lesson('j-str', 'Strings', '', [
       predict(`
         String a = "java";
         String b = new String("java");
@@ -174,29 +120,7 @@ export default track('java', 'java', [
         }`, 'edocne'),
     ]),
 
-    lesson('j-arr', 'Arrays y métodos', `
-      Un **array** tiene tamaño fijo y elementos del mismo tipo:
-
-      \`\`\`
-      int[] nums = {3, 1, 2};
-      int[] ceros = new int[5];          // [0, 0, 0, 0, 0]
-      nums.length;                       // 3 (sin paréntesis)
-      Arrays.sort(nums);
-      Arrays.toString(nums);             // "[1, 2, 3]"
-      \`\`\`
-
-      Un **método** declara tipo de retorno y tipos de parámetros:
-
-      \`\`\`
-      static int sumar(int a, int b) {
-          return a + b;
-      }
-      \`\`\`
-
-      - Java pasa todo **por valor**; con objetos y arrays, el valor es la referencia.
-      - **Sobrecarga**: varios métodos con el mismo nombre y distintos parámetros.
-      - Acceder fuera de rango lanza \`ArrayIndexOutOfBoundsException\`.
-    `, [
+    lesson('j-arr', 'Arrays y métodos', '', [
       predict(`
         int[] nums = {5, 3, 8};
         Arrays.sort(nums);
@@ -267,31 +191,7 @@ export default track('java', 'java', [
   ]),
 
   unit('jv2', 'Orientación a objetos', 'basico', 'Clases, herencia, interfaces, records y enums: cómo se modela un dominio en Java.', [
-    lesson('j-class', 'Clases y objetos', `
-      Una clase agrupa **estado** (campos) y **comportamiento** (métodos):
-
-      \`\`\`
-      public class Cuenta {
-          private double saldo;              // encapsulado
-          private final String titular;      // no cambia tras construir
-
-          public Cuenta(String titular) {    // constructor
-              this.titular = titular;
-          }
-
-          public void depositar(double cantidad) {
-              if (cantidad <= 0) throw new IllegalArgumentException();
-              saldo += cantidad;
-          }
-
-          public double getSaldo() { return saldo; }
-      }
-      \`\`\`
-
-      - \`private\` oculta los detalles; el acceso pasa por métodos que protegen las invariantes.
-      - \`static\` pertenece a la clase, no a cada objeto.
-      - \`final\` en un campo: se asigna una vez.
-    `, [
+    lesson('j-class', 'Clases y objetos', '', [
       predict(`
         class Contador {
             private int n;
@@ -339,29 +239,7 @@ export default track('java', 'java', [
         }`, 4, 'Un campo `final` no se puede reasignar después del constructor.'),
     ]),
 
-    lesson('j-inh', 'Herencia y polimorfismo', `
-      \`extends\` crea una subclase que hereda campos y métodos, y puede **sobrescribirlos**:
-
-      \`\`\`
-      class Animal {
-          String sonido() { return "..."; }
-      }
-
-      class Perro extends Animal {
-          @Override
-          String sonido() { return "Guau"; }
-      }
-
-      Animal a = new Perro();    // tipo declarado: Animal; objeto real: Perro
-      a.sonido();                // "Guau" — se decide en tiempo de ejecución
-      \`\`\`
-
-      - \`super(...)\` llama al constructor de la clase madre; \`super.metodo()\`, a su versión.
-      - \`@Override\` pide al compilador que verifique que realmente sobrescribes algo.
-      - Java solo permite heredar de **una** clase.
-
-      > Prefiere la composición a la herencia: hereda solo cuando hay una relación «es un» genuina.
-    `, [
+    lesson('j-inh', 'Herencia y polimorfismo', '', [
       predict(`
         class Animal {
             String sonido() { return "..."; }
@@ -406,31 +284,7 @@ export default track('java', 'java', [
         System.out.println(new Cuadrado().info());`, 'area=4.0', '`info()` está en `Figura`, pero `area()` se resuelve en el objeto real.'),
     ]),
 
-    lesson('j-iface', 'Interfaces y clases abstractas', `
-      Una **interfaz** define un contrato: qué métodos existen, no cómo se implementan.
-
-      \`\`\`
-      interface Notificador {
-          void enviar(String mensaje);
-          default void saludar() { enviar("hola"); }   // implementación por defecto
-      }
-
-      class Email implements Notificador {
-          public void enviar(String mensaje) { ... }
-      }
-      \`\`\`
-
-      Una **clase abstracta** puede tener estado y métodos implementados, pero no se puede instanciar:
-
-      \`\`\`
-      abstract class Figura {
-          abstract double area();
-          String describir() { return "Area: " + area(); }
-      }
-      \`\`\`
-
-      > Programa contra interfaces: \`List<String> xs = new ArrayList<>()\`. Podrás cambiar la implementación sin tocar el resto.
-    `, [
+    lesson('j-iface', 'Interfaces y clases abstractas', '', [
       predict(`
         interface Saludo {
             String texto();
@@ -466,31 +320,7 @@ export default track('java', 'java', [
         System.out.println(suma.aplicar(3, 4) + " " + producto.aplicar(3, 4));`, '7 12', 'Una interfaz con un único método abstracto se puede implementar con una lambda.'),
     ]),
 
-    lesson('j-rec', 'Records y enums', `
-      Un **record** es una clase de datos inmutable: genera constructor, accesores, \`equals\`, \`hashCode\` y \`toString\`.
-
-      \`\`\`
-      record Punto(int x, int y) {
-          double distancia() { return Math.sqrt(x * x + y * y); }
-      }
-      var p = new Punto(3, 4);
-      p.x();                    // accesor (sin «get»)
-      \`\`\`
-
-      Un **enum** es un conjunto cerrado de constantes con tipo, que puede tener campos y métodos:
-
-      \`\`\`
-      enum Estado { PENDIENTE, PAGADO, ENVIADO }
-
-      enum Plan {
-          FREE(0), PRO(10);
-          final int precio;
-          Plan(int precio) { this.precio = precio; }
-      }
-      \`\`\`
-
-      Usa enums en lugar de strings o enteros «mágicos»: el compilador detecta los errores.
-    `, [
+    lesson('j-rec', 'Records y enums', '', [
       predict(`
         record Punto(int x, int y) {}
         Punto a = new Punto(1, 2);
@@ -527,26 +357,7 @@ export default track('java', 'java', [
   ]),
 
   unit('jv3', 'Biblioteca estándar', 'intermedio', 'Colecciones, genéricos, excepciones y Optional: las herramientas de cada día.', [
-    lesson('j-coll', 'Colecciones', `
-      Las tres interfaces que usarás a diario:
-
-      \`\`\`
-      List<String> lista = new ArrayList<>();     // ordenada, admite duplicados
-      lista.add("a"); lista.get(0); lista.size();
-
-      Set<String> unicos = new HashSet<>();        // sin duplicados, búsqueda O(1)
-      unicos.add("a"); unicos.contains("a");
-
-      Map<String, Integer> edades = new HashMap<>();   // clave → valor
-      edades.put("ana", 30);
-      edades.getOrDefault("luis", 0);
-      for (var e : edades.entrySet()) { e.getKey(); e.getValue(); }
-      \`\`\`
-
-      - \`List.of(...)\`, \`Set.of(...)\`, \`Map.of(...)\` crean colecciones **inmutables**.
-      - \`HashMap\` no garantiza orden; \`LinkedHashMap\` conserva el de inserción; \`TreeMap\` ordena por clave.
-      - \`ArrayDeque\` sirve como pila y como cola.
-    `, [
+    lesson('j-coll', 'Colecciones', '', [
       predict(`
         List<String> langs = new ArrayList<>();
         langs.add("go");
@@ -588,26 +399,7 @@ export default track('java', 'java', [
         System.out.println(pila.pop() + " " + pila.peek());`, '3 2', '`push`/`pop` trabajan por la cabeza: último en entrar, primero en salir.'),
     ]),
 
-    lesson('j-gen', 'Genéricos', `
-      Los genéricos parametrizan clases y métodos por tipo, con seguridad en compilación:
-
-      \`\`\`
-      class Caja<T> {
-          private final T valor;
-          Caja(T valor) { this.valor = valor; }
-          T get() { return valor; }
-      }
-
-      static <T extends Comparable<T>> T maximo(T a, T b) {
-          return a.compareTo(b) >= 0 ? a : b;
-      }
-      \`\`\`
-
-      - \`<T extends X>\` restringe T a subtipos de X.
-      - Los tipos primitivos no valen como parámetro: se usa \`Integer\`, \`Double\`… (*autoboxing*).
-      - Comodines: \`List<? extends Number>\` para **leer**, \`List<? super Integer>\` para **escribir** (regla PECS).
-      - **Borrado de tipos**: en ejecución, \`List<String>\` y \`List<Integer>\` son la misma clase.
-    `, [
+    lesson('j-gen', 'Genéricos', '', [
       predict(`
         class Caja<T> {
             private final T valor;
@@ -643,27 +435,7 @@ export default track('java', 'java', [
       tf('En tiempo de ejecución, la JVM distingue entre `List<String>` y `List<Integer>`.', false, 'Por el borrado de tipos (*type erasure*), ambos son simplemente `List`.'),
     ]),
 
-    lesson('j-exc', 'Excepciones', `
-      \`\`\`
-      try {
-          procesar(archivo);
-      } catch (FileNotFoundException e) {
-          log.warn("no existe", e);
-      } catch (IOException | TimeoutException e) {
-          throw new ServicioException("fallo al procesar", e);   // conserva la causa
-      } finally {
-          limpiar();        // siempre se ejecuta
-      }
-
-      try (var lector = new BufferedReader(new FileReader(ruta))) {
-          return lector.readLine();
-      }                     // try-with-resources: cierra solo
-      \`\`\`
-
-      - **Checked** (\`IOException\`): el compilador obliga a capturarlas o declararlas con \`throws\`.
-      - **Unchecked** (\`RuntimeException\`): errores de programación como \`NullPointerException\`.
-      - No captures \`Exception\` a ciegas ni te tragues el error con un \`catch\` vacío.
-    `, [
+    lesson('j-exc', 'Excepciones', '', [
       predict(`
         try {
             int[] a = new int[2];
@@ -725,24 +497,7 @@ export default track('java', 'java', [
         1`, '`finally` se ejecuta incluso cuando el `try` hace `return`.'),
     ]),
 
-    lesson('j-opt', 'Optional y null', `
-      \`null\` es la causa del error más famoso de Java: \`NullPointerException\`. \`Optional<T>\` hace **explícita** la ausencia de valor:
-
-      \`\`\`
-      Optional<Usuario> buscar(String id) { ... }
-
-      String nombre = buscar("42")
-          .map(Usuario::nombre)
-          .orElse("anónimo");
-
-      buscar("42").ifPresent(u -> enviarEmail(u));
-      Usuario u = buscar("42").orElseThrow(() -> new NoEncontrado("42"));
-      \`\`\`
-
-      - Úsalo como **tipo de retorno**, no en campos ni parámetros.
-      - Evita \`.get()\` sin comprobar: es volver a tener un NPE con otro nombre.
-      - \`Objects.requireNonNull(x)\` valida argumentos al principio de un método.
-    `, [
+    lesson('j-opt', 'Optional y null', '', [
       predict(`
         Optional<String> nombre = Optional.empty();
         System.out.println(nombre.orElse("anonimo"));
@@ -769,21 +524,7 @@ export default track('java', 'java', [
   ]),
 
   unit('jv4', 'Java funcional y concurrente', 'avanzado', 'Lambdas, streams, hilos y cómo gestiona la memoria la JVM.', [
-    lesson('j-lambda', 'Lambdas e interfaces funcionales', `
-      Una **lambda** es una función anónima. Implementa una *interfaz funcional* (un solo método abstracto):
-
-      \`\`\`
-      Function<Integer, Integer> doble = x -> x * 2;        // T -> R
-      Predicate<String> vacio = s -> s.isEmpty();           // T -> boolean
-      Supplier<List<String>> crear = ArrayList::new;        // () -> T
-      Consumer<String> imprimir = System.out::println;      // T -> void
-      BiFunction<Integer, Integer, Integer> suma = (a, b) -> a + b;
-      Comparator<String> porLongitud = Comparator.comparing(String::length);
-      \`\`\`
-
-      - \`Clase::metodo\` es una **referencia a método**: una lambda más corta.
-      - Una lambda solo captura variables locales *efectivamente finales*.
-    `, [
+    lesson('j-lambda', 'Lambdas e interfaces funcionales', '', [
       predict(`
         Function<Integer, Integer> doble = x -> x * 2;
         Function<Integer, Integer> masUno = x -> x + 1;
@@ -811,25 +552,7 @@ export default track('java', 'java', [
         nombres.forEach(n -> System.out.print(n.toUpperCase() + " "));`, 'ANA LUIS'),
     ]),
 
-    lesson('j-stream', 'Streams', `
-      Un **stream** procesa colecciones de forma declarativa: *fuente → operaciones intermedias → operación terminal*.
-
-      \`\`\`
-      List<String> nombres = usuarios.stream()
-          .filter(u -> u.edad() >= 18)                 // intermedia (perezosa)
-          .sorted(Comparator.comparing(Usuario::nombre))
-          .map(Usuario::nombre)
-          .toList();                                   // terminal
-
-      Map<String, List<Usuario>> porCiudad =
-          usuarios.stream().collect(Collectors.groupingBy(Usuario::ciudad));
-      \`\`\`
-
-      - Las operaciones intermedias no hacen nada hasta que llega la terminal.
-      - Terminales: \`toList()\`, \`collect\`, \`count\`, \`sum\`, \`reduce\`, \`findFirst\`, \`anyMatch\`, \`forEach\`.
-      - Un stream se consume una sola vez.
-      - \`IntStream.range(0, n)\` sustituye a muchos bucles con índice.
-    `, [
+    lesson('j-stream', 'Streams', '', [
       predict(`
         List<Integer> nums = List.of(1, 2, 3, 4, 5, 6);
         System.out.println(nums.stream().filter(n -> n % 2 == 0).map(n -> n * n).toList());`, '[4, 16, 36]'),
@@ -884,27 +607,7 @@ export default track('java', 'java', [
         }`, 'BRUNO,LUIS,MARTA'),
     ]),
 
-    lesson('j-conc', 'Concurrencia', `
-      \`\`\`
-      ExecutorService pool = Executors.newFixedThreadPool(4);
-      Future<Integer> futuro = pool.submit(() -> calcular());
-      int r = futuro.get();          // bloquea hasta tener el resultado
-      pool.shutdown();
-
-      CompletableFuture.supplyAsync(() -> descargar(url))
-          .thenApply(this::parsear)
-          .thenAccept(this::guardar);
-      \`\`\`
-
-      - **Condición de carrera**: dos hilos modifican el mismo dato sin coordinarse. \`contador++\` no es atómico.
-      - Soluciones: \`synchronized\`, \`AtomicInteger\`, \`ConcurrentHashMap\`, o no compartir estado mutable.
-      - **Deadlock**: dos hilos esperan cada uno el candado del otro.
-      - **Hilos virtuales** (Java 21): hilos ligeros gestionados por la JVM; se pueden crear millones para tareas de E/S.
-
-      \`\`\`
-      try (var exec = Executors.newVirtualThreadPerTaskExecutor()) { exec.submit(tarea); }
-      \`\`\`
-    `, [
+    lesson('j-conc', 'Concurrencia', '', [
       predict(`
         ExecutorService pool = Executors.newFixedThreadPool(2);
         Future<Integer> f = pool.submit(() -> 6 * 7);
@@ -939,22 +642,7 @@ export default track('java', 'java', [
         System.out.println(c.valor());`, ['synchronized'], 'Solo un hilo a la vez puede ejecutar un método `synchronized` del mismo objeto.', '1000'),
     ]),
 
-    lesson('j-mem', 'JVM y memoria', `
-      El código Java se compila a **bytecode**, que la JVM interpreta y optimiza en caliente (compilador **JIT**).
-
-      - **Stack**: uno por hilo. Guarda las llamadas, variables locales primitivas y referencias.
-      - **Heap**: compartido. Ahí viven todos los objetos.
-      - **Garbage Collector**: libera los objetos a los que ya no llega ninguna referencia.
-
-      Errores típicos:
-
-      - \`StackOverflowError\`: recursión demasiado profunda (o infinita).
-      - \`OutOfMemoryError\`: heap lleno; a menudo por una **fuga**: una colección estática o caché que crece sin límite.
-
-      Herramientas: \`-Xmx2g\` (tamaño máximo de heap), \`jcmd\`, \`jstack\` (volcado de hilos), VisualVM y Java Flight Recorder.
-
-      > El GC evita liberar memoria a mano, pero no evita las fugas: si mantienes la referencia, el objeto sigue vivo.
-    `, [
+    lesson('j-mem', 'JVM y memoria', '', [
       mc('¿Dónde se almacenan los objetos creados con `new`?', ['En el heap', 'En el stack', 'En el bytecode', 'En el registro de la CPU'], 'En el stack solo queda la referencia (y los primitivos locales).'),
       mc('¿Qué error produce una recursión sin caso base?', ['`StackOverflowError`', '`OutOfMemoryError`', '`NullPointerException`', '`ClassNotFoundException`'], 'Cada llamada añade un marco a la pila hasta agotarla.'),
       match('Empareja cada pieza con su función', [
@@ -974,30 +662,7 @@ export default track('java', 'java', [
   ]),
 
   unit('jv5', 'Java profesional', 'experto', 'El Java moderno y el ecosistema de build y testing que usan los equipos.', [
-    lesson('j-modern', 'Java moderno', `
-      Desde Java 17–21, el lenguaje modela datos de forma mucho más expresiva:
-
-      \`\`\`
-      sealed interface Figura permits Circulo, Rectangulo {}
-      record Circulo(double radio) implements Figura {}
-      record Rectangulo(double ancho, double alto) implements Figura {}
-
-      static double area(Figura f) {
-          return switch (f) {                        // exhaustivo: sin default
-              case Circulo c -> Math.PI * c.radio() * c.radio();
-              case Rectangulo(double w, double h) -> w * h;   // desestructura el record
-          };
-      }
-
-      if (obj instanceof String s && !s.isEmpty()) { ... }    // pattern matching
-
-      String json = """
-          {"lang": "java"}
-          """;                                        // bloque de texto
-      \`\`\`
-
-      \`sealed\` cierra la jerarquía: el compilador sabe todos los casos y avisa si olvidas uno.
-    `, [
+    lesson('j-modern', 'Java moderno', '', [
       predict(`
         Object o = "encode";
         if (o instanceof String s && s.length() > 3) {
@@ -1040,35 +705,7 @@ export default track('java', 'java', [
         System.out.println(texto.lines().count());`, '2', 'Los bloques de texto conservan los saltos de línea y eliminan la sangría común.'),
     ]),
 
-    lesson('j-build', 'Build y testing', `
-      Nadie compila a mano en un proyecto real: **Maven** (\`pom.xml\`) o **Gradle** (\`build.gradle.kts\`) gestionan dependencias, compilación, tests y empaquetado.
-
-      \`\`\`bash
-      mvn test          # compila y ejecuta los tests
-      mvn package       # genera el .jar
-      ./gradlew build   # equivalente en Gradle
-      \`\`\`
-
-      Tests con **JUnit 5**:
-
-      \`\`\`
-      class CalculadoraTest {
-          @Test
-          void suma_dos_numeros() {
-              assertEquals(5, new Calculadora().sumar(2, 3));
-          }
-
-          @Test
-          void division_por_cero_lanza() {
-              assertThrows(ArithmeticException.class, () -> calc.dividir(1, 0));
-          }
-      }
-      \`\`\`
-
-      - **Mockito** simula dependencias: \`when(repo.buscar(1)).thenReturn(usuario)\`.
-      - Estructura estándar: \`src/main/java\` y \`src/test/java\`.
-      - **Spring Boot** es el framework dominante para servicios backend.
-    `, [
+    lesson('j-build', 'Build y testing', '', [
       mc('¿Qué archivo define las dependencias de un proyecto Maven?', ['`pom.xml`', '`package.json`', '`build.gradle`', '`Cargo.toml`'], 'Gradle usa `build.gradle(.kts)`; `package.json` es de Node y `Cargo.toml` de Rust.'),
       ask('¿Qué anotación marca un método como test en JUnit 5?', ['@Test', 'Test'], 'JUnit descubre y ejecuta los métodos anotados con `@Test`.'),
       mc('¿Qué comprueba `assertEquals(5, calc.sumar(2, 3))`?', ['Que el resultado real sea igual al esperado, 5', 'Que el método no devuelva null', 'Que el método tarde menos de 5 ms', 'Que se lance una excepción'], 'El primer argumento es el valor esperado; el segundo, el real.'),
@@ -1082,4 +719,4 @@ export default track('java', 'java', [
       mc('¿En qué carpeta van los tests en la estructura estándar?', ['`src/test/java`', '`src/main/java`', '`test/`', '`target/`'], '`target/` (Maven) o `build/` (Gradle) contienen la salida generada y no se suben a git.'),
     ]),
   ]),
-])
+]), theory)
