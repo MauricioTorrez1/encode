@@ -347,18 +347,15 @@ True False
 
 ¿Qué dos números de una lista **ordenada** suman 10?
 
-```text
-[1, 3, 4, 6, 8, 11]      suma = 1 + 11 = 12 → demasiado: mueve der ←
- i               d
-[1, 3, 4, 6, 8, 11]      suma = 1 + 8 = 9  → poco: mueve izq →
- i            d
-[1, 3, 4, 6, 8, 11]      suma = 3 + 8 = 11 → demasiado: mueve der ←
-    i         d
-[1, 3, 4, 6, 8, 11]      suma = 3 + 6 = 9  → poco: mueve izq →
-    i      d
-[1, 3, 4, 6, 8, 11]      suma = 4 + 6 = 10 ✓
-       i   d
-```
+Lista `[1, 3, 4, 6, 8, 11]`, buscamos 10:
+
+| izq | der | suma | Qué hacemos |
+|---|---|---|---|
+| 1 | 11 | 12 | Demasiado: mueve **der** ← |
+| 1 | 8 | 9 | Poco: mueve **izq** → |
+| 3 | 8 | 11 | Demasiado: mueve **der** ← |
+| 3 | 6 | 9 | Poco: mueve **izq** → |
+| 4 | 6 | 10 | ✓ Encontrado |
 
 La regla funciona **porque está ordenada**: si la suma es demasiado grande, el único modo de reducirla es bajar el número de la derecha.
 

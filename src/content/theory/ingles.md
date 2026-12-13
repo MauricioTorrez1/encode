@@ -12,12 +12,12 @@ En español distinguimos **ser** («soy programador») y **estar** («estoy cans
 | We (nosotros) | We **are** | We're |
 | They (ellos) | They **are** | They're |
 
-```text
-I am a developer.            Soy desarrollador.
-She is from Mexico.          Es de México.
-We are in a meeting.         Estamos en una reunión.
-The server is down.          El servidor está caído.
-```
+| Inglés | Español |
+|---|---|
+| I am a developer. | Soy desarrollador. |
+| She is from Mexico. | Es de México. |
+| We are in a meeting. | Estamos en una reunión. |
+| The server is down. | El servidor está caído. |
 
 ---
 
@@ -25,19 +25,19 @@ The server is down.          El servidor está caído.
 
 **Negativa**: añade **not** después del verbo.
 
-```text
-I am not ready.        →  I'm not ready.
-He is not here.        →  He isn't here.
-They are not online.   →  They aren't online.
-```
+| Inglés | Español |
+|---|---|
+| I am not ready. | →  I'm not ready. |
+| He is not here. | →  He isn't here. |
+| They are not online. | →  They aren't online. |
 
 **Pregunta**: pon el verbo **delante** del sujeto.
 
-```text
-Are you a developer?        Yes, I am. / No, I'm not.
-Is the build green?         Yes, it is. / No, it isn't.
-Where is the meeting?
-```
+| Inglés | Español |
+|---|---|
+| Are you a developer? | Yes, I am. / No, I'm not. |
+| Is the build green? | Yes, it is. / No, it isn't. |
+| Where is the meeting? | ¿Dónde es la reunión? |
 
 > En las respuestas cortas afirmativas no se usa contracción: se dice *Yes, I am*, nunca *Yes, I'm*.
 
@@ -51,11 +51,11 @@ Where is the meeting?
 
 Otros usos de *to be* que no son evidentes:
 
-```text
-I'm hungry / cold / right / wrong.   Tengo hambre / frío / razón. / Me equivoco.
-It's 3 o'clock.                      Son las 3.
-There is a bug. / There are bugs.    Hay un error. / Hay errores.
-```
+| Inglés | Español |
+|---|---|
+| I'm hungry / cold / right / wrong. | Tengo hambre / frío / razón. / Me equivoco. |
+| It's 3 o'clock. | Son las 3. |
+| There is a bug. / There are bugs. | Hay un error. / Hay errores. |
 
 ---
 
@@ -72,12 +72,12 @@ There is a bug. / There are bugs.    Hay un error. / Hay errores.
 
 El **present simple** expresa **hábitos, rutinas y hechos**: lo que haces normalmente, no lo que haces en este momento.
 
-```text
-I work at a startup.              Trabajo en una startup.
-She writes tests every day.       Escribe tests todos los días.
-Python uses indentation.          Python usa sangría.
-We deploy on Thursdays.           Desplegamos los jueves.
-```
+| Inglés | Español |
+|---|---|
+| I work at a startup. | Trabajo en una startup. |
+| She writes tests every day. | Escribe tests todos los días. |
+| Python uses indentation. | Python usa sangría. |
+| We deploy on Thursdays. | Desplegamos los jueves. |
 
 Con **he, she, it** el verbo lleva **-s** al final. Es el error más común de todo el idioma.
 
@@ -94,13 +94,13 @@ Con **he, she, it** el verbo lleva **-s** al final. Es el error más común de t
 
 Para negar y preguntar se usa el auxiliar **do** (o **does** con he/she/it), y entonces el verbo vuelve a su forma básica, **sin -s**:
 
-```text
-I don't use Windows.              No uso Windows.
-He doesn't like meetings.         No le gustan las reuniones.
-Do you write unit tests?          ¿Escribes tests unitarios?
-Does she work remotely?           ¿Trabaja en remoto?
-What time does the standup start?
-```
+| Inglés | Español |
+|---|---|
+| I don't use Windows. | No uso Windows. |
+| He doesn't like meetings. | No le gustan las reuniones. |
+| Do you write unit tests? | ¿Escribes tests unitarios? |
+| Does she work remotely? | ¿Trabaja en remoto? |
+| What time does the standup start? | ¿A qué hora empieza el daily? |
 
 !> Error típico: *Does she works?* o *He doesn't likes*. La -s ya está en *does*: el verbo principal va sin -s.
 
@@ -110,13 +110,14 @@ What time does the standup start?
 
 Indican **con qué frecuencia** haces algo. Van **antes del verbo principal**, pero **después de *to be***:
 
-```text
-always  usually  often  sometimes  rarely  never
-100 %   ~80 %    ~60 %  ~40 %      ~10 %   0 %
+| always | usually | often | sometimes | rarely | never |
+|---|---|---|---|---|---|
+| 100 % | ~80 % | ~60 % | ~40 % | ~10 % | 0 % |
 
+```prose
 I usually review PRs in the morning.
 We never deploy on Fridays.
-He is always late.          ← después de «is»
+He is always late.   ← después de «is»
 ```
 
 Expresiones al final de la frase: *every day*, *twice a week*, *once a month*, *on Mondays*.
@@ -137,10 +138,10 @@ Expresiones al final de la frase: *every day*, *twice a week*, *once a month*, *
 - **a / an** = un, una (cualquiera, o lo mencionas por primera vez).
 - **the** = el, la, los, las (uno concreto que ambos conocéis).
 
-```text
-I found a bug.             Encontré un error (uno cualquiera).
-The bug is in the login.   El error (ese que te dije) está en el login.
-```
+| Inglés | Español |
+|---|---|
+| I found a bug. | Encontré un error (uno cualquiera). |
+| The bug is in the login. | El error (ese que te dije) está en el login. |
 
 ¿**a** o **an**? Depende del **sonido**, no de la letra:
 
@@ -155,11 +156,11 @@ The bug is in the login.   El error (ese que te dije) está en el login.
 
 En español usamos el artículo para hablar en general («**el** café es bueno»). En inglés, **no**:
 
-```text
-Coffee is good.                 El café es bueno (en general).
-I love programming.             Me encanta la programación.
-Developers drink coffee.        Los desarrolladores beben café.
-```
+| Inglés | Español |
+|---|---|
+| Coffee is good. | El café es bueno (en general). |
+| I love programming. | Me encanta la programación. |
+| Developers drink coffee. | Los desarrolladores beben café. |
 
 !> Error típico: *The developers need coffee* cuando hablas de los desarrolladores **en general**. Solo con *the* si son unos concretos: *The developers in my team need coffee*.
 
@@ -179,11 +180,11 @@ Developers drink coffee.        Los desarrolladores beben café.
 | we | our |
 | they | their |
 
-```text
-This is my laptop. That's her branch.
-Ana's PR was merged.         El PR de Ana se fusionó.
-The users' passwords...      Las contraseñas de los usuarios (plural acabado en s: solo ')
-```
+| Inglés | Español |
+|---|---|
+| This is my laptop. That's her branch. | Este es mi portátil. Esa es su rama (de ella). |
+| Ana's PR was merged. | El PR de Ana se fusionó. |
+| The users' passwords... | Las contraseñas de los usuarios (plural acabado en s: solo ') |
 
 !> *its* (posesivo: *the app and its users*) no lleva apóstrofo; *it's* = *it is*.
 
@@ -231,7 +232,7 @@ Gran parte del trabajo técnico se hace en inglés aunque el equipo hable españ
 | outage | caída del servicio |
 | on-call | de guardia |
 
-```text
+```prose
 We had an outage last night, so we rolled back the release.
 Tuvimos una caída anoche, así que volvimos a la versión anterior.
 ```
@@ -267,12 +268,12 @@ Palabras que parecen españolas pero **significan otra cosa**:
 
 El **present continuous** describe lo que está ocurriendo **en este momento** o **en esta temporada**. Se forma con **to be + verbo-ing**:
 
-```text
-I'm fixing a bug right now.          Estoy arreglando un error ahora mismo.
-She's working from home this week.   Esta semana trabaja desde casa.
-They aren't using Docker yet.        Todavía no usan Docker.
-What are you doing?                  ¿Qué estás haciendo?
-```
+| Inglés | Español |
+|---|---|
+| I'm fixing a bug right now. | Estoy arreglando un error ahora mismo. |
+| She's working from home this week. | Esta semana trabaja desde casa. |
+| They aren't using Docker yet. | Todavía no usan Docker. |
+| What are you doing? | ¿Qué estás haciendo? |
 
 ---
 
@@ -291,13 +292,12 @@ What are you doing?                  ¿Qué estás haciendo?
 
 Esta es la diferencia clave:
 
-```text
-I work in Madrid.               Trabajo en Madrid (siempre, es mi trabajo).
-I'm working in Madrid this week. Esta semana estoy trabajando en Madrid (temporal).
-
-She writes Python.              Escribe Python (es lo que hace normalmente).
-She's writing the docs now.     Está escribiendo la documentación (ahora).
-```
+| Inglés | Español |
+|---|---|
+| I work in Madrid. | Trabajo en Madrid (siempre, es mi trabajo). |
+| I'm working in Madrid this week. | Esta semana estoy trabajando en Madrid (temporal). |
+| She writes Python. | Escribe Python (es lo que hace normalmente). |
+| She's writing the docs now. | Está escribiendo la documentación (ahora). |
 
 **Planes ya organizados** también van en continuo: *We're deploying tomorrow at 9.*
 
@@ -320,11 +320,11 @@ El **past simple** cuenta acciones **terminadas** en un momento del pasado: ayer
 
 **Verbos regulares**: añade **-ed**.
 
-```text
-I fixed the bug yesterday.             Arreglé el error ayer.
-We deployed the new version last week. Desplegamos la nueva versión la semana pasada.
-She tested it twice.                   Lo probó dos veces.
-```
+| Inglés | Español |
+|---|---|
+| I fixed the bug yesterday. | Arreglé el error ayer. |
+| We deployed the new version last week. | Desplegamos la nueva versión la semana pasada. |
+| She tested it twice. | Lo probó dos veces. |
 
 Reglas: *code → coded* (acaba en e: solo -d), *stop → stopped* (duplica), *try → tried* (consonante + y → ied).
 
@@ -355,11 +355,11 @@ Reglas: *code → coded* (acaba en e: solo -d), *stop → stopped* (duplica), *t
 
 Igual que en presente con *do*, en pasado se usa **did** para todas las personas, y el verbo vuelve a su **forma básica**:
 
-```text
-I didn't push the changes.             No subí los cambios.
-Did you run the tests?                 ¿Ejecutaste los tests?
-Why did the build fail?                ¿Por qué falló la compilación?
-```
+| Inglés | Español |
+|---|---|
+| I didn't push the changes. | No subí los cambios. |
+| Did you run the tests? | ¿Ejecutaste los tests? |
+| Why did the build fail? | ¿Por qué falló la compilación? |
 
 !> Error típico: *Did you pushed…?* o *I didn't went*. Con *did*, el verbo va en infinitivo: *Did you push?*, *I didn't go*.
 
@@ -384,24 +384,24 @@ En inglés no hay una sola forma de futuro. Las dos principales tienen matices d
 
 **will** + verbo: decisiones **espontáneas** (tomadas al momento), promesas y predicciones.
 
-```text
-"The build failed." — "I'll check it."   (lo decido ahora)
-I'll send you the report today.          (promesa)
-It won't take long.                      (predicción)
-```
+| Inglés | Español |
+|---|---|
+| "The build failed." — "I'll check it." | (lo decido ahora) |
+| I'll send you the report today. | (promesa) |
+| It won't take long. | (predicción) |
 
 **be going to** + verbo: **planes ya decididos** y predicciones con evidencia.
 
-```text
-We're going to migrate to PostgreSQL.    (ya lo hemos decidido)
-Look at the CPU: the server is going to crash.
-```
+| Inglés | Español |
+|---|---|
+| We're going to migrate to PostgreSQL. | (ya lo hemos decidido) |
+| Look at the CPU: the server is going to crash. | Mira la CPU: el servidor se va a caer (hay evidencia). |
 
 ---
 
 ## La diferencia en una conversación
 
-```text
+```prose
 A: The tests are failing.
 B: Oh, I'll take a look.                 ← decide en ese momento
 
@@ -411,13 +411,13 @@ B: I'm going to refactor the payments module.  ← lo tenía planeado
 
 **Citas y planes con hora fija**: present continuous.
 
-```text
+```prose
 I'm meeting the client at 3.
 ```
 
 **Horarios y calendarios**: present simple.
 
-```text
+```prose
 The release starts at 10 a.m. tomorrow.
 ```
 
@@ -472,10 +472,10 @@ Los **modales** son verbos que añaden un matiz: capacidad, permiso, consejo, ob
 
 ## La trampa: mustn't frente a don't have to
 
-```text
-You mustn't push to main.      Está PROHIBIDO subir a main.
-You don't have to push today.  NO HACE FALTA subirlo hoy (puedes si quieres).
-```
+| Inglés | Español |
+|---|---|
+| You mustn't push to main. | Está PROHIBIDO subir a main. |
+| You don't have to push today. | NO HACE FALTA subirlo hoy (puedes si quieres). |
 
 !> Confundirlas cambia completamente el mensaje. *mustn't* = prohibido; *don't have to* = opcional.
 
@@ -485,12 +485,12 @@ You don't have to push today.  NO HACE FALTA subirlo hoy (puedes si quieres).
 
 En entornos profesionales, el inglés suaviza mucho las peticiones. De más directo a más educado:
 
-```text
-Review my PR.                         (demasiado directo)
-Can you review my PR?
-Could you review my PR, please?
-Would you mind reviewing my PR?       (muy educado; ojo: mind + -ing)
-```
+| Inglés | Español |
+|---|---|
+| Review my PR. | (demasiado directo) |
+| Can you review my PR? | ¿Puedes revisar mi PR? |
+| Could you review my PR, please? | ¿Podrías revisar mi PR, por favor? |
+| Would you mind reviewing my PR? | (muy educado; ojo: mind + -ing) |
 
 > Sonar demasiado directo es un error frecuente al traducir del español. Añade *could*, *would* y *please*.
 
@@ -517,7 +517,7 @@ Las preposiciones de tiempo y lugar dan muchos problemas porque no coinciden con
 | **on** | días y fechas | *on Monday, on March 3rd, on my birthday* |
 | **at** | momentos exactos | *at 9:30, at noon, at night, at the end of the sprint* |
 
-```text
+```prose
 The meeting is on Monday at 10 a.m.
 I usually code in the morning.
 ```
@@ -540,14 +540,14 @@ I usually code in the morning.
 
 Muchos verbos y adjetivos van siempre con la misma preposición. Apréndelas juntas:
 
-```text
-depend on          rely on           be based on
-deploy to (production)               merge into (main)
-commit to (a branch)                 log in to (an account)
-be responsible for                   wait for
-be interested in                     be good at
-different from                       listen to
-```
+| Inglés | Español |
+|---|---|
+| depend on | rely on           be based on |
+| deploy to (production) | merge into (main) |
+| commit to (a branch) | log in to (an account) |
+| be responsible for | wait for |
+| be interested in | be good at |
+| different from | listen to |
 
 !> Error típico: *depend of* (por el español «depender de»). Es *depend **on***.
 
@@ -555,11 +555,11 @@ different from                       listen to
 
 ## for, since, ago
 
-```text
-I've worked here for three years.     (for + duración)
-I've worked here since 2023.          (since + momento de inicio)
-I joined the team three years ago.    (ago + pasado simple, va detrás)
-```
+| Inglés | Español |
+|---|---|
+| I've worked here for three years. | (for + duración) |
+| I've worked here since 2023. | (since + momento de inicio) |
+| I joined the team three years ago. | (ago + pasado simple, va detrás) |
 
 ---
 
@@ -576,12 +576,12 @@ I joined the team three years ago.    (ago + pasado simple, va detrás)
 
 El **present perfect** (*have/has* + participio) habla del pasado **conectado con el presente**: experiencias, resultados que importan ahora, o algo que empezó y sigue.
 
-```text
-I have worked with Python for five years.   (empezó y sigue)
-She has already fixed the bug.              (el resultado importa ahora)
-Have you ever used Kubernetes?              (experiencia en tu vida)
-We haven't deployed yet.                    (todavía no)
-```
+| Inglés | Español |
+|---|---|
+| I have worked with Python for five years. | (empezó y sigue) |
+| She has already fixed the bug. | (el resultado importa ahora) |
+| Have you ever used Kubernetes? | (experiencia en tu vida) |
+| We haven't deployed yet. | (todavía no) |
 
 *has* con he/she/it; *have* con los demás. Contracciones: *I've, she's, we haven't*.
 
@@ -591,12 +591,12 @@ We haven't deployed yet.                    (todavía no)
 
 La regla más útil: **si dices CUÁNDO, usa el pasado simple**.
 
-```text
-I fixed the bug yesterday.       ← momento concreto: past simple
-I've fixed the bug.              ← no dices cuándo; lo importante es que ya está
-Did you finish? / Have you finished?
-When did you finish?             ← con «when», siempre past simple
-```
+| Inglés | Español |
+|---|---|
+| I fixed the bug yesterday. | ← momento concreto: past simple |
+| I've fixed the bug. | ← no dices cuándo; lo importante es que ya está |
+| Did you finish? / Have you finished? | ¿Terminaste? / ¿Has terminado? (sin decir cuándo, ambas valen) |
+| When did you finish? | ← con «when», siempre past simple |
 
 !> Error típico: *I have fixed it yesterday*. Con *yesterday, last week, in 2024, ago*, **nunca** present perfect.
 
@@ -628,10 +628,10 @@ When did you finish?             ← con «when», siempre past simple
 | see | saw | **seen** |
 | build | built | **built** |
 
-```text
-The build is broken.        Have you seen the logs?
-I've written the docs.      She's gone home.
-```
+| Inglés | Español |
+|---|---|
+| The build is broken. | Have you seen the logs? |
+| I've written the docs. | She's gone home. |
 
 ---
 
@@ -649,15 +649,15 @@ Para decir que algo es **más** o **el más**, el inglés tiene dos sistemas seg
 
 **Adjetivos cortos** (una sílaba, o dos acabadas en -y): **-er / the -est**
 
-```text
-fast → faster → the fastest
-big → bigger → the biggest        (duplica la consonante)
-easy → easier → the easiest       (-y → -ier, -iest)
-```
+| Inglés | Español |
+|---|---|
+| fast → faster → the fastest | rápido → más rápido → el más rápido |
+| big → bigger → the biggest | (duplica la consonante) |
+| easy → easier → the easiest | (-y → -ier, -iest) |
 
 **Adjetivos largos** (dos o más sílabas): **more / the most**
 
-```text
+```prose
 efficient → more efficient → the most efficient
 reliable → more reliable → the most reliable
 ```
@@ -666,13 +666,13 @@ reliable → more reliable → the most reliable
 
 ## En frases
 
-```text
-Go is faster than Python.                Go es más rápido que Python.
-This is the most complex module.         Este es el módulo más complejo.
-The new API is less reliable.            La nueva API es menos fiable.
-Rust is as fast as C.                    Rust es tan rápido como C.
-It's not as simple as it looks.          No es tan simple como parece.
-```
+| Inglés | Español |
+|---|---|
+| Go is faster than Python. | Go es más rápido que Python. |
+| This is the most complex module. | Este es el módulo más complejo. |
+| The new API is less reliable. | La nueva API es menos fiable. |
+| Rust is as fast as C. | Rust es tan rápido como C. |
+| It's not as simple as it looks. | No es tan simple como parece. |
 
 Irregulares imprescindibles:
 
@@ -686,11 +686,11 @@ Irregulares imprescindibles:
 
 ## Matizar la diferencia
 
-```text
-much / a lot / far faster       mucho más rápido
-slightly / a bit faster         un poco más rápido
-twice as fast as                el doble de rápido que
-```
+| Inglés | Español |
+|---|---|
+| much / a lot / far faster | mucho más rápido |
+| slightly / a bit faster | un poco más rápido |
+| twice as fast as | el doble de rápido que |
 
 !> Errores típicos: *more faster* (doble comparativo), *more good* (es *better*) y *than* frente a *that*: *faster **than** Python*.
 
@@ -711,14 +711,14 @@ Los **condicionales** expresan qué ocurre **si** se cumple algo. Hay tres tipos
 
 **Zero conditional** — hechos que siempre se cumplen: *If* + presente, presente.
 
-```text
+```prose
 If you divide by zero, the program crashes.
 If the tests fail, the pipeline stops.
 ```
 
 **First conditional** — posibilidades **reales** del futuro: *If* + presente, *will* + verbo.
 
-```text
+```prose
 If we finish today, we'll deploy tomorrow.
 If it rains, I'll work from home.
 ```
@@ -729,7 +729,7 @@ If it rains, I'll work from home.
 
 **Second conditional** — situaciones **imaginarias** o poco probables en el presente: *If* + pasado, *would* + verbo.
 
-```text
+```prose
 If I had more time, I would write more tests.
    (Si tuviera más tiempo, escribiría más tests: pero no lo tengo.)
 If I were you, I'd ask for help.
@@ -746,14 +746,14 @@ If I were you, I'd ask for help.
 
 **unless** = *if not*:
 
-```text
+```prose
 Unless you add tests, the PR won't be approved.
 = If you don't add tests, the PR won't be approved.
 ```
 
 El orden de las dos partes puede cambiar. Si la frase empieza por *if*, se pone coma:
 
-```text
+```prose
 If the build fails, call me.
 Call me if the build fails.
 ```
@@ -776,11 +776,11 @@ Call me if the build fails.
 
 Un **phrasal verb** combina un verbo con una partícula (*up, out, down, into, back…*) y el resultado tiene un **significado propio**, muchas veces imposible de adivinar. Los nativos los usan constantemente, sobre todo en conversación.
 
-```text
-look  = mirar             look into   = investigar
-set   = poner             set up      = configurar
-roll  = rodar             roll back   = revertir
-```
+| Inglés | Español |
+|---|---|
+| look  = mirar | look into   = investigar |
+| set | = poner             set up      = configurar |
+| roll  = rodar | roll back   = revertir |
 
 ---
 
@@ -807,11 +807,11 @@ roll  = rodar             roll back   = revertir
 
 Algunos phrasal verbs se pueden **separar**: el objeto va en medio o al final. Pero si el objeto es un **pronombre** (*it, them, me*), va **obligatoriamente en medio**:
 
-```text
-Turn off the server.  /  Turn the server off.
-Turn it off.          ← correcto
-Turn off it.          ← incorrecto
-```
+| Inglés | Español |
+|---|---|
+| Turn off the server. / Turn the server off. | Apaga el servidor (las dos son correctas). |
+| Turn it off. | ← correcto |
+| Turn off it. | ← incorrecto |
 
 Otros **no se separan**: *look into it*, *run into an issue*, *go through the code*.
 
@@ -835,7 +835,7 @@ El **daily standup** es una reunión corta (unos 15 minutos) donde cada persona 
 2. **What are you going to do today?** (*going to* o present continuous)
 3. **Any blockers?** ¿Algo te impide avanzar?
 
-```text
+```prose
 Yesterday I finished the login form and reviewed two PRs.
 Today I'm going to start the payment integration.
 I'm blocked by the staging environment: it's down.
@@ -847,37 +847,37 @@ I'm blocked by the staging environment: it's down.
 
 **Lo que hiciste**:
 
-```text
+```prose
 I worked on… / I finished… / I merged… / I fixed…
 I spent most of the day on…
 ```
 
 **Lo que vas a hacer**:
 
-```text
+```prose
 Today I'm going to… / I'll continue with… / I'm planning to…
 ```
 
 **Bloqueos y avances**:
 
-```text
-I ran into an issue with…           Me topé con un problema con…
-I'm stuck on…                       Estoy atascado con…
-It's taking longer than expected.   Está tardando más de lo previsto.
-It should be done by Thursday.      Debería estar listo el jueves.
-No blockers on my side.             Sin bloqueos por mi parte.
-```
+| Inglés | Español |
+|---|---|
+| I ran into an issue with… | Me topé con un problema con… |
+| I'm stuck on… | Estoy atascado con… |
+| It's taking longer than expected. | Está tardando más de lo previsto. |
+| It should be done by Thursday. | Debería estar listo el jueves. |
+| No blockers on my side. | Sin bloqueos por mi parte. |
 
 ---
 
 ## Gestionar la reunión
 
-```text
-Could I get some help with…?         ¿Podría alguien ayudarme con…?
-Can we take this offline?            ¿Lo hablamos aparte? (para no alargar la reunión)
-Let's sync after the standup.        Hablemos después del daily.
-I'll keep you posted.                Os mantengo informados.
-```
+| Inglés | Español |
+|---|---|
+| Could I get some help with…? | ¿Podría alguien ayudarme con…? |
+| Can we take this offline? | ¿Lo hablamos aparte? (para no alargar la reunión) |
+| Let's sync after the standup. | Hablemos después del daily. |
+| I'll keep you posted. | Os mantengo informados. |
 
 > Sé **breve**: 1–2 minutos por persona. Los detalles técnicos se hablan aparte (*offline*).
 
@@ -895,10 +895,10 @@ I'll keep you posted.                Os mantengo informados.
 
 En la **voz activa**, el sujeto **hace** la acción. En la **pasiva**, el sujeto **recibe** la acción, y quien la hace pasa a segundo plano (o desaparece):
 
-```text
-Active:   The team deployed the update.     El equipo desplegó la actualización.
-Passive:  The update was deployed.          La actualización fue desplegada / se desplegó.
-```
+| Inglés | Español |
+|---|---|
+| Active: | The team deployed the update.     El equipo desplegó la actualización. |
+| Passive:  The update was deployed. | La actualización fue desplegada / se desplegó. |
 
 Se forma con **to be** (en el tiempo que toque) **+ participio**.
 
@@ -923,12 +923,11 @@ Si quieres decir quién la hizo, añade **by**: *The bug was reported **by** a u
 
 La pasiva es **muy frecuente en el inglés técnico** porque suena neutral y se centra en el sistema, no en las personas:
 
-```text
-Release notes:   Several performance issues have been fixed.
-Documentation:   The token is sent in the Authorization header.
-Incidents:       The outage was caused by an expired certificate.
-                 Service has been restored.
-```
+| Inglés | Español |
+|---|---|
+| Release notes: | Several performance issues have been fixed. |
+| Documentation: | The token is sent in the Authorization header. |
+| Incidents: | The outage was caused by an expired certificate. Service has been restored. |
 
 > En español a menudo se traduce con «se»: *The data is encrypted* = «Los datos **se** cifran».
 
@@ -969,7 +968,7 @@ Normalmente los tiempos **retroceden un paso al pasado**:
 
 Otros verbos útiles: *explain, mention, suggest, point out, agree, warn*.
 
-```text
+```prose
 She pointed out that the tests were missing.
 He suggested using a cache.
 ```
@@ -980,11 +979,11 @@ He suggested using a cache.
 
 En las preguntas indirectas el orden es el de una **afirmación** (sujeto + verbo), sin *do/did*:
 
-```text
-"Where is the file?"       → She asked where the file was.
-"Did you push it?"         → He asked if I had pushed it.
-"Can you help?"            → She asked if I could help.
-```
+| Inglés | Español |
+|---|---|
+| "Where is the file?" | → She asked where the file was. |
+| "Did you push it?" | → He asked if I had pushed it. |
+| "Can you help?" | → She asked if I could help. |
 
 !> Error típico: *She asked where was the file*. En pregunta indirecta: *where the file **was***.
 
@@ -1004,10 +1003,10 @@ También cambian algunas referencias: *now → then*, *today → that day*, *tom
 
 En una **code review** comentas el código de un compañero. Hacerlo bien en inglés requiere ser **claro, concreto y amable**. Los equipos internacionales suavizan mucho las críticas: lo que en español suena normal puede sonar brusco en inglés.
 
-```text
-Brusco:      This is wrong.
-Mejor:       I think this might fail when the list is empty. Could we add a check?
-```
+| Inglés | Español |
+|---|---|
+| Brusco: | This is wrong. |
+| Mejor: | I think this might fail when the list is empty. Could we add a check? |
 
 ---
 
@@ -1015,7 +1014,7 @@ Mejor:       I think this might fail when the list is empty. Could we add a chec
 
 **Sugerir**:
 
-```text
+```prose
 Could we extract this into a helper function?
 Consider using a dictionary here.
 What do you think about renaming this to `fetch_user`?
@@ -1023,21 +1022,21 @@ What do you think about renaming this to `fetch_user`?
 
 **Preguntar** (a veces el autor tenía un motivo):
 
-```text
+```prose
 What happens if the input is empty?
 Why did we choose this approach over X?
 ```
 
 **Detalle menor** (no bloquea):
 
-```text
+```prose
 Nit: missing trailing comma.
 Minor: typo in the comment.
 ```
 
 **Bloqueante**:
 
-```text
+```prose
 This must be fixed before merging: it exposes the API key.
 ```
 
@@ -1047,15 +1046,15 @@ This must be fixed before merging: it exposes the API key.
 
 Reconocer lo bueno también es parte de una buena revisión:
 
-```text
-Nice catch!                 ¡Bien visto!
-Clean solution, thanks.
-LGTM (Looks Good To Me).    Me parece bien: aprobado.
-```
+| Inglés | Español |
+|---|---|
+| Nice catch! | ¡Bien visto! |
+| Clean solution, thanks. | Solución limpia, gracias. |
+| LGTM (Looks Good To Me). | Me parece bien: aprobado. |
 
 Si eres el autor y recibes comentarios:
 
-```text
+```prose
 Good point, I'll update it.
 Done, thanks for the review!
 I went with X because…, but happy to change it.
@@ -1099,7 +1098,7 @@ Un email profesional en inglés tiene una estructura previsible:
 5. **Petición o siguiente paso**: *Could you…?*
 6. **Cierre**: *Thanks in advance. Best regards, Alex*
 
-```text
+```prose
 Subject: Question about the payments API rate limits
 
 Hi Sara,
@@ -1118,16 +1117,16 @@ Alex
 
 ## Frases de email
 
-```text
-I'm writing to ask about / to let you know that…
-I'm following up on my previous email.        Doy seguimiento a mi correo anterior.
-Just a quick reminder about…                  Un recordatorio rápido sobre…
-Please find attached the report.              Adjunto el informe.
-Let me know if you have any questions.        Avísame si tienes dudas.
-Sorry for the late reply.                     Perdona la demora.
-I'll get back to you by Friday.               Te respondo antes del viernes.
-Looking forward to hearing from you.          Quedo a la espera de tu respuesta.
-```
+| Inglés | Español |
+|---|---|
+| I'm writing to ask about / to let you know that… | Te escribo para preguntarte por / para avisarte de que… |
+| I'm following up on my previous email. | Doy seguimiento a mi correo anterior. |
+| Just a quick reminder about… | Un recordatorio rápido sobre… |
+| Please find attached the report. | Adjunto el informe. |
+| Let me know if you have any questions. | Avísame si tienes dudas. |
+| Sorry for the late reply. | Perdona la demora. |
+| I'll get back to you by Friday. | Te respondo antes del viernes. |
+| Looking forward to hearing from you. | Quedo a la espera de tu respuesta. |
 
 ---
 
@@ -1141,7 +1140,7 @@ Looking forward to hearing from you.          Quedo a la espera de tu respuesta.
 
 **En chat (Slack, Teams)**: mensajes cortos con contexto suficiente para no tener que preguntar, usa hilos, y avisa de tu disponibilidad:
 
-```text
+```prose
 Hey! Quick question about the deploy: is staging up? No rush.
 I'm OOO (out of office) until Monday.
 ```
@@ -1175,16 +1174,14 @@ La documentación técnica usa un inglés **muy repetitivo**. Si dominas unas cu
 
 ## El vocabulario de una API
 
-```text
-Returns a list of users.               Devuelve una lista de usuarios.
-Throws / raises an error if…           Lanza un error si…
-This parameter is optional and defaults to false.
-                                       Es opcional y por defecto vale false.
-This method is deprecated and will be removed in v3.
-                                       Está obsoleto y se eliminará en la v3.
-This is a breaking change.             Es un cambio incompatible.
-Backwards compatible.                  Compatible con versiones anteriores.
-```
+| Inglés | Español |
+|---|---|
+| Returns a list of users. | Devuelve una lista de usuarios. |
+| Throws / raises an error if… | Lanza un error si… |
+| This parameter is optional and defaults to false. | Es opcional y por defecto vale false. |
+| This method is deprecated and will be removed in v3. | Está obsoleto y se eliminará en la v3. |
+| This is a breaking change. | Es un cambio incompatible. |
+| Backwards compatible. | Compatible con versiones anteriores. |
 
 Secciones habituales: *Getting started*, *Prerequisites*, *Installation*, *Usage*, *Configuration*, *Troubleshooting*, *FAQ*, *Changelog*, *Contributing*.
 
@@ -1231,7 +1228,7 @@ Muchas empresas hacen la entrevista técnica **en inglés**. No necesitas un ing
 
 **Tell me about yourself** — 1 o 2 minutos: presente → pasado → futuro.
 
-```text
+```prose
 I'm a backend developer with four years of experience in Go and Python.
 At my current company, I led the migration of our payments service to
 Kubernetes, which reduced latency by 40%.
@@ -1242,7 +1239,7 @@ Now I'm looking for a role where I can work more on system design.
 
 ## Pensar en voz alta durante el código
 
-```text
+```prose
 Let me make sure I understand the problem…
 Can I assume the input is sorted?           (aclarar)
 Let me walk through an example.
@@ -1261,7 +1258,7 @@ The time complexity is O(n) and the space complexity is O(n).
 
 Para «*Tell me about a time when…*», usa **STAR**: *Situation, Task, Action, Result*.
 
-```text
+```prose
 S: Our checkout was failing every Friday.
 T: I was asked to find the root cause.
 A: I added monitoring and found that a weekly report was overloading
@@ -1277,7 +1274,7 @@ Verbos de acción que suenan bien: *led, built, designed, improved, reduced, aut
 
 Siempre te preguntarán *Do you have any questions for us?* Lleva dos o tres:
 
-```text
+```prose
 What does a typical day look like for the team?
 How do you handle technical debt?
 How is success measured in this role?
@@ -1310,7 +1307,7 @@ Los **conectores** (*linking words*) hacen que tu inglés suene fluido y profesi
 | Ejemplo | *for example, for instance, such as* |
 | Resumir | *in short, to sum up, overall* |
 
-```text
+```prose
 The new design is cleaner. However, it requires a migration.
 Due to a configuration error, the service was unavailable.
 ```
@@ -1321,12 +1318,12 @@ Due to a configuration error, the service was unavailable.
 
 Estos tres expresan contraste, pero **se construyen distinto**:
 
-```text
-Although it was slower, the old version was more stable.   ← although + frase
-Despite being slower, the old version was more stable.     ← despite + -ing / sustantivo
-Despite the latency, users were happy.
-The old version was slower. However, it was more stable.   ← however entre frases
-```
+| Inglés | Español |
+|---|---|
+| Although it was slower, the old version was more stable. | ← although + frase |
+| Despite being slower, the old version was more stable. | ← despite + -ing / sustantivo |
+| Despite the latency, users were happy. | A pesar de la latencia, los usuarios estaban contentos. |
+| The old version was slower. However, it was more stable. | ← however entre frases |
 
 !> Error típico: *Despite it was slower*. Tras *despite* no va una frase completa: *despite **being** slower* o *despite **the fact that** it was slower*.
 
@@ -1336,12 +1333,12 @@ The old version was slower. However, it was more stable.   ← however entre fra
 
 En contextos profesionales, las afirmaciones rotundas pueden sonar arrogantes. Los nativos **atenúan** (*hedging*):
 
-```text
-This is wrong.                  →  This might not handle empty input.
-This is the best option.        →  This seems to be the best option.
-It's slow.                      →  It's somewhat slow under heavy load.
-You're right.                   →  That's a fair point.
-```
+| Inglés | Español |
+|---|---|
+| This is wrong. | →  This might not handle empty input. |
+| This is the best option. | →  This seems to be the best option. |
+| It's slow. | →  It's somewhat slow under heavy load. |
+| You're right. | →  That's a fair point. |
 
 Palabras útiles: *seems, appears, tends to, might, arguably, somewhat, fairly, I'd say*.
 
@@ -1374,7 +1371,7 @@ Los **idioms** son expresiones cuyo significado no se deduce de sus palabras. En
 | ballpark figure | cifra aproximada |
 | hit the ground running | empezar con buen ritmo desde el primer día |
 
-```text
+```prose
 Let's start with the low-hanging fruit: caching the homepage.
 Can you give me a ballpark figure for the migration?
 ```
@@ -1401,14 +1398,14 @@ Can you give me a ballpark figure for the migration?
 
 ## Expresiones de reunión
 
-```text
-Let's circle back to this later.      Volvamos a esto más tarde.
-Let's take this offline.              Hablémoslo aparte.
-Can you elaborate on that?            ¿Puedes desarrollar eso?
-That's out of scope.                  Eso queda fuera del alcance.
-Let's not boil the ocean.             No intentemos abarcarlo todo.
-I'll keep you in the loop.            Te mantendré informado.
-```
+| Inglés | Español |
+|---|---|
+| Let's circle back to this later. | Volvamos a esto más tarde. |
+| Let's take this offline. | Hablémoslo aparte. |
+| Can you elaborate on that? | ¿Puedes desarrollar eso? |
+| That's out of scope. | Eso queda fuera del alcance. |
+| Let's not boil the ocean. | No intentemos abarcarlo todo. |
+| I'll keep you in the loop. | Te mantendré informado. |
 
 ---
 
@@ -1426,14 +1423,14 @@ Estas estructuras marcan la diferencia entre un inglés **correcto** y uno **ava
 
 **Third conditional** — lamentarse de un pasado que no ocurrió: *If* + past perfect, *would have* + participio.
 
-```text
+```prose
 If we had written more tests, we would have caught the bug.
 (Si hubiéramos escrito más tests, habríamos detectado el error.)
 ```
 
 **Mixed conditional** — un pasado imaginario con consecuencia en el presente:
 
-```text
+```prose
 If I had accepted that offer, I would be in Berlin now.
 ```
 
@@ -1443,19 +1440,19 @@ If I had accepted that offer, I would be in Berlin now.
 
 **wish** expresa deseos sobre cosas que no son como querrías:
 
-```text
-I wish I had more time.              (presente: ojalá tuviera)
-I wish I had backed up the database. (pasado: ojalá hubiera hecho la copia)
-If only we had known earlier.        (más enfático)
-```
+| Inglés | Español |
+|---|---|
+| I wish I had more time. | (presente: ojalá tuviera) |
+| I wish I had backed up the database. | Ojalá hubiera hecho una copia de la base de datos (pasado). |
+| If only we had known earlier. | (más enfático) |
 
 **used to** frente a **be used to**:
 
-```text
-We used to deploy manually.          Antes desplegábamos a mano (ya no).
-I'm used to working remotely.        Estoy acostumbrado a trabajar en remoto.
-I'm getting used to Rust.            Me estoy acostumbrando a Rust.
-```
+| Inglés | Español |
+|---|---|
+| We used to deploy manually. | Antes desplegábamos a mano (ya no). |
+| I'm used to working remotely. | Estoy acostumbrado a trabajar en remoto. |
+| I'm getting used to Rust. | Me estoy acostumbrando a Rust. |
 
 ---
 
@@ -1463,7 +1460,7 @@ I'm getting used to Rust.            Me estoy acostumbrando a Rust.
 
 **Cleft sentences** — enfatizan una parte de la frase:
 
-```text
+```prose
 The cache caused the outage.
 → It was the cache that caused the outage.
 → What we need is better monitoring.
@@ -1471,18 +1468,18 @@ The cache caused the outage.
 
 **Inversión** (formal) — tras ciertas expresiones al inicio, el auxiliar va antes del sujeto:
 
-```text
-Not only did it fail, but it also corrupted the data.
-Had we known, we would have acted sooner.   (= If we had known…)
-Should you need help, contact support.      (= If you need help…)
-Never have I seen such a clean codebase.
-```
+| Inglés | Español |
+|---|---|
+| Not only did it fail, but it also corrupted the data. | No solo falló, sino que además corrompió los datos. |
+| Had we known, we would have acted sooner. | (= If we had known…) |
+| Should you need help, contact support. | (= If you need help…) |
+| Never have I seen such a clean codebase. | Nunca he visto un código tan limpio. |
 
 **Subjuntivo** con *suggest, recommend, insist*: el verbo va en forma base.
 
-```text
-I suggest that he review the logs first.   (no «reviews»)
-```
+| Inglés | Español |
+|---|---|
+| I suggest that he review the logs first. | (no «reviews») |
 
 ---
 
