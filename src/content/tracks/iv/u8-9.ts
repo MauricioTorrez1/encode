@@ -306,7 +306,7 @@ export default [
                   padre[ra] = rb`,
         tests: [['arista_redundante([[1, 2], [1, 3], [2, 3]])', '[2, 3]'], ['arista_redundante([[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]])', '[1, 4]'], ['arista_redundante([[1, 2], [2, 1]])', '[2, 1]']],
         hints: ['Añade las aristas una a una con union-find.', 'La primera arista que une dos nodos que **ya** estaban en el mismo grupo cierra el ciclo.', 'Como añades en orden, esa es justamente la última del ciclo en la lista.'],
-        why: 'Casi O(n) con union-find.',
+        why: 'Casi O(n) con union-find: cada arista hace dos búsquedas casi constantes gracias a la compresión de caminos.',
       }),
       problem({
         q: 'Escribe `buscar_palabras(tablero, palabras)`: `tablero` es una lista de strings (cuadrícula de letras). Una palabra se forma con letras de celdas **adyacentes** (horizontal o vertical), sin repetir celda. Devuelve, ordenadas alfabéticamente y sin repetir, las palabras de la lista que aparecen en el tablero.',
