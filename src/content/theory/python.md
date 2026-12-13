@@ -320,7 +320,7 @@ menor
 
 ## La idea: repetir sin copiar
 
-Si quieres saludar a 100 usuarios, no escribes 100 `print`: usas un **bucle**. Python tiene dos:
+Si quieres saludar a 100 usuarios, no escribes 100 `print`: usas un **loop**. Python tiene dos:
 
 - **`for`**: recorre los elementos de algo (una lista, un texto, un rango de números).
 - **`while`**: repite **mientras** se cumpla una condición.
@@ -391,13 +391,13 @@ print(meses, round(saldo, 2))
 8 214.36
 ```
 
-!> Si la condición nunca deja de cumplirse, el bucle es **infinito** y el programa se cuelga. Asegúrate de que algo dentro del bucle acerque la condición a ser falsa.
+!> Si la condición nunca deja de cumplirse, el loop es **infinito** y el programa se cuelga. Asegúrate de que algo dentro del loop acerque la condición a ser falsa.
 
 ---
 
 ## break, continue y compañía
 
-- `break` sale del bucle inmediatamente.
+- `break` sale del loop inmediatamente.
 - `continue` salta a la siguiente vuelta.
 - `enumerate(lista)` te da índice y valor a la vez.
 - `zip(a, b)` recorre dos listas en paralelo.
@@ -433,7 +433,7 @@ Luis 25
 - `break` sale, `continue` salta a la siguiente vuelta.
 - `enumerate` da índice + valor; `zip` recorre en paralelo.
 
-?> los errores «de uno» (empezar o terminar un índice antes o después de la cuenta) son los bugs más típicos con bucles. Prueba siempre con listas de 0 y 1 elementos.
+?> los errores «de uno» (empezar o terminar un índice antes o después de la cuenta) son los bugs más típicos con loops. Prueba siempre con listas de 0 y 1 elementos.
 
 === py-func ===
 
@@ -791,7 +791,7 @@ print(minimo, maximo, media)
 4 16 10.75
 ```
 
-Y en los bucles, el desempaquetado hace el código mucho más legible:
+Y en los loops, el desempaquetado hace el código mucho más legible:
 
 ```
 for nombre, edad in [("Ana", 31), ("Luis", 25)]:
@@ -816,7 +816,7 @@ Luis: 25
 
 ## La idea: construir listas en una línea
 
-Muchas veces creas una lista nueva a partir de otra: los cuadrados, los que cumplen algo, los nombres en mayúsculas. Con un bucle normal:
+Muchas veces creas una lista nueva a partir de otra: los cuadrados, los que cumplen algo, los nombres en mayúsculas. Con un loop normal:
 
 ```
 cuadrados = []
@@ -889,7 +889,7 @@ print(sum(n * n for n in range(1, 1001)))
 333833500
 ```
 
-!> Si tu comprehension necesita varias condiciones anidadas o no cabe en una línea, vuelve a un bucle normal: la legibilidad gana.
+!> Si tu comprehension necesita varias condiciones anidadas o no cabe en una línea, vuelve a un loop normal: la legibilidad gana.
 
 ---
 
@@ -1001,7 +1001,7 @@ Error: Saldo insuficiente: tienes 50
 - `try` / `except Tipo` captura errores concretos.
 - `else` si no hubo error, `finally` siempre.
 - `raise ValueError("mensaje")` para señalar entradas inválidas.
-- No ocultes errores con `except` genéricos.
+- No ocultes errores con un `except` genérico.
 
 === py-files ===
 
@@ -1095,7 +1095,7 @@ Métodos útiles: `ruta.exists()`, `ruta.read_text()`, `ruta.write_text("...")`,
 
 ## La idea: no reinventar la rueda
 
-Un **módulo** es simplemente un archivo `.py` con funciones y clases que puedes reutilizar. Python trae cientos incorporados (la «biblioteca estándar») y hay cientos de miles más en **PyPI**, el repositorio público de paquetes.
+Un **módulo** es simplemente un archivo `.py` con funciones y clases que puedes reutilizar. Python trae cientos incorporados (la «librería estándar») y hay cientos de miles más en **PyPI**, el repositorio público de paquetes.
 
 ```
 import math
@@ -1378,7 +1378,7 @@ True
 ## Resumen
 
 - Los métodos `__dunder__` conectan tus clases con la sintaxis de Python.
-- `__repr__` para depurar, `__eq__` para comparar, `__add__`, `__len__`…
+- `__repr__` para debuggear, `__eq__` para comparar, `__add__`, `__len__`…
 - `@dataclass` genera automáticamente el código repetitivo de las clases de datos.
 
 === py-iter ===
@@ -1631,11 +1631,11 @@ jaja
 
 Las anotaciones solo las revisan las herramientas. Si ejecutas `mypy` sobre ese código, te avisará: *Argument 1 to "doble" has incompatible type "str"; expected "int"*.
 
-> En equipos profesionales, mypy o pyright se ejecutan en la integración continua: un error de tipos bloquea el merge igual que un test fallido.
+> En equipos profesionales, mypy o pyright se ejecutan en la integración continua (CI): un error de tipos bloquea el merge igual que un test fallido.
 
 ---
 
-## Genéricos y protocolos
+## Generics y protocolos
 
 - **TypeVar** para funciones que funcionan con cualquier tipo pero mantienen la relación: «devuelve el mismo tipo que recibe».
 - **Protocol** para tipado estructural (*duck typing* comprobado): «cualquier objeto con un método `volar()`».
@@ -1660,7 +1660,7 @@ def despegar(cosa: Volador) -> str:
 
 === py-tools ===
 
-## La idea: la biblioteca estándar ya lo tiene
+## La idea: la librería estándar ya lo tiene
 
 Antes de escribir algo complicado, comprueba si Python ya lo trae. Tres módulos resuelven una enorme cantidad de problemas: `collections`, `itertools` y `functools`.
 
@@ -1759,7 +1759,7 @@ print(potencia_de_2(10))
 |---|---|
 | Contar | `Counter` |
 | Agrupar | `defaultdict(list)` |
-| Cola eficiente | `deque` |
+| Queue eficiente | `deque` |
 | Ordenar por un campo | `sorted(..., key=...)` |
 | Combinaciones | `itertools.combinations` |
 | Cachear | `functools.lru_cache` |
@@ -1772,7 +1772,7 @@ print(potencia_de_2(10))
 
 Imagina que pides 3 pizzas por teléfono. No llamas a la primera pizzería, esperas a que llegue la pizza, y luego llamas a la segunda: haces los 3 pedidos y esperas a la vez.
 
-Con la red pasa igual: una petición HTTP pasa casi todo su tiempo **esperando**. **asyncio** permite que, mientras una tarea espera, el programa avance con otras, todo en **un solo hilo**.
+Con la red pasa igual: un request HTTP pasa casi todo su tiempo **esperando**. **asyncio** permite que, mientras una tarea espera, el programa avance con otras, todo en **un solo thread**.
 
 ```
 import asyncio
@@ -1802,7 +1802,7 @@ Tarda lo que la más lenta, no la suma de las tres.
 
 - `async def` define una **corrutina**: una función que puede pausarse.
 - `await` pausa la corrutina hasta que lo esperado termine, **dejando trabajar a otras** mientras tanto.
-- `asyncio.run(main())` arranca el **bucle de eventos**, el «director» que reparte el turno.
+- `asyncio.run(main())` arranca el **loop de eventos**, el «director» que reparte el turno.
 - `asyncio.gather(...)` ejecuta varias a la vez y devuelve sus resultados en orden.
 
 ```
@@ -1825,9 +1825,9 @@ lenta terminó
 
 ---
 
-## El gran error: bloquear el bucle
+## El gran error: bloquear el loop
 
-Todo ocurre en **un solo hilo**. Si dentro de una corrutina haces algo que **bloquea** (como `time.sleep` o una librería HTTP no asíncrona como `requests`), **todas** las demás tareas se paran.
+Todo ocurre en **un solo thread**. Si dentro de una corrutina haces algo que **bloquea** (como `time.sleep` o una librería HTTP no asíncrona como `requests`), **todas** las demás tareas se paran.
 
 !> Dentro de `async def` usa siempre versiones asíncronas: `await asyncio.sleep()`, clientes HTTP como `httpx.AsyncClient` o `aiohttp`, drivers de base de datos asíncronos.
 
@@ -1839,19 +1839,19 @@ Todo ocurre en **un solo hilo**. Si dentro de una corrutina haces algo que **blo
 
 - `async def` crea corrutinas; `await` las pausa sin bloquear a las demás.
 - `asyncio.gather` ejecuta varias a la vez.
-- Un solo hilo: nunca uses llamadas bloqueantes dentro.
+- Un solo thread: nunca uses llamadas bloqueantes dentro.
 - Ideal para E/S; inútil para cálculo pesado.
 
 === py-gil ===
 
 ## La idea: un solo micrófono
 
-En CPython (el Python normal) existe el **GIL** (*Global Interpreter Lock*): un candado que solo deja a **un hilo** ejecutar código Python a la vez. Es como una reunión con **un solo micrófono**: aunque haya varias personas, solo habla una cada vez.
+En CPython (el Python normal) existe el **GIL** (*Global Interpreter Lock*): un lock que solo deja a **un thread** ejecutar código Python a la vez. Es como una reunión con **un solo micrófono**: aunque haya varias personas, solo habla una cada vez.
 
 Consecuencias:
 
-- **Hilos** para tareas de **cálculo** (CPU): no van más rápido, porque se turnan el micrófono.
-- **Hilos** para tareas que **esperan** (red, disco): sí ayudan, porque mientras un hilo espera **suelta el micrófono** y otro trabaja.
+- **Threads** para tareas de **cálculo** (CPU): no van más rápido, porque se turnan el micrófono.
+- **Threads** para tareas que **esperan** (red, disco): sí ayudan, porque mientras un thread espera **suelta el micrófono** y otro trabaja.
 - **Procesos**: cada uno es un Python independiente con **su propio** GIL, así que sí trabajan en paralelo en varios núcleos.
 
 ---
@@ -1860,7 +1860,7 @@ Consecuencias:
 
 | Tipo de trabajo | Herramienta |
 |---|---|
-| Muchas peticiones de red, archivos | `ThreadPoolExecutor` o asyncio |
+| Muchos requests de red, archivos | `ThreadPoolExecutor` o asyncio |
 | Miles de conexiones simultáneas | asyncio |
 | Cálculo pesado (imágenes, números) | `ProcessPoolExecutor` / `multiprocessing` |
 | Cálculo numérico con arrays | NumPy (trabaja en C, fuera del GIL) |
@@ -1883,9 +1883,9 @@ with ThreadPoolExecutor(max_workers=4) as pool:
 
 ---
 
-## Condiciones de carrera
+## Race conditions
 
-Aunque solo un hilo ejecute a la vez, el cambio de turno puede ocurrir **a mitad** de una operación como `total += 1` (leer, sumar, escribir). Si varios hilos comparten datos, protégelos con un `Lock`:
+Aunque solo un thread ejecute a la vez, el cambio de turno puede ocurrir **a mitad** de una operación como `total += 1` (leer, sumar, escribir). Si varios threads comparten datos, protégelos con un `Lock`:
 
 ```
 import threading
@@ -1917,11 +1917,11 @@ print(total)
 
 ## Resumen
 
-- El GIL deja ejecutar Python a un solo hilo a la vez.
-- Hilos o asyncio para **esperas**; procesos para **cálculo**.
+- El GIL deja ejecutar Python a un solo thread a la vez.
+- Threads o asyncio para **esperas**; procesos para **cálculo**.
 - Protege los datos compartidos con `Lock`.
 
-?> pregunta frecuente en entrevistas de Python: «¿por qué los hilos no aceleran un cálculo en Python?». La respuesta es el GIL.
+?> pregunta frecuente en entrevistas de Python: «¿por qué los threads no aceleran un cálculo en Python?». La respuesta es el GIL.
 
 === py-test ===
 
@@ -2054,7 +2054,7 @@ True
 
 1. **La estructura de datos correcta**: `in` en un `set` es O(1); en una `list`, O(n). Suele ser la mejora más grande.
 2. **Funciones incorporadas**: `sum`, `min`, `max`, `sorted`, `"".join` están escritas en C.
-3. **Unir textos con `join`**, no con `+=` dentro de un bucle.
+3. **Unir textos con `join`**, no con `+=` dentro de un loop.
 4. **Generadores** para datos grandes, en lugar de listas enormes.
 5. **Cachear** cálculos repetidos con `functools.lru_cache`.
 6. **NumPy** para cálculo numérico: opera sobre arrays enteros en C.
@@ -2084,7 +2084,7 @@ print("-".join(partes))
 
 - Mide con `timeit` y `cProfile` antes de optimizar.
 - La estructura de datos adecuada es la mayor mejora.
-- Usa funciones incorporadas, `join`, generadores y caché.
+- Usa funciones incorporadas, `join`, generadores y cache.
 - Optimiza solo el cuello de botella.
 
 ?> «¿Cómo harías este código más rápido?» es una pregunta de seguimiento clásica. Responde con método: medir, identificar, cambiar de estructura o algoritmo, volver a medir.

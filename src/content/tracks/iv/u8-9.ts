@@ -4,7 +4,7 @@ import { lesson, match, mc, order, problem, tf, unit } from '../../dsl'
 export default [
   unit('iv8', 'Greedy, bits, tries y union-find', 'experto', 'Técnicas especializadas que aparecen constantemente en las rondas de código de las empresas grandes.', [
     lesson('iv-greedy', 'Greedy e intervalos', '', [
-      mc('Monedas [1, 3, 4] y total 6. ¿Qué da la estrategia voraz «toma siempre la mayor»?', ['3 monedas (4+1+1), pero el óptimo es 2 (3+3)', '2 monedas, el óptimo', '6 monedas', 'No da ninguna solución'], 'Un contraejemplo pequeño basta para descartar greedy: aquí hace falta DP.'),
+      mc('Monedas [1, 3, 4] y total 6. ¿Qué da la estrategia greedy «toma siempre la mayor»?', ['3 monedas (4+1+1), pero el óptimo es 2 (3+3)', '2 monedas, el óptimo', '6 monedas', 'No da ninguna solución'], 'Un contraejemplo pequeño basta para descartar greedy: aquí hace falta DP.'),
       mc('¿Cuál suele ser el primer paso en un problema de intervalos?', ['Ordenarlos por inicio (o por fin)', 'Convertirlos a binario', 'Meterlos en un set', 'Invertirlos'], 'Tras ordenar, cada intervalo solo interactúa con sus vecinos.'),
       problem({
         q: 'Escribe `puede_llegar(saltos)`: empiezas en la posición 0 y `saltos[i]` es el salto **máximo** desde la posición `i`. Devuelve True si puedes llegar a la última posición.',
@@ -106,7 +106,7 @@ export default [
       }),
     ]),
 
-    lesson('iv-bits', 'Manipulación de bits', '', [
+    lesson('iv-bits', 'Bit manipulation', '', [
       mc('¿Cuánto vale `5 ^ 5 ^ 3`?', ['3', '5', '0', '13'], 'XOR anula los pares iguales: 5 ^ 5 = 0, y 0 ^ 3 = 3.'),
       mc('¿Qué hace `n & (n - 1)`?', ['Apaga el bit a 1 más bajo de n', 'Duplica n', 'Cuenta los bits de n', 'Invierte todos los bits'], 'Si el resultado es 0, n era una potencia de 2.'),
       problem({
@@ -350,9 +350,9 @@ export default [
     ]),
   ]),
 
-  unit('iv9', 'Diseño y entrevista completa', 'experto', 'Diseñar clases eficientes, la ronda de diseño de sistemas y la entrevista conductual.', [
+  unit('iv9', 'Diseño y entrevista completa', 'experto', 'Diseñar clases eficientes, la ronda de system design y la entrevista behavioral.', [
     lesson('iv-lru', 'Diseñar estructuras eficientes', '', [
-      mc('¿Qué dos estructuras combina una caché LRU para tener `get` y `put` en O(1)?', ['Un diccionario y una lista doblemente enlazada', 'Dos listas normales', 'Un heap y un set', 'Un árbol y una pila'], 'El diccionario da acceso por clave; la lista mantiene el orden de uso.'),
+      mc('¿Qué dos estructuras combina una cache LRU para tener `get` y `put` en O(1)?', ['Un diccionario y una lista doblemente enlazada', 'Dos listas normales', 'Un heap y un set', 'Un árbol y un stack'], 'El diccionario da acceso por clave; la lista mantiene el orden de uso.'),
       tf('`OrderedDict` de Python permite mover una clave al final en O(1).', true, 'Por eso es ideal para implementar una LRU.'),
       problem({
         q: 'Escribe la clase `CacheLRU(capacidad)` con `get(clave)` (devuelve el valor o −1) y `put(clave, valor)`. Al superar la capacidad, expulsa la clave **usada hace más tiempo** (leer o escribir cuenta como uso). Todo en O(1).',
@@ -440,7 +440,7 @@ export default [
                   i = bisect_right(self.tiempos[clave], t)
                   return self.valores[clave][i - 1] if i else ""`,
         tests: [['probar_almacen([("guardar", "foo", "bar", 1), ("obtener", "foo", 1), ("obtener", "foo", 3), ("guardar", "foo", "bar2", 4), ("obtener", "foo", 4), ("obtener", "foo", 5)])', '["bar", "bar", "bar2", "bar2"]'], ['probar_almacen([("obtener", "x", 10), ("guardar", "x", "a", 5), ("obtener", "x", 4)])', '["", ""]']],
-        hints: ['Para cada clave, guarda la lista de instantes (ya llegan ordenados) y la de valores.', 'Para `obtener`, busca con búsqueda binaria la última posición con instante ≤ t (`bisect_right` - 1).'],
+        hints: ['Para cada clave, guarda la lista de instantes (ya llegan ordenados) y la de valores.', 'Para `obtener`, busca con binary search la última posición con instante ≤ t (`bisect_right` - 1).'],
         why: '`guardar` es O(1) y `obtener` O(log n). Es un patrón real: versiones de configuración, históricos de precios.',
       }),
       problem({
@@ -481,26 +481,26 @@ export default [
                       self.cola.popleft()
                   return len(self.cola)`,
         tests: [['probar_contador([("visita", 1), ("visita", 2), ("visita", 3), ("recientes", 4), ("visita", 300), ("recientes", 300), ("recientes", 301)])', '[3, 4, 3]'], ['probar_contador([("recientes", 1)])', '[0]']],
-        hints: ['Las visitas antiguas nunca vuelven a contar: puedes descartarlas.', 'Guarda los instantes en una cola; al consultar, saca por la izquierda los que ya no entran en la ventana.'],
-        why: 'Cada visita entra y sale una vez: O(1) amortizado. Es la idea de los limitadores de peticiones (*rate limiters*).',
+        hints: ['Las visitas antiguas nunca vuelven a contar: puedes descartarlas.', 'Guarda los instantes en una queue; al consultar, saca por la izquierda los que ya no entran en la ventana.'],
+        why: 'Cada visita entra y sale una vez: O(1) amortizado. Es la idea de los rate limiter (*rate limiters*).',
       }),
     ]),
 
-    lesson('iv-sysdesign', 'La ronda de diseño de sistemas', '', [
-      order('Ordena las fases de una entrevista de diseño de sistemas', ['Aclarar requisitos funcionales y no funcionales', 'Estimar la escala: usuarios, peticiones y datos', 'Definir la API', 'Dibujar el diseño de alto nivel', 'Profundizar en el cuello de botella principal', 'Resumir compromisos y posibles mejoras']),
+    lesson('iv-sysdesign', 'La ronda de system design', '', [
+      order('Ordena las fases de una entrevista de system design', ['Aclarar requisitos funcionales y no funcionales', 'Estimar la escala: usuarios, requests y datos', 'Definir la API', 'Dibujar el diseño de alto nivel', 'Profundizar en el cuello de botella principal', 'Resumir compromisos y posibles mejoras']),
       mc('Te piden «diseña Instagram». ¿Qué haces en los primeros minutos?', ['Preguntar qué funciones entran (fotos, feed, likes…) y la escala esperada', 'Dibujar Kubernetes con 20 microservicios', 'Elegir PostgreSQL o MongoDB', 'Escribir el código del feed'], 'Sin requisitos no hay forma de justificar las decisiones.'),
       match('Empareja cada problema con la pieza de diseño que lo resuelve', [
-        ['Muchas lecturas del mismo dato', 'Caché (Redis) o CDN'],
-        ['Picos de trabajo lento', 'Cola de mensajes y workers'],
+        ['Muchas lecturas del mismo dato', 'Cache (Redis) o CDN'],
+        ['Picos de trabajo lento', 'Message queue y workers'],
         ['Demasiados datos para una base de datos', 'Particionado (sharding)'],
         ['Notificaciones en tiempo real', 'WebSockets'],
       ]),
-      mc('¿Cuál es la mejor forma de justificar una caché en la entrevista?', ['«Hay unas 100 lecturas por escritura; acepto que el dato tenga segundos de antigüedad a cambio de mucha menos carga»', '«Porque todas las empresas usan Redis»', '«Porque es más moderno»', '«Porque lo dice el libro»'], 'Habla de compromisos con números.'),
-      tf('En una entrevista de diseño de sistemas hay una única respuesta correcta que el entrevistador espera.', false, 'Se evalúa el razonamiento, los compromisos y la comunicación; diseños distintos pueden ser igual de buenos.'),
+      mc('¿Cuál es la mejor forma de justificar una cache en la entrevista?', ['«Hay unas 100 lecturas por escritura; acepto que el dato tenga segundos de antigüedad a cambio de mucha menos carga»', '«Porque todas las empresas usan Redis»', '«Porque es más moderno»', '«Porque lo dice el libro»'], 'Habla de compromisos con números.'),
+      tf('En una entrevista de system design hay una única respuesta correcta que el entrevistador espera.', false, 'Se evalúa el razonamiento, los compromisos y la comunicación; diseños distintos pueden ser igual de buenos.'),
       mc('Te quedan 10 minutos y aún no has hablado de qué pasa si cae la base de datos. ¿Qué haces?', ['Mencionar réplicas, failover y backups, aunque sea brevemente', 'Ignorarlo: nadie lo preguntará', 'Empezar de nuevo el diseño', 'Decir que nunca falla'], 'Mostrar que piensas en fallos es una señal fuerte de experiencia.'),
     ]),
 
-    lesson('iv-behavior', 'La entrevista conductual', '', [
+    lesson('iv-behavior', 'La entrevista behavioral', '', [
       order('Ordena las partes del método STAR', ['Situación: el contexto en una o dos frases', 'Tarea: tu responsabilidad', 'Acción: lo que hiciste tú, con detalle', 'Resultado: qué pasó, con números, y qué aprendiste']),
       mc('Te preguntan por un error que cometiste. ¿Qué respuesta es mejor?', ['Un error real, cómo lo arreglaste y qué cambiaste para que no se repita', '«Soy demasiado perfeccionista»', '«Nunca he cometido errores importantes»', 'Un error causado por un compañero'], 'Buscan responsabilidad y aprendizaje, no perfección.'),
       mc('¿Por qué conviene decir «yo» en vez de «nosotros» al contar la Acción?', ['Porque evalúan tu contribución concreta', 'Porque el trabajo en equipo está mal visto', 'Por gramática', 'No importa'], 'Puedes reconocer al equipo, pero deja claro qué hiciste tú.'),

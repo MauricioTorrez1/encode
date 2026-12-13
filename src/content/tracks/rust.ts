@@ -124,7 +124,7 @@ export default withTheory(track('rust', 'rust', [
         let a = String::from("rust");
         let b = a.clone();
         println!("{a} {b}");`, 'rust rust'),
-      mc('¿Cuándo se libera la memoria de un `String`?', ['Cuando su dueño sale de ámbito', 'Cuando lo decide el recolector de basura', 'Al terminar el programa', 'Cuando se llama a `free()`'], 'Rust inserta la llamada a `drop` automáticamente al final del ámbito del dueño.'),
+      mc('¿Cuándo se libera la memoria de un `String`?', ['Cuando su owner sale de ámbito', 'Cuando lo decide el garbage collector', 'Al terminar el programa', 'Cuando se llama a `free()`'], 'Rust inserta la llamada a `drop` automáticamente al final del ámbito del owner.'),
       bug(`
         fn consumir(s: String) {
             println!("{s}");
@@ -379,7 +379,7 @@ export default withTheory(track('rust', 'rust', [
         fn main() {
             println!("{:?}", dividir(8, 2));
         }`, ['Result'], undefined, 'Ok(4)'),
-      mc('¿Cuándo es aceptable usar `.unwrap()`?', ['En tests, prototipos o cuando es lógicamente imposible que falle (con un `expect` explicativo)', 'Siempre', 'Nunca existe tal caso', 'Solo en bucles'], '`expect("mensaje")` es mejor: documenta por qué no debería fallar.'),
+      mc('¿Cuándo es aceptable usar `.unwrap()`?', ['En tests, prototipos o cuando es lógicamente imposible que falle (con un `expect` explicativo)', 'Siempre', 'Nunca existe tal caso', 'Solo en loops'], '`expect("mensaje")` es mejor: documenta por qué no debería fallar.'),
     ]),
 
     lesson('rs-coll', 'Colecciones', '', [
@@ -424,7 +424,7 @@ export default withTheory(track('rust', 'rust', [
     ]),
   ]),
 
-  unit('rs3', 'Abstracciones', 'avanzado', 'Errores propios, traits, genéricos, lifetimes e iteradores: el corazón expresivo de Rust.', [
+  unit('rs3', 'Abstracciones', 'avanzado', 'Errores propios, traits, generics, lifetimes e iteradores: el corazón expresivo de Rust.', [
     lesson('rs-err', 'Manejo de errores', '', [
       predict(`
         use std::fmt;
@@ -476,7 +476,7 @@ export default withTheory(track('rust', 'rust', [
         Ok(10)
         true`, 'El `?` usa `From` para convertir el error de `parse` en el error de la función.'),
       mc('¿Qué trait permite mostrar un error al usuario con `{}`?', ['`Display`', '`Debug`', '`Clone`', '`Default`'], '`Debug` (`{:?}`) es para desarrolladores; `Display` (`{}`) para usuarios.'),
-      mc('Para una aplicación (no una biblioteca) con muchos tipos de error distintos, ¿qué es práctico?', ['`anyhow::Result` o `Box<dyn Error>`', 'Un `enum` con cientos de variantes', 'Hacer `panic!` siempre', 'Devolver siempre `String`'], 'Ahorra boilerplate cuando no necesitas que quien llama distinga cada error.'),
+      mc('Para una aplicación (no una librería) con muchos tipos de error distintos, ¿qué es práctico?', ['`anyhow::Result` o `Box<dyn Error>`', 'Un `enum` con cientos de variantes', 'Hacer `panic!` siempre', 'Devolver siempre `String`'], 'Ahorra boilerplate cuando no necesitas que quien llama distinga cada error.'),
       fill(`
         fn dividir(a: i32, b: i32) -> Result<i32, String> {
             if b == 0 {
@@ -567,7 +567,7 @@ export default withTheory(track('rust', 'rust', [
       mc('¿Qué es la «regla del huérfano» de los traits?', ['Solo puedes implementar un trait para un tipo si el trait o el tipo son de tu crate', 'Un trait solo puede tener un método', 'Los traits no pueden tener implementaciones por defecto', 'No se pueden implementar traits para structs'], 'Evita que dos crates implementen el mismo trait para el mismo tipo y entren en conflicto.'),
     ]),
 
-    lesson('rs-gen', 'Genéricos', '', [
+    lesson('rs-gen', 'Generics', '', [
       predict(`
         fn mayor<T: PartialOrd>(a: T, b: T) -> T {
             if a > b { a } else { b }
@@ -594,7 +594,7 @@ export default withTheory(track('rust', 'rust', [
         fn mayor<T>(a: T, b: T) -> T {
             if a > b { a } else { b }
         }`, 2, '`T` puede ser cualquier tipo; para usar `>` hace falta el límite `T: PartialOrd`.'),
-      mc('¿Qué significa «monomorfización»?', ['Generar una versión especializada del código por cada tipo concreto usado', 'Convertir un tipo en `String`', 'Heredar de un solo tipo', 'Compilar un solo hilo'], 'Es lo que hace que los genéricos de Rust no tengan coste en ejecución.'),
+      mc('¿Qué significa «monomorfización»?', ['Generar una versión especializada del código por cada tipo concreto usado', 'Convertir un tipo en `String`', 'Heredar de un solo tipo', 'Compilar un solo thread'], 'Es lo que hace que los generics de Rust no tengan coste en ejecución.'),
       fill(`
         fn imprimir_todo<T>(items: &[T])
         ___
@@ -627,7 +627,7 @@ export default withTheory(track('rust', 'rust', [
         fn main() {
             println!("{}", mas_larga("rust", "go"));
         }`, 'rust'),
-      mc('¿Qué problema evitan los lifetimes?', ['Referencias colgantes: apuntar a datos que ya se liberaron', 'Desbordamientos de entero', 'Condiciones de carrera con hilos', 'Fugas de memoria'], 'El compilador comprueba que ninguna referencia sobreviva al dato al que apunta.'),
+      mc('¿Qué problema evitan los lifetimes?', ['Referencias colgantes: apuntar a datos que ya se liberaron', 'Desbordamientos de entero', 'Race conditions con threads', 'Fugas de memoria'], 'El compilador comprueba que ninguna referencia sobreviva al dato al que apunta.'),
       predict(`
         struct Extracto<'a> {
             texto: &'a str,
@@ -729,13 +729,13 @@ export default withTheory(track('rust', 'rust', [
             println!("{}", suma(&l));
         }`, '6', 'Un tipo recursivo necesita `Box` para tener tamaño conocido en compilación.'),
       match('Empareja cada puntero con su uso', [
-        ['`Box<T>`', 'Un valor en el heap con un único dueño'],
-        ['`Rc<T>`', 'Varios dueños en un solo hilo'],
-        ['`Arc<T>`', 'Varios dueños entre hilos'],
+        ['`Box<T>`', 'Un valor en el heap con un único owner'],
+        ['`Rc<T>`', 'Varios owners en un solo thread'],
+        ['`Arc<T>`', 'Varios owners entre threads'],
         ['`RefCell<T>`', 'Mutabilidad interior comprobada en ejecución'],
       ]),
-      mc('¿Cuándo comprueba `RefCell` las reglas de préstamo?', ['En ejecución: si se violan, hace *panic*', 'En compilación', 'Nunca', 'Solo en modo release'], 'Es la contrapartida de la mutabilidad interior.'),
-      tf('`Rc<T>` se puede compartir con seguridad entre hilos.', false, 'Su contador no es atómico. Para hilos se usa `Arc<T>`; el compilador impide mover un `Rc` a otro hilo.'),
+      mc('¿Cuándo comprueba `RefCell` las reglas de borrow?', ['En ejecución: si se violan, hace *panic*', 'En compilación', 'Nunca', 'Solo en modo release'], 'Es la contrapartida de la mutabilidad interior.'),
+      tf('`Rc<T>` se puede compartir con seguridad entre threads.', false, 'Su contador no es atómico. Para threads se usa `Arc<T>`; el compilador impide mover un `Rc` a otro thread.'),
     ]),
 
     lesson('rs-conc', 'Concurrencia', '', [
@@ -779,11 +779,11 @@ export default withTheory(track('rust', 'rust', [
                 datos.push(4);
             });
         });
-        println!("{:?}", datos);`, '[1, 2, 3, 4]', '`thread::scope` garantiza que los hilos terminan antes de salir, por eso pueden prestar datos locales.'),
-      mc('¿Para qué sirve `move` en `thread::spawn(move || ...)`?', ['Para que la closure tome la propiedad de las variables que usa', 'Para mover el hilo a otro núcleo', 'Para evitar usar `join`', 'Para clonar los datos'], 'El hilo puede vivir más que la función que lo lanza, así que no puede tomar prestado.'),
+        println!("{:?}", datos);`, '[1, 2, 3, 4]', '`thread::scope` garantiza que los threads terminan antes de salir, por eso pueden prestar datos locales.'),
+      mc('¿Para qué sirve `move` en `thread::spawn(move || ...)`?', ['Para que la closure tome la propiedad de las variables que usa', 'Para mover el thread a otro núcleo', 'Para evitar usar `join`', 'Para clonar los datos'], 'El thread puede vivir más que la función que lo lanza, así que no puede tomar prestado.'),
       match('Empareja cada trait marcador con su significado', [
-        ['`Send`', 'El valor puede moverse a otro hilo'],
-        ['`Sync`', '`&T` puede compartirse entre hilos'],
+        ['`Send`', 'El valor puede moverse a otro thread'],
+        ['`Sync`', '`&T` puede compartirse entre threads'],
       ]),
       fill(`
         use std::sync::Arc;
@@ -796,11 +796,11 @@ export default withTheory(track('rust', 'rust', [
     ]),
 
     lesson('rs-async', 'async y await', '', [
-      mc('¿Qué devuelve llamar a una `async fn`?', ['Un `Future` que no se ejecuta hasta que se espera', 'El resultado inmediatamente', 'Un hilo nuevo', 'Un `Result`'], 'Los futuros de Rust son perezosos.'),
-      mc('¿Qué crate proporciona normalmente el runtime asíncrono?', ['`tokio`', '`serde`', '`clap`', '`rayon`'], 'Rust no incluye un runtime en la biblioteca estándar: se elige uno.'),
-      mc('Dentro de una tarea async llamas a `std::thread::sleep(5s)`. ¿Qué pasa?', ['Bloquea el hilo del runtime y puede frenar otras tareas', 'Solo pausa esa tarea', 'Se convierte en `tokio::time::sleep`', 'Falla al compilar'], 'Hay que usar la versión asíncrona (`tokio::time::sleep(...).await`) o `spawn_blocking`.'),
-      tf('`async` en Rust es una buena opción para acelerar cálculos de CPU intensivos.', false, 'Async resuelve la espera de E/S. Para CPU intensivo se necesitan hilos o paralelismo de datos (`rayon`).'),
-      order('Ordena el ciclo de vida de una petición con async', ['Se crea el Future (`async fn`)', 'Se programa con `.await` o `tokio::spawn`', 'El runtime lo avanza hasta el primer punto de espera', 'Al estar listo el recurso (E/S), se reanuda y completa']),
+      mc('¿Qué devuelve llamar a una `async fn`?', ['Un `Future` que no se ejecuta hasta que se espera', 'El resultado inmediatamente', 'Un thread nuevo', 'Un `Result`'], 'Los futuros de Rust son perezosos.'),
+      mc('¿Qué crate proporciona normalmente el runtime asíncrono?', ['`tokio`', '`serde`', '`clap`', '`rayon`'], 'Rust no incluye un runtime en la librería estándar: se elige uno.'),
+      mc('Dentro de una tarea async llamas a `std::thread::sleep(5s)`. ¿Qué pasa?', ['Bloquea el thread del runtime y puede frenar otras tareas', 'Solo pausa esa tarea', 'Se convierte en `tokio::time::sleep`', 'Falla al compilar'], 'Hay que usar la versión asíncrona (`tokio::time::sleep(...).await`) o `spawn_blocking`.'),
+      tf('`async` en Rust es una buena opción para acelerar cálculos de CPU intensivos.', false, 'Async resuelve la espera de E/S. Para CPU intensivo se necesitan threads o paralelismo de datos (`rayon`).'),
+      order('Ordena el ciclo de vida de un request con async', ['Se crea el Future (`async fn`)', 'Se programa con `.await` o `tokio::spawn`', 'El runtime lo avanza hasta el primer punto de espera', 'Al estar listo el recurso (E/S), se reanuda y completa']),
       fill(`
         async fn saludar() -> &'static str {
             "hola"

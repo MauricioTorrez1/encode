@@ -43,9 +43,9 @@ Al enviar, cada capa **mete el mensaje en un sobre** con su propia información 
 [ cab. Eth | cab. IP | cab. TCP | datos ]    trama
 ```
 
-- La cabecera **TCP** lleva los **puertos** (qué programa).
-- La cabecera **IP** lleva las **direcciones IP** (qué máquina).
-- La cabecera **Ethernet** lleva las **direcciones MAC** (qué aparato de la red local).
+- El header **TCP** lleva los **puertos** (qué programa).
+- El header **IP** lleva las **direcciones IP** (qué máquina).
+- El header **Ethernet** lleva las **direcciones MAC** (qué aparato de la red local).
 
 Al recibir, cada capa abre su sobre y pasa el contenido a la de arriba.
 
@@ -185,7 +185,7 @@ Tú ──► resolver (de tu operador o 8.8.8.8)
            └──► servidor AUTORITATIVO de ejemplo.com
 ```
 
-El **resolver** hace todo el trabajo y guarda la respuesta en **caché** durante el tiempo que indique el **TTL**. Por eso la segunda visita a una web es más rápida.
+El **resolver** hace todo el trabajo y guarda la respuesta en **cache** durante el tiempo que indique el **TTL**. Por eso la segunda visita a una web es más rápida.
 
 ---
 
@@ -210,9 +210,9 @@ nslookup ejemplo.com
 
 ## El TTL y las migraciones
 
-El **TTL** (en segundos) dice cuánto tiempo se puede guardar una respuesta en caché.
+El **TTL** (en segundos) dice cuánto tiempo se puede guardar una respuesta en cache.
 
-- TTL alto (1 día): menos consultas, pero los cambios tardan en verse.
+- TTL alto (1 día): menos queries, pero los cambios tardan en verse.
 - TTL bajo (60 s): los cambios se propagan rápido.
 
 !> Si vas a cambiar la IP de un servicio, **baja el TTL con antelación** (un día antes). Si no, durante horas algunos usuarios seguirán yendo a la IP antigua.
@@ -223,9 +223,9 @@ El **TTL** (en segundos) dice cuánto tiempo se puede guardar una respuesta en c
 
 ## Resumen
 
-- DNS traduce nombres a IPs: raíz → TLD → autoritativo, con caché.
+- DNS traduce nombres a IPs: raíz → TLD → autoritativo, con cache.
 - Registros A, AAAA, CNAME, MX, TXT, NS.
-- El TTL controla la caché: bájalo antes de una migración.
+- El TTL controla la cache: bájalo antes de una migración.
 
 === rd-tcp ===
 
@@ -271,7 +271,7 @@ Usan TCP: la web (HTTP/1.1 y HTTP/2), SSH, bases de datos, email.
 ¿Para qué querría alguien eso? Porque es **mucho más rápido** y, para ciertas cosas, **un dato viejo no sirve**:
 
 - Videollamadas y juegos en línea: un fotograma que llega tarde ya no importa; mejor seguir con el siguiente.
-- DNS: una consulta pequeña; si no llega, se repite.
+- DNS: una query pequeña; si no llega, se repite.
 - HTTP/3 (QUIC), que construye su propia fiabilidad encima de UDP.
 
 ---
@@ -323,15 +323,15 @@ HOLA TCP
 
 HTTP es el protocolo de la web: el cliente pide y el servidor responde (lo viste en Fundamentos). Su **mensaje** apenas ha cambiado en 30 años, pero la forma de **transportarlo** sí, para que las webs carguen más rápido.
 
-> Una página moderna hace cientos de peticiones: el HTML, decenas de scripts, hojas de estilo, imágenes, fuentes… La forma de transportarlas importa muchísimo.
+> Una página moderna hace cientos de requests: el HTML, decenas de scripts, hojas de estilo, imágenes, fuentes… La forma de transportarlas importa muchísimo.
 
 ---
 
 ## HTTP/1.1, HTTP/2 y HTTP/3
 
-**HTTP/1.1** (1997): texto plano; en cada conexión, **una petición tras otra**. Si una tarda, las demás esperan (*head-of-line blocking*). Los navegadores abrían 6 conexiones en paralelo para compensar.
+**HTTP/1.1** (1997): texto plano; en cada conexión, **un request tras otro**. Si uno tarda, los demás esperan (*head-of-line blocking*). Los navegadores abrían 6 conexiones en paralelo para compensar.
 
-**HTTP/2** (2015): binario, y **multiplexa**: muchas peticiones a la vez por **una sola conexión**, intercaladas. Comprime las cabeceras.
+**HTTP/2** (2015): binario, y **multiplexa**: muchos requests a la vez por **una sola conexión**, intercaladas. Comprime los headers.
 
 **HTTP/3** (2022): funciona sobre **QUIC**, que va sobre **UDP**. En HTTP/2, si se pierde un paquete TCP, se paran todos los flujos; en QUIC cada flujo es independiente. Además integra el cifrado y conecta más rápido (sobre todo en redes móviles).
 
@@ -343,9 +343,9 @@ HTTP/3:   QUIC/UDP ─ flujos independientes
 
 ---
 
-## Caché: no descargar dos veces
+## Cache: no descargar dos veces
 
-La forma más rápida de descargar algo es **no descargarlo**. Las cabeceras de caché dicen cuánto puede reutilizarse una respuesta:
+La forma más rápida de descargar algo es **no descargarlo**. Los headers de cache dicen cuánto puede reutilizarse una respuesta:
 
 ```http
 Cache-Control: max-age=3600
@@ -361,16 +361,16 @@ Una **CDN** (Cloudflare, CloudFront…) guarda copias de tus archivos en servido
 
 ## Cookies y CORS
 
-- **Cookies**: pequeños datos que el servidor pide guardar al navegador y que este reenvía en cada petición. Se usan para mantener la sesión. Atributos de seguridad: `HttpOnly` (JavaScript no puede leerla), `Secure` (solo por HTTPS) y `SameSite`.
-- **CORS**: por seguridad, el navegador no deja que una web de `a.com` lea respuestas de una API en `b.com`, salvo que `b.com` lo autorice con cabeceras como `Access-Control-Allow-Origin`.
+- **Cookies**: pequeños datos que el servidor pide guardar al navegador y que este reenvía en cada request. Se usan para mantener la sesión. Atributos de seguridad: `HttpOnly` (JavaScript no puede leerla), `Secure` (solo por HTTPS) y `SameSite`.
+- **CORS**: por seguridad, el navegador no deja que una web de `a.com` lea respuestas de una API en `b.com`, salvo que `b.com` lo autorice con headers como `Access-Control-Allow-Origin`.
 
-!> CORS lo impone el **navegador**, no el servidor. Por eso una petición funciona con `curl` o Postman y falla en el navegador. La solución está en las cabeceras del servidor, no en el frontend.
+!> CORS lo impone el **navegador**, no el servidor. Por eso un request funciona con `curl` o Postman y falla en el navegador. La solución está en los headers del servidor, no en el frontend.
 
 ---
 
 ## Resumen
 
-- HTTP/1.1: una petición tras otra; HTTP/2: multiplexación; HTTP/3: QUIC sobre UDP.
+- HTTP/1.1: un request tras otro; HTTP/2: multiplexación; HTTP/3: QUIC sobre UDP.
 - `Cache-Control`, `ETag` y `304` evitan descargas repetidas; CDN acerca el contenido.
 - Cookies con `HttpOnly`, `Secure`, `SameSite`; CORS lo aplica el navegador.
 
@@ -426,7 +426,7 @@ Ambos  ◄──► datos cifrados con la clave de sesión
 
 TLS 1.3 completa el saludo en **un solo viaje de ida y vuelta**.
 
-- **HSTS**: cabecera que obliga al navegador a usar siempre HTTPS con ese dominio.
+- **HSTS**: header que obliga al navegador a usar siempre HTTPS con ese dominio.
 - **mTLS**: también el cliente presenta certificado; se usa entre microservicios.
 
 ---
@@ -457,9 +457,9 @@ Dos tipos de aparatos clave:
 
 Cuando conectas tu portátil al Wi-Fi:
 
-1. **DHCP**: tu equipo pide «dame una configuración» y el router le asigna IP, máscara, **puerta de enlace** (*gateway*, el router) y servidores DNS.
+1. **DHCP**: tu equipo pide «dame una configuración» y el router le asigna IP, máscara, **gateway** (*gateway*, el router) y servidores DNS.
 2. Para enviar algo a otro equipo de la red, necesita su MAC. **ARP** pregunta a todos: «¿quién tiene la IP 192.168.1.20?», y ese equipo responde con su MAC.
-3. Si el destino está **fuera** de tu red, el paquete se envía a la puerta de enlace.
+3. Si el destino está **fuera** de tu red, el paquete se envía a la gateway.
 
 ---
 
@@ -483,7 +483,7 @@ salida B
 
 `0.0.0.0/0` es la **ruta por defecto**: todo lo que no coincide con nada más, a internet.
 
-Cada router resta 1 al **TTL** del paquete; al llegar a 0 se descarta. Así un paquete atrapado en un bucle no da vueltas para siempre.
+Cada router resta 1 al **TTL** del paquete; al llegar a 0 se descarta. Así un paquete atrapado en un loop no da vueltas para siempre.
 
 ---
 
@@ -545,7 +545,7 @@ tcpdump -i eth0 port 53    # ver los paquetes (Wireshark en gráfico)
 
 ## Lo mismo desde Python
 
-Comprobar si un puerto acepta conexiones es útil en scripts de salud o de despliegue:
+Comprobar si un puerto acepta conexiones es útil en scripts de salud o de deploy:
 
 ```python
 import socket
@@ -689,7 +689,7 @@ VPC 10.0.0.0/16
 
 Otras piezas habituales:
 
-- **Balanceadores**: L4 (reparte conexiones TCP) o L7 (entiende HTTP y enruta por ruta: `/api` → un servicio, `/img` → otro).
+- **Load balancers**: L4 (reparte conexiones TCP) o L7 (entiende HTTP y enruta por ruta: `/api` → un servicio, `/img` → otro).
 - **Peering / Transit Gateway**: conectar VPCs entre sí.
 - **VPN / Direct Connect**: conectar la VPC con la oficina o el centro de datos propio.
 - **WAF**: filtra ataques web (inyección, bots) antes de que lleguen a tu aplicación.
@@ -699,7 +699,7 @@ Otras piezas habituales:
 ## Diseñar bien desde el principio
 
 - Elige un rango CIDR que **no se solape** con tu oficina ni con otras VPC: si no, no podrás conectarlas.
-- Despliega en **al menos dos zonas** para sobrevivir a la caída de un centro de datos.
+- Deploya en **al menos dos zonas** para sobrevivir a la caída de un centro de datos.
 - Bases de datos siempre en subredes **privadas**.
 
 ```python
@@ -737,8 +737,8 @@ HTTP clásico es «el cliente pregunta, el servidor responde». Pero un chat, un
 
 ## Las opciones, de menos a más
 
-- **Polling**: el cliente pregunta cada X segundos «¿hay algo nuevo?». Simple, pero desperdicia peticiones y añade retraso.
-- **Long polling**: el cliente pregunta y el servidor **no responde hasta que hay algo** (o pasa un tiempo). Mejor, pero cada mensaje cuesta una petición.
+- **Polling**: el cliente pregunta cada X segundos «¿hay algo nuevo?». Simple, pero desperdicia requests y añade retraso.
+- **Long polling**: el cliente pregunta y el servidor **no responde hasta que hay algo** (o pasa un tiempo). Mejor, pero cada mensaje cuesta un request.
 - **Server-Sent Events (SSE)**: una conexión HTTP abierta por la que el servidor envía eventos **en un solo sentido**. Ideal para notificaciones, progreso, feeds en vivo. Se reconecta solo.
 - **WebSocket**: conexión persistente **bidireccional**: cliente y servidor envían cuando quieren. Ideal para chats, juegos, edición colaborativa.
 
@@ -767,7 +767,7 @@ Dos medidas que se confunden:
 
 Un juego en línea envía pocos datos pero necesita **latencia baja** y estable (poco *jitter*). Un streaming 4K necesita **mucho ancho de banda**, y algo de latencia no importa porque precarga.
 
-> Por física, la luz tarda unos 70 ms en ir y volver entre Europa y América. Ningún servidor puede bajar de ahí: por eso se despliega cerca de los usuarios.
+> Por física, la luz tarda unos 70 ms en ir y volver entre Europa y América. Ningún servidor puede bajar de ahí: por eso se deploya cerca de los usuarios.
 
 ---
 
@@ -781,4 +781,4 @@ Un juego en línea envía pocos datos pero necesita **latencia baja** y estable 
 | Dispositivos IoT | MQTT |
 | Vídeo entre navegadores | WebRTC |
 
-?> en entrevistas de diseño de sistemas (chat, notificaciones, colaboración) elegir y justificar WebSocket frente a SSE o polling es una decisión clave.
+?> en entrevistas de system design (chat, notificaciones, colaboración) elegir y justificar WebSocket frente a SSE o polling es una decisión clave.

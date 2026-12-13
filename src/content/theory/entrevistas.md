@@ -6,7 +6,7 @@ Las empresas tecnológicas (Google, Meta, Amazon, Microsoft, startups y consulto
 
 1. **Filtro inicial**: una llamada con reclutamiento sobre tu experiencia.
 2. **Prueba técnica**: un problema de programación en línea o en vivo (45–60 min).
-3. **Rondas finales** (*onsite*): 3–5 entrevistas de algoritmos, **diseño de sistemas** (para perfiles con experiencia) y **conductuales** (cómo trabajas en equipo).
+3. **Rondas finales** (*onsite*): 3–5 entrevistas de algoritmos, **system design** (para perfiles con experiencia) y **conductuales** (cómo trabajas en equipo).
 
 En las rondas de código no solo evalúan si llegas a la solución. Evalúan **cómo piensas**: si aclaras el problema, si comunicas, si encuentras algo mejor que la fuerza bruta, si tu código es limpio y si lo pruebas.
 
@@ -21,9 +21,9 @@ Usa siempre el mismo guion. Te da calma y demuestra método:
 1. **Entender**: repite el problema con tus palabras. Pregunta por las dudas: ¿puede venir vacío?, ¿hay negativos?, ¿números repetidos?, ¿qué tamaño tiene la entrada?
 2. **Ejemplos**: haz un ejemplo pequeño a mano, incluido un caso raro.
 3. **Fuerza bruta**: describe la solución más obvia, aunque sea lenta, y di su complejidad.
-4. **Optimizar**: busca qué trabajo se repite. ¿Un diccionario? ¿Ordenar? ¿Dos punteros?
+4. **Optimizar**: busca qué trabajo se repite. ¿Un diccionario? ¿Ordenar? ¿Two pointers?
 5. **Codificar**: escribe código claro, con nombres buenos, explicando en voz alta.
-6. **Probar**: recorre tu código con el ejemplo y con los casos límite.
+6. **Probar**: recorre tu código con el ejemplo y con los edge cases.
 7. **Complejidad**: di la complejidad de tiempo y de espacio.
 
 ---
@@ -34,7 +34,7 @@ Atascarse es normal; lo que cuenta es cómo reaccionas:
 
 - **Piensa en voz alta**: «Estoy pensando si ordenar ayuda, porque…».
 - **Vuelve a los ejemplos**: resuélvelo a mano y fíjate en qué haces tú.
-- **Recorre la lista de patrones**: ¿hash?, ¿dos punteros?, ¿ventana?, ¿búsqueda binaria?, ¿BFS/DFS?, ¿programación dinámica?
+- **Recorre la lista de patrones**: ¿hash?, ¿two pointers?, ¿ventana?, ¿binary search?, ¿BFS/DFS?, ¿programación dinámica?
 - **Acepta pistas**: el entrevistador quiere que avances. Usar una pista bien es una buena señal.
 
 !> El peor error: quedarte callado varios minutos o empezar a programar sin haber entendido el problema.
@@ -72,7 +72,7 @@ Tras escribir tu solución, casi siempre oirás: «¿Cuál es la complejidad de 
 
 ## Cómo calcularla en tu código
 
-Mira los bucles y las operaciones que usas:
+Mira los loops y las operaciones que usas:
 
 ```python
 def ejemplo(nums):
@@ -100,7 +100,7 @@ Tiempo: O(n) + O(n log n) + O(n) → nos quedamos con el mayor: **O(n log n)**. 
 | Insertar o quitar al inicio | **O(n)** | — |
 | Ordenar | O(n log n) | — |
 
-Otras: búsqueda binaria O(log n); `heapq.heappush/heappop` O(log n); `deque.popleft()` O(1).
+Otras: binary search O(log n); `heapq.heappush/heappop` O(log n); `deque.popleft()` O(1).
 
 ---
 
@@ -123,7 +123,7 @@ El enunciado suele decir cuántos datos pueden llegar. Eso **te dice qué comple
 ## Resumen
 
 - Tiempo = pasos; espacio = memoria extra.
-- Bucles anidados multiplican; seguidos suman; quédate con el mayor término.
+- Loops anidados multiplican; seguidos suman; quédate con el mayor término.
 - `in` en lista es O(n); en set o dict es O(1).
 - Las restricciones del enunciado te dicen qué complejidad buscar.
 
@@ -131,7 +131,7 @@ El enunciado suele decir cuántos datos pueden llegar. Eso **te dice qué comple
 
 ## La idea: cambiar memoria por velocidad
 
-Muchísimos problemas tienen una solución obvia con **dos bucles** (comparar cada elemento con todos los demás: O(n²)) y una solución brillante con **un diccionario o un set** (O(n)).
+Muchísimos problemas tienen una solución obvia con **dos loops** (comparar cada elemento con todos los demás: O(n²)) y una solución brillante con **un diccionario o un set** (O(n)).
 
 La idea es siempre la misma: **mientras recorres los datos, recuerda lo que ya viste** en una estructura con búsqueda O(1). Así, en lugar de volver a buscar, preguntas.
 
@@ -231,7 +231,7 @@ print(list(grupos.values()))
 
 Imagina que te preguntan muchas veces «¿cuánto suman los elementos del 3 al 7?». Sumarlos cada vez cuesta O(n) por pregunta.
 
-La **suma de prefijos** precalcula, para cada posición, la suma de todo lo anterior:
+La **prefix sums** precalcula, para cada posición, la suma de todo lo anterior:
 
 ```text
 nums:     [ 3,  1,  4,  1,  5]
@@ -311,7 +311,7 @@ resultado:  [24, 12, 8,  6]
 
 ## La idea: dos dedos sobre la lista
 
-En lugar de comparar cada par de elementos (O(n²)), pones **dos punteros** (dos índices) y los mueves con una regla inteligente. Cada paso descarta posibilidades, así que recorres la lista **una sola vez**: O(n).
+En lugar de comparar cada par de elementos (O(n²)), pones **two pointers** (dos índices) y los mueves con una regla inteligente. Cada paso descarta posibilidades, así que recorres la lista **una sola vez**: O(n).
 
 Hay dos variantes principales:
 
@@ -400,7 +400,7 @@ print(compactar([1, 1, 2, 3, 3, 3, 4]))
 [1, 2, 3, 4]
 ```
 
-?> si el problema habla de una lista **ordenada**, de **pares** o **tripletes**, de **palíndromos** o de modificar «en el sitio» (sin memoria extra), piensa en dos punteros.
+?> si el problema habla de una lista **ordenada**, de **pares** o **tripletes**, de **palíndromos** o de modificar «en el sitio» (sin memoria extra), piensa en two pointers.
 
 === iv-window ===
 
@@ -408,7 +408,7 @@ print(compactar([1, 1, 2, 3, 3, 3, 4]))
 
 Muchos problemas preguntan por el **mejor tramo contiguo**: la subcadena más larga sin repetir letras, el tramo de suma máxima de tamaño k, la ventana más pequeña que contiene algo…
 
-La fuerza bruta prueba todos los tramos: O(n²) o peor. La **ventana deslizante** mantiene un tramo `[izq, der]` y lo mueve:
+La fuerza bruta prueba todos los tramos: O(n²) o peor. La **sliding window** mantiene un tramo `[izq, der]` y lo mueve:
 
 - **Amplías** moviendo `der` a la derecha.
 - **Encoges** moviendo `izq` a la derecha cuando la ventana deja de cumplir la condición.
@@ -487,7 +487,7 @@ para cada der:
     actualizar la mejor respuesta
 ```
 
-!> La ventana deslizante necesita que la condición sea «monótona»: que ampliar la ventana solo pueda empeorarla (o solo mejorarla). Con sumas y números negativos eso falla; usa prefijos.
+!> La sliding window necesita que la condición sea «monótona»: que ampliar la ventana solo pueda empeorarla (o solo mejorarla). Con sumas y números negativos eso falla; usa prefijos.
 
 ?> palabras clave: «subcadena», «subarreglo contiguo», «la más larga/corta que…», «como mucho k distintos».
 
@@ -495,7 +495,7 @@ para cada der:
 
 ## La idea: recordar lo pendiente
 
-Una **pila** guarda cosas pendientes y siempre te devuelve **la más reciente**. Es perfecta cuando lo último que abriste es lo primero que debes cerrar.
+Un **stack** guarda cosas pendientes y siempre te devuelve **la más reciente**. Es perfecta cuando lo último que abriste es lo primero que debes cerrar.
 
 ```python
 pila = []
@@ -528,15 +528,15 @@ Cada vez que se abre un paréntesis, se guarda. Cada vez que se cierra, debe coi
 )      cierra ( ✓  pila vacía → válido
 ```
 
-Si al cerrar la pila está vacía, o la cima no coincide, o al final quedan abiertos → no es válido.
+Si al cerrar el stack está vacío, o la cima no coincide, o al final quedan abiertos → no es válido.
 
 ---
 
-## Pila monótona: el siguiente mayor
+## Monotonic stack: el siguiente mayor
 
 Problema: para cada día, ¿cuántos días hay que esperar a que haga **más calor**? La fuerza bruta mira hacia delante desde cada día: O(n²).
 
-La **pila monótona** guarda los días que **aún esperan** respuesta, con temperaturas decrecientes. Cuando llega un día más caluroso, **resuelve** todos los de la pila más fríos que él:
+El **monotonic stack** guarda los días que **aún esperan** respuesta, con temperaturas decrecientes. Cuando llega un día más caluroso, **resuelve** todos los del stack más fríos que él:
 
 ```python
 def esperar(temps):
@@ -556,15 +556,15 @@ print(esperar([73, 74, 75, 71, 69, 72, 76, 73]))
 [1, 1, 4, 2, 1, 1, 0, 0]
 ```
 
-Cada índice entra y sale de la pila una sola vez: **O(n)**.
+Cada índice entra y sale del stack una sola vez: **O(n)**.
 
-?> «el siguiente mayor/menor», «cuánto esperar hasta», «el rectángulo más grande» → pila monótona. «Paréntesis», «deshacer», «expresiones» → pila normal.
+?> «el siguiente mayor/menor», «cuánto esperar hasta», «el rectángulo más grande» → monotonic stack. «Paréntesis», «deshacer», «expresiones» → stack normal.
 
 === iv-bsearch ===
 
 ## La idea: partir por la mitad
 
-La **búsqueda binaria** descarta la mitad del espacio de búsqueda en cada paso: con un millón de elementos basta con ~20 pasos.
+La **binary search** descarta la mitad del espacio de búsqueda en cada paso: con un millón de elementos basta con ~20 pasos.
 
 Funciona en dos situaciones:
 
@@ -575,7 +575,7 @@ Funciona en dos situaciones:
 
 ## La plantilla segura
 
-Los errores típicos son de uno (bucles infinitos, saltarse el último elemento). Esta plantilla busca **el primer índice que cumple una condición**:
+Los errores típicos son de uno (loops infinitos, saltarse el último elemento). Esta plantilla busca **el primer índice que cumple una condición**:
 
 ```python
 def primero_que_cumple(lo, hi, cumple):
@@ -602,9 +602,9 @@ Devuelve la posición del primer número ≥ 7.
 
 ## Buscar sobre la respuesta
 
-Problema: tienes montones de plátanos y `h` horas. Cada hora comes como mucho `v` plátanos de un montón. ¿Cuál es la **velocidad mínima** para terminar a tiempo?
+Problema: tienes montones de plátanos y `h` horas. Cada hora comes como mucho `v` plátanos de un heap. ¿Cuál es la **velocidad mínima** para terminar a tiempo?
 
-La clave: si con velocidad `v` terminas, con cualquier velocidad mayor también. Eso es una condición **monótona**, así que puedes hacer búsqueda binaria **sobre v**:
+La clave: si con velocidad `v` terminas, con cualquier velocidad mayor también. Eso es una condición **monótona**, así que puedes hacer binary search **sobre v**:
 
 ```python
 import math
@@ -643,7 +643,7 @@ Para encontrar el mínimo: si `nums[medio] > nums[der]`, el punto de giro está 
 
 ## La idea: cadenas de nodos
 
-Una **lista enlazada** es una cadena de nodos; cada uno guarda un valor y una referencia al siguiente (`next`). La lista se maneja por su primer nodo: la **cabeza**.
+Una **linked list** es una cadena de nodos; cada uno guarda un valor y una referencia al siguiente (`next`). La lista se maneja por su primer nodo: la **cabeza**.
 
 ```text
 cabeza
@@ -700,7 +700,7 @@ dummy ──► [1] ──► [2] ──► [3]
 
 ## Punteros lento y rápido
 
-Dos punteros que avanzan a distinta velocidad resuelven varios problemas clásicos:
+Two pointers que avanzan a distinta velocidad resuelven varios problemas clásicos:
 
 - **Detectar un ciclo** (algoritmo de Floyd, «la liebre y la tortuga»): el rápido avanza 2, el lento 1. Si hay ciclo, el rápido acaba alcanzando al lento; si no, llega a `None`.
 - **Encontrar el medio**: cuando el rápido llega al final, el lento está en el medio.
@@ -729,7 +729,7 @@ print(tiene_ciclo(a))
 True
 ```
 
-?> los problemas de listas enlazadas casi siempre tienen solución O(n) de tiempo y O(1) de espacio; si usas una lista auxiliar, te pedirán que lo hagas sin ella.
+?> los problemas de linked lists casi siempre tienen solución O(n) de tiempo y O(1) de espacio; si usas una lista auxiliar, te pedirán que lo hagas sin ella.
 
 === iv-tree ===
 
@@ -780,7 +780,7 @@ print(profundidad(raiz))
 ## DFS y BFS en árboles
 
 - **DFS** (recursión): preorden (nodo, izq, der), **inorden** (izq, nodo, der) y postorden (izq, der, nodo). El inorden de un **BST** sale ordenado.
-- **BFS** (por niveles): una **cola** con los nodos del nivel actual.
+- **BFS** (por niveles): una **queue** con los nodos del nivel actual.
 
 ```python
 from collections import deque
@@ -825,13 +825,13 @@ validar(nodo, mínimo, máximo)
 
 !> El error clásico: comprobar solo `left.val < nodo.val < right.val`. Un nieto puede romper la regla aunque cada padre e hijo la cumplan.
 
-?> en árboles, di siempre la complejidad: O(n) de tiempo (visitas cada nodo) y O(h) de espacio por la pila de recursión, donde h es la altura.
+?> en árboles, di siempre la complejidad: O(n) de tiempo (visitas cada nodo) y O(h) de espacio por el stack de recursión, donde h es la altura.
 
 === iv-heap ===
 
 ## La idea: siempre a mano el más pequeño
 
-Un **heap** (montículo) es una estructura que te da el elemento **más pequeño** en O(1) y permite insertar y sacar en **O(log n)**. Es la implementación de una **cola de prioridad**: como la sala de urgencias, donde se atiende primero al más grave, no al que llegó antes.
+Un **heap** (montículo) es una estructura que te da el elemento **más pequeño** en O(1) y permite insertar y sacar en **O(log n)**. Es la implementación de una **priority queue**: como la sala de urgencias, donde se atiende primero al más grave, no al que llegó antes.
 
 En Python se usa el módulo `heapq` sobre una lista normal:
 
@@ -961,7 +961,7 @@ mientras la cola no esté vacía:
         marcar visitado; meter (vecino, distancia + 1)
 ```
 
-!> Marca los nodos como visitados **al meterlos** en la cola, no al sacarlos; si no, el mismo nodo puede entrar muchas veces.
+!> Marca los nodos como visitados **al meterlos** en la queue, no al sacarlos; si no, el mismo nodo puede entrar muchas veces.
 
 > Si las aristas tienen pesos distintos (kilómetros, minutos), BFS no basta: se usa **Dijkstra**, que es BFS con un heap.
 
@@ -974,8 +974,8 @@ mientras la cola no esté vacía:
 Algoritmo de **Kahn**:
 
 1. Cuenta cuántos prerrequisitos tiene cada nodo (**grado de entrada**).
-2. Mete en una cola los que tienen 0.
-3. Saca uno, añádelo al orden y resta 1 a quienes dependían de él; si alguno llega a 0, a la cola.
+2. Mete en una queue los que tienen 0.
+3. Saca uno, añádelo al orden y resta 1 a quienes dependían de él; si alguno llega a 0, a la queue.
 4. Si al final no salieron todos, hay un ciclo.
 
 ```python
@@ -1077,7 +1077,7 @@ Cada camino de la raíz a una hoja es una combinación. Con n elementos hay 2ⁿ
 
 ## Podar: no explores lo imposible
 
-En «combinaciones que suman 7», si la suma ya pasa de 7, no sigas por ahí. Ordenar las opciones ayuda: en cuanto una opción es demasiado grande, todas las siguientes también lo son y puedes cortar el bucle.
+En «combinaciones que suman 7», si la suma ya pasa de 7, no sigas por ahí. Ordenar las opciones ayuda: en cuanto una opción es demasiado grande, todas las siguientes también lo son y puedes cortar el loop.
 
 ?> palabras clave: «todas las combinaciones/permutaciones/subconjuntos», «genera todos los…», «coloca N reinas», «resuelve el sudoku». Di siempre que la complejidad es exponencial y por qué.
 
@@ -1152,8 +1152,8 @@ Roba 2 + 9 + 1. Fíjate en que solo necesitamos los dos últimos valores: espaci
 
 ## Arriba-abajo o abajo-arriba
 
-- **Memoización** (arriba-abajo): escribes la recursión natural y añades una caché (`@lru_cache`). Más fácil de pensar.
-- **Tabulación** (abajo-arriba): rellenas una tabla con un bucle. Sin riesgo de desbordar la pila y a menudo con menos memoria.
+- **Memoización** (arriba-abajo): escribes la recursión natural y añades una cache (`@lru_cache`). Más fácil de pensar.
+- **Tabulación** (abajo-arriba): rellenas una tabla con un loop. Sin riesgo de desbordar el stack y a menudo con menos memoria.
 
 En una entrevista, empezar con memoización y luego convertirla a tabla es una forma excelente de mostrar dominio.
 
@@ -1224,7 +1224,7 @@ Es la base de `git diff` y de los correctores de ADN.
 
 ## La idea: elegir lo mejor ahora
 
-Un algoritmo **voraz** (*greedy*) toma en cada paso la decisión que **parece mejor en ese momento**, sin volver atrás. Cuando funciona, da soluciones simples y rápidas (a menudo O(n) u O(n log n)).
+Un algoritmo **greedy** (*voraz*) toma en cada paso la decisión que **parece mejor en ese momento**, sin volver atrás. Cuando funciona, da soluciones simples y rápidas (a menudo O(n) u O(n log n)).
 
 El problema: **no siempre funciona**. Para dar cambio con monedas de 1, 3 y 4, la estrategia «toma siempre la moneda más grande» da 4+1+1 para 6, cuando 3+3 usa menos monedas. Ahí hace falta DP.
 
@@ -1234,7 +1234,7 @@ El problema: **no siempre funciona**. Para dar cambio con monedas de 1, 3 y 4, l
 
 ## Intervalos: ordena primero
 
-Muchos problemas voraces son de **intervalos** (reuniones, reservas, rangos). El primer paso casi siempre es **ordenarlos por inicio** (o por fin).
+Muchos problemas greedy son de **intervalos** (reuniones, reservas, rangos). El primer paso casi siempre es **ordenarlos por inicio** (o por fin).
 
 Fusionar intervalos solapados:
 
@@ -1339,7 +1339,7 @@ True False
 
 === iv-trie ===
 
-## Trie: el árbol de prefijos
+## Trie: el trie
 
 Un **trie** guarda palabras letra a letra en un árbol: las palabras que comparten prefijo comparten camino. Es la estructura detrás del **autocompletado**.
 
@@ -1441,7 +1441,7 @@ Si `unir` devuelve False, la conexión ya existía: ¡esa arista forma un **cicl
 
 ## Diseño orientado a objetos en entrevistas
 
-Algunas entrevistas piden **diseñar e implementar una clase** con requisitos de eficiencia: una caché, un limitador de peticiones, un contador por ventana de tiempo…
+Algunas entrevistas piden **diseñar e implementar una clase** con requisitos de eficiencia: una cache, un rate limiter, un contador por ventana de tiempo…
 
 El método:
 
@@ -1451,9 +1451,9 @@ El método:
 
 ---
 
-## La caché LRU
+## La cache LRU
 
-Una caché de tamaño limitado guarda los resultados más usados. Cuando se llena, expulsa el **menos usado recientemente** (*Least Recently Used*). La usan navegadores, bases de datos y CPUs.
+Una cache de tamaño limitado guarda los resultados más usados. Cuando se llena, expulsa el **menos usado recientemente** (*Least Recently Used*). La usan navegadores, bases de datos y CPUs.
 
 Requisitos: `get(clave)` y `put(clave, valor)` en **O(1)**.
 
@@ -1483,9 +1483,9 @@ print(list(cache))
 
 ## Otras estructuras que te pueden pedir
 
-- **Almacén con versiones en el tiempo**: guardar `(clave, valor, instante)` y consultar «el valor vigente en el instante t». Para cada clave, una lista de instantes ordenada + **búsqueda binaria**.
-- **Contador de visitas recientes** o **limitador de peticiones** (*rate limiter*): una **cola** con los instantes; al consultar, descartas los que salieron de la ventana.
-- **Pila con mínimo**: cada elemento guarda el mínimo en su momento.
+- **Almacén con versiones en el tiempo**: guardar `(clave, valor, instante)` y consultar «el valor vigente en el instante t». Para cada clave, una lista de instantes ordenada + **binary search**.
+- **Contador de visitas recientes** o **rate limiter** (*limitador de peticiones*): una **queue** con los instantes; al consultar, descartas los que salieron de la ventana.
+- **Stack con mínimo**: cada elemento guarda el mínimo en su momento.
 - **Mediana en flujo**: dos heaps.
 
 La pregunta que siempre debes hacerte: **¿qué operación tiene que ser rápida, y qué estructura (o combinación) la hace rápida?**
@@ -1494,16 +1494,16 @@ La pregunta que siempre debes hacerte: **¿qué operación tiene que ser rápida
 
 === iv-sysdesign ===
 
-## La entrevista de diseño de sistemas
+## La entrevista de system design
 
 Para perfiles con experiencia (y cada vez más para juniors), hay una ronda de 45–60 minutos donde te piden **diseñar un sistema**: «diseña Twitter», «un acortador de URLs», «un chat». No hay una única respuesta correcta: se evalúa **cómo razonas los compromisos**.
 
 Estructura recomendada:
 
 1. **Requisitos** (5 min): funcionales (qué hace) y no funcionales (escala, latencia, disponibilidad, consistencia).
-2. **Estimaciones** (5 min): usuarios, peticiones por segundo, almacenamiento.
+2. **Estimaciones** (5 min): usuarios, requests por segundo, almacenamiento.
 3. **API** (5 min): los endpoints principales.
-4. **Diseño de alto nivel** (10–15 min): cliente → balanceador → servicios → bases de datos, caché, colas.
+4. **Diseño de alto nivel** (10–15 min): cliente → load balancer → servicios → bases de datos, cache, queues.
 5. **Profundizar** (15 min): el cuello de botella principal, el modelo de datos, cómo escalar.
 6. **Cierre**: compromisos, fallos posibles y mejoras.
 
@@ -1513,15 +1513,15 @@ Estructura recomendada:
 
 | Problema | Pieza típica |
 |---|---|
-| Mucho tráfico | Balanceador + servidores sin estado |
-| Lecturas repetidas | Caché (Redis) y CDN |
+| Mucho tráfico | Load balancer + servidores sin estado |
+| Lecturas repetidas | Cache (Redis) y CDN |
 | Muchos datos | Réplicas de lectura, particionado (*sharding*) |
-| Trabajo lento o picos | Colas de mensajes y workers |
+| Trabajo lento o picos | Message queues y workers |
 | Tiempo real | WebSockets |
 | Búsqueda de texto | Elasticsearch |
-| Fallos | Réplicas, varias zonas, reintentos |
+| Fallos | Réplicas, varias zonas, retries |
 
-> La ruta **Diseño de sistemas** desarrolla cada pieza a fondo. Aquí practicas el formato de la entrevista.
+> La ruta **System design** desarrolla cada pieza a fondo. Aquí practicas el formato de la entrevista.
 
 !> Errores comunes: lanzarte a dibujar sin aclarar requisitos, no hacer estimaciones, y llenar el diagrama de tecnologías sin justificar por qué.
 
@@ -1537,13 +1537,13 @@ Lecturas (100:1): ≈ 4 000 por segundo; picos ×3 ≈ 12 000
 Almacenamiento: 100 M × 12 meses × 5 años × 500 B ≈ 3 TB
 ```
 
-Conclusión que dices en voz alta: «Es un sistema de muchas lecturas: pondré una caché delante de la base de datos. 3 TB caben en una base de datos particionada por el código corto. Las escrituras son pocas, así que no son el cuello de botella».
+Conclusión que dices en voz alta: «Es un sistema de muchas lecturas: pondré una cache delante de la base de datos. 3 TB caben en una base de datos particionada por el código corto. Las escrituras son pocas, así que no son el cuello de botella».
 
-?> habla de **compromisos**: «uso caché porque hay 100 lecturas por cada escritura, a cambio de que los datos puedan tener unos segundos de antigüedad».
+?> habla de **compromisos**: «uso cache porque hay 100 lecturas por cada escritura, a cambio de que los datos puedan tener unos segundos de antigüedad».
 
 === iv-behavior ===
 
-## La entrevista conductual
+## La entrevista behavioral
 
 Las empresas grandes dedican rondas enteras a preguntas como «cuéntame una vez que tuviste un conflicto con un compañero». Buscan evidencia de **cómo trabajas**: colaboración, responsabilidad, aprendizaje, liderazgo y comunicación.
 

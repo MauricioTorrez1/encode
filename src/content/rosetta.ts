@@ -62,7 +62,7 @@ export const ROSETTA: Rosetta[] = [
     let tipo = if n % 2 == 0 { "par" } else { "impar" };
     println!("{tipo}");`),
 
-  r('loop', 'Bucle con rango',
+  r('loop', 'Loop con rango',
     'Go solo tiene `for`. Los rangos de Python y Rust excluyen el final (`range(1, 6)`, `1..6`); `1..=5` lo incluye.',
     '15',
     `
@@ -342,7 +342,7 @@ export const ROSETTA: Rosetta[] = [
     println!("{nombre}");`),
 
   r('fmap', 'Filtrar y transformar',
-    'Expresión generadora en Python, streams en Java, bucle explícito en Go e iteradores perezosos en Rust.',
+    'Expresión generadora en Python, streams en Java, loop explícito en Go e iteradores perezosos en Rust.',
     '56',
     `
     total = sum(n * n for n in range(1, 7) if n % 2 == 0)
@@ -436,7 +436,7 @@ export const ROSETTA: Rosetta[] = [
     }`),
 
   r('conc', 'Tarea concurrente',
-    'Pool de hilos en Python, `CompletableFuture` en Java, goroutine + channel en Go y `thread::spawn` en Rust.',
+    'Thread pool en Python, `CompletableFuture` en Java, goroutine + channel en Go y `thread::spawn` en Rust.',
     'resultado: 42',
     `
     from concurrent.futures import ThreadPoolExecutor

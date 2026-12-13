@@ -155,7 +155,7 @@ export const KATAS: Kata[] = [
                     return False
         return not pila`,
     [['validos("([]{})")', 'True'], ['validos("(]")', 'False'], ['validos("((")', 'False'], ['validos("")', 'True'], ['validos(")(")', 'False']],
-    'El clásico de la pila: cada cierre debe emparejar con el último abierto.'),
+    'El clásico del stack: cada cierre debe emparejar con el último abierto.'),
 
   k('comprimir', 'Compresión RLE', 2,
     'Escribe `comprimir(s)`: codifica rachas de caracteres como carácter + cantidad. "aaabcc" → "a3b1c2".',
@@ -205,7 +205,7 @@ export const KATAS: Kata[] = [
         return plana`,
     [['aplanar([1, [2, [3, 4]], 5])', '[1, 2, 3, 4, 5]'], ['aplanar([])', '[]'], ['aplanar([[[]], [1]])', '[1]']]),
 
-  k('binaria', 'Búsqueda binaria', 2,
+  k('binaria', 'Binary search', 2,
     'Escribe `buscar(nums, x)`: devuelve el índice de x en la lista ordenada `nums`, o -1 si no está. Debe ser O(log n).',
     `
     def buscar(nums, x):
@@ -273,7 +273,7 @@ export const KATAS: Kata[] = [
     'Tras ordenar por inicio, cada intervalo solo puede solaparse con el último del resultado.'),
 
   k('subcadena', 'Subcadena sin repetidos', 3,
-    'Escribe `mas_larga(s)`: la longitud de la subcadena más larga sin caracteres repetidos. Usa una ventana deslizante.',
+    'Escribe `mas_larga(s)`: la longitud de la subcadena más larga sin caracteres repetidos. Usa una sliding window.',
     `
     def mas_larga(s):
         pass`,
@@ -305,7 +305,7 @@ export const KATAS: Kata[] = [
                     dp[t] = dp[t - m] + 1
         return dp[total] if dp[total] != INF else -1`,
     [['cambio([1, 2, 5], 11)', '3'], ['cambio([2], 3)', '-1'], ['cambio([1, 3, 4], 6)', '2'], ['cambio([5], 0)', '0']],
-    'dp[t] = mínimo de monedas para sumar t. La estrategia voraz falla con [1, 3, 4] y 6 (daría 4+1+1).'),
+    'dp[t] = mínimo de monedas para sumar t. La estrategia greedy falla con [1, 3, 4] y 6 (daría 4+1+1).'),
 
   k('grupos', 'Agrupar anagramas', 3,
     'Escribe `agrupar(palabras)`: agrupa las palabras que son anagramas entre sí. Devuelve una lista de grupos; cada grupo ordenado alfabéticamente y los grupos ordenados por su primera palabra.',

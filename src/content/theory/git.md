@@ -82,7 +82,7 @@ git config --global user.email "tu@email.com"
 
 ## La idea: preparar con cuidado
 
-Imagina que arreglaste un bug y, de paso, empezaste una funcionalidad nueva que aún no está lista. Con el **staging** puedes guardar **solo** el arreglo en un commit y dejar lo demás para después.
+Imagina que arreglaste un bug y, de paso, empezaste una funcionalidad nueva que aún no está lista. Con el **staging** puedes guardar **solo** el fix en un commit y dejar lo demás para después.
 
 Cada archivo está en uno de estos estados:
 
@@ -193,7 +193,7 @@ git blame app.py          # quién cambió cada línea y en qué commit
 
 ## HEAD y las referencias relativas
 
-**HEAD** es un puntero que indica «dónde estás ahora», normalmente el último commit de tu rama.
+**HEAD** es un puntero que indica «dónde estás ahora», normalmente el último commit de tu branch.
 
 ```text
 a3f9c21 ← 8b20f13 ← c41e7a2
@@ -201,7 +201,7 @@ HEAD~2     HEAD~1     HEAD
 ```
 
 - `HEAD~1` (o `HEAD^`) es el commit anterior; `HEAD~3`, tres atrás.
-- Puedes usar un **prefijo** del hash (7 caracteres bastan) o el nombre de una rama.
+- Puedes usar un **prefijo** del hash (7 caracteres bastan) o el nombre de una branch.
 
 ---
 
@@ -251,9 +251,9 @@ git restore --staged app.py   # lo saca del staging (conserva los cambios)
 
 ---
 
-## reset: mover la rama hacia atrás
+## reset: mover la branch hacia atrás
 
-`git reset` mueve tu rama a un commit anterior. Las tres variantes deciden qué pasa con los cambios de los commits que «quitas»:
+`git reset` mueve tu branch a un commit anterior. Las tres variantes deciden qué pasa con los cambios de los commits que «quitas»:
 
 ```text
               repositorio   staging    archivos
@@ -285,7 +285,7 @@ revert:  A ── B ── C ── C'   (C' deshace C)
 git revert c41e7a2
 ```
 
-Así nadie tiene que reconciliar su copia. Es la forma segura de deshacer en ramas compartidas como `main`.
+Así nadie tiene que reconciliar su copia. Es la forma segura de deshacer en branches compartidas como `main`.
 
 ---
 
@@ -295,15 +295,15 @@ Así nadie tiene que reconciliar su copia. Es la forma segura de deshacer en ram
 - `reset` (`--soft`, `--mixed`, `--hard`) para commits **locales**.
 - `revert` para commits **compartidos**: no reescribe la historia.
 
-?> pregunta clásica: «¿diferencia entre reset y revert?». Reset mueve la rama (reescribe historia); revert añade un commit que deshace otro (historia intacta).
+?> pregunta clásica: «¿diferencia entre reset y revert?». Reset mueve la branch (reescribe historia); revert añade un commit que deshace otro (historia intacta).
 
 === git-branch ===
 
 ## La idea: universos paralelos
 
-Una **rama** te permite trabajar en algo nuevo **sin tocar** la versión estable. Si el experimento sale bien, lo integras; si no, lo tiras.
+Una **branch** te permite trabajar en algo nuevo **sin tocar** la versión estable. Si el experimento sale bien, lo integras; si no, lo tiras.
 
-Por dentro, una rama es solo un **puntero móvil a un commit**: un archivo con 40 caracteres. Por eso crear ramas en Git es instantáneo y gratis.
+Por dentro, una branch es solo un **puntero móvil a un commit**: un archivo con 40 caracteres. Por eso crear branches en Git es instantáneo y gratis.
 
 ```text
               main
@@ -333,37 +333,37 @@ git branch -m nuevo-nombre       # renombra la rama actual
 
 ---
 
-## Qué pasa al cambiar de rama
+## Qué pasa al cambiar de branch
 
-1. **HEAD** pasa a apuntar a la otra rama.
-2. Git reescribe tus archivos para que coincidan con el último commit de esa rama.
-3. Los commits nuevos avanzan **solo** la rama en la que estás.
+1. **HEAD** pasa a apuntar a la otra branch.
+2. Git reescribe tus archivos para que coincidan con el último commit de esa branch.
+3. Los commits nuevos avanzan **solo** la branch en la que estás.
 
-!> Si tienes cambios sin guardar que chocan con la otra rama, Git no te deja cambiar. Haz commit, o guárdalos temporalmente con `git stash`.
+!> Si tienes cambios sin guardar que chocan con la otra branch, Git no te deja cambiar. Haz commit, o guárdalos temporalmente con `git stash`.
 
 ---
 
 ## Buenas prácticas
 
-- **Una rama por tarea**: `feature/carrito`, `fix/login-timeout`, `docs/readme`.
-- **Ramas cortas**: cuanto más vive una rama, más difícil es fusionarla.
+- **Una branch por tarea**: `feature/carrito`, `fix/login-timeout`, `docs/readme`.
+- **Branches cortas**: cuanto más vive una branch, más difícil es mergearla.
 - **Actualízala a menudo** con los cambios de `main`.
-- Borra las ramas fusionadas para no acumular basura.
+- Borra las branches mergeadas para no acumular basura.
 
 ---
 
 ## Resumen
 
-- Una rama = un puntero móvil a un commit.
+- Una branch = un puntero móvil a un commit.
 - `git switch -c nueva`, `git switch rama`, `git branch -d rama`.
-- Los commits avanzan solo la rama actual.
-- Ramas cortas, una por tarea.
+- Los commits avanzan solo la branch actual.
+- Branches cortas, una por tarea.
 
 === git-merge ===
 
 ## La idea: juntar dos caminos
 
-Cuando tu rama está lista, **fusionas** sus cambios en otra (normalmente en `main`). Desde la rama de destino:
+Cuando tu branch está lista, **mergeas** sus cambios en otra (normalmente en `main`). Desde la branch de destino:
 
 ```bash
 git switch main
@@ -376,7 +376,7 @@ Hay dos situaciones posibles.
 
 ## Fast-forward: solo avanzar
 
-Si `main` no ha cambiado desde que creaste tu rama, Git solo **mueve el puntero** hacia delante. No se crea ningún commit nuevo.
+Si `main` no ha cambiado desde que creaste tu branch, Git solo **mueve el puntero** hacia delante. No se crea ningún commit nuevo.
 
 ```text
 antes:  A ── B           (main)
@@ -390,7 +390,7 @@ después: A ── B ── C ── D   (main, feature)
 
 ## Merge commit: unir dos historias
 
-Si **ambas** ramas avanzaron, Git crea un **commit de fusión** con dos padres:
+Si **ambas** branches avanzaron, Git crea un **merge commit** con dos padres:
 
 ```text
 antes:  A ── B ── E          (main)
@@ -408,7 +408,7 @@ Si los cambios tocan archivos o zonas distintas, Git los combina solo.
 
 ## Conflictos
 
-Si las dos ramas cambiaron **las mismas líneas**, Git no sabe con cuál quedarse y te lo pregunta: es un **conflicto**. Marca el archivo así:
+Si las dos branches cambiaron **las mismas líneas**, Git no sabe con cuál quedarse y te lo pregunta: es un **conflicto**. Marca el archivo así:
 
 ```text
 <<<<<<< HEAD
@@ -418,14 +418,14 @@ precio = 12
 >>>>>>> feature/precios
 ```
 
-- Entre `<<<<<<<` y `=======`: tu versión (la rama actual).
-- Entre `=======` y `>>>>>>>`: la versión de la otra rama.
+- Entre `<<<<<<<` y `=======`: tu versión (la branch actual).
+- Entre `=======` y `>>>>>>>`: la versión de la otra branch.
 
 Para resolverlo:
 
 1. Edita el archivo y deja **el resultado correcto** (puede ser una, otra o una mezcla), **borrando las marcas**.
 2. `git add archivo` para marcarlo como resuelto.
-3. `git commit` para terminar la fusión.
+3. `git commit` para terminar el merge.
 
 ¿Te arrepientes? `git merge --abort` vuelve a como estabas.
 
@@ -435,7 +435,7 @@ Para resolverlo:
 
 ## Resumen
 
-- `git merge rama` desde la rama destino.
+- `git merge rama` desde la branch destino.
 - **Fast-forward** si el destino no avanzó; **merge commit** si ambos avanzaron.
 - Conflicto: edita, quita las marcas, `git add`, `git commit` (o `git merge --abort`).
 
@@ -443,7 +443,7 @@ Para resolverlo:
 
 ## La idea: reescribir sobre una base nueva
 
-Estás en tu rama y `main` avanzó. En vez de fusionar (merge commit), **rebase** **re-aplica** tus commits encima del último `main`, como si hubieras empezado tu trabajo justo ahora:
+Estás en tu branch y `main` avanzó. En vez de mergear (merge commit), **rebase** **re-aplica** tus commits encima del último `main`, como si hubieras empezado tu trabajo justo ahora:
 
 ```text
 antes:
@@ -460,7 +460,7 @@ A ── B ── E          (main)
             C' ── D' (feature)
 ```
 
-El resultado es una historia **lineal**, sin commit de fusión. Luego, al hacer merge en `main`, es un fast-forward.
+El resultado es una historia **lineal**, sin merge commit. Luego, al hacer merge en `main`, es un fast-forward.
 
 ---
 
@@ -472,7 +472,7 @@ Eso es lo que hace a rebase peligroso en una situación concreta.
 
 !> **Regla de oro**: no hagas rebase de commits que ya has **publicado** y que otras personas usan. Reescribirías su historia y tendrían que arreglar su copia a mano.
 
-Rebase sí es perfecto para **tu rama local**, antes de compartirla o antes de abrir un pull request.
+Rebase sí es perfecto para **tu branch local**, antes de compartirla o antes de abrir un pull request.
 
 ---
 
@@ -497,10 +497,10 @@ Abre una lista de tus últimos 4 commits y te deja:
 |---|---|---|
 | Historia | Real, con bifurcaciones | Lineal y limpia |
 | Reescribe commits | No | Sí |
-| Seguro en ramas compartidas | Sí | No |
-| Uso típico | Integrar en `main` | Actualizar tu rama local |
+| Seguro en branches compartidas | Sí | No |
+| Uso típico | Integrar en `main` | Actualizar tu branch local |
 
-Muchos equipos combinan ambos: **rebase** para mantener su rama al día y **merge** (o *squash merge*) para integrar en `main`.
+Muchos equipos combinan ambos: **rebase** para mantener su branch al día y **merge** (o *squash merge*) para integrar en `main`.
 
 ?> pregunta frecuente: «¿cuándo usarías rebase y cuándo merge?». Menciona la regla de oro.
 
@@ -508,13 +508,13 @@ Muchos equipos combinan ambos: **rebase** para mantener su rama al día y **merg
 
 ## Tres herramientas pequeñas
 
-Además de commits, ramas y merges, hay tres comandos que te sacan de apuros a diario.
+Además de commits, branches y merges, hay tres comandos que te sacan de apuros a diario.
 
 ---
 
 ## cherry-pick: copiar un commit suelto
 
-Arreglaste un bug en tu rama de desarrollo, pero ese arreglo hace falta **ya** en producción, sin traer todo lo demás. `cherry-pick` copia **un commit concreto** a la rama actual:
+Arreglaste un bug en tu branch de desarrollo, pero ese fix hace falta **ya** en producción, sin traer todo lo demás. `cherry-pick` copia **un commit concreto** a la branch actual:
 
 ```text
 main:     A ── B
@@ -536,7 +536,7 @@ Igual que en rebase, `D'` tiene el mismo cambio pero otro hash.
 
 ## stash: el cajón temporal
 
-Estás a mitad de algo y te piden arreglar un bug urgente en otra rama. No quieres hacer commit de trabajo a medias. `stash` **aparta** tus cambios y deja el directorio limpio:
+Estás a mitad de algo y te piden arreglar un bug urgente en otra branch. No quieres hacer commit de trabajo a medias. `stash` **aparta** tus cambios y deja el directorio limpio:
 
 ```bash
 git stash            # guarda los cambios y limpia
@@ -552,7 +552,7 @@ git stash list       # ver lo guardado
 
 ## tag: marcar versiones
 
-Una **etiqueta** es un nombre fijo para un commit, normalmente una versión publicada. A diferencia de una rama, **nunca se mueve**.
+Un **tag** es un nombre fijo para un commit, normalmente una versión publicada. A diferencia de una branch, **nunca se mueve**.
 
 ```bash
 git tag v1.0.0                       # etiqueta ligera
@@ -566,7 +566,7 @@ El **versionado semántico** (`MAYOR.MENOR.PARCHE`): sube el MAYOR si rompes com
 
 ## Resumen
 
-- `cherry-pick`: copiar un commit concreto a otra rama.
+- `cherry-pick`: copiar un commit concreto a otra branch.
 - `stash` / `stash pop`: apartar cambios a medias.
 - `tag`: nombre fijo para una versión; versionado semántico.
 
@@ -622,7 +622,7 @@ git pull --rebase
 git push
 ```
 
-!> Nunca uses `git push --force` en una rama compartida para «resolverlo»: borrarías el trabajo de tus compañeros. En tu propia rama, tras un rebase, usa `--force-with-lease`, que falla si alguien más subió algo.
+!> Nunca uses `git push --force` en una branch compartida para «resolverlo»: borrarías el trabajo de tus compañeros. En tu propia branch, tras un rebase, usa `--force-with-lease`, que falla si alguien más subió algo.
 
 ---
 
@@ -631,7 +631,7 @@ git push
 - **origin** es el remoto; `origin/main` es tu copia local de su estado.
 - `clone`, `fetch`, `pull`, `push`.
 - Push rechazado → `git pull --rebase` y vuelve a hacer push.
-- Nunca `--force` en ramas compartidas.
+- Nunca `--force` en branches compartidas.
 
 === git-flow ===
 
@@ -639,37 +639,37 @@ git push
 
 Git es la herramienta; el **flujo de trabajo** son las reglas que el equipo acuerda para usarla. El más común hoy es el **GitHub flow** con **pull requests**.
 
-Un **pull request** (PR, o *merge request* en GitLab) es una propuesta: «he hecho estos cambios en mi rama, ¿los integramos en `main`?». Abre una conversación donde el equipo revisa el código y la CI ejecuta los tests.
+Un **pull request** (PR, o *merge request* en GitLab) es una propuesta: «he hecho estos cambios en mi branch, ¿los integramos en `main`?». Abre una conversación donde el equipo revisa el código y la CI ejecuta los tests.
 
 ---
 
 ## El ciclo de un PR
 
-1. Actualiza `main` y crea una rama: `git switch -c feature/buscador`.
+1. Actualiza `main` y crea una branch: `git switch -c feature/buscador`.
 2. Haz commits pequeños y súbelos: `git push -u origin feature/buscador`.
 3. Abre el PR en GitHub con una **descripción clara**: qué cambia, por qué y cómo probarlo.
 4. La **CI** ejecuta tests y linters automáticamente.
 5. Compañeros **revisan** el código y comentan.
 6. Corriges lo necesario con nuevos commits.
-7. Con aprobación y CI en verde, se **fusiona**.
-8. Se borra la rama.
+7. Con aprobación y CI en verde, se **mergea**.
+8. Se borra la branch.
 
 ---
 
-## Formas de fusionar un PR
+## Formas de mergear un PR
 
-- **Merge commit**: conserva todos los commits y añade uno de fusión.
+- **Merge commit**: conserva todos los commits y añade uno de merge.
 - **Squash and merge**: junta todos los commits del PR en **uno solo** en `main`. Historia limpia: un commit por funcionalidad.
-- **Rebase and merge**: pone los commits encima de `main` sin commit de fusión.
+- **Rebase and merge**: pone los commits encima de `main` sin merge commit.
 
 ---
 
 ## Otros modelos
 
-- **Trunk-based development**: ramas que viven horas, integración constante en `main`, y **feature flags** para ocultar lo que no está terminado. Lo usan Google y muchas empresas grandes.
-- **Git Flow**: ramas `develop`, `release/*` y `hotfix/*`. Más pesado; encaja con versiones planificadas (apps móviles, software instalable).
+- **Trunk-based development**: branches que viven horas, integración constante en `main`, y **feature flags** para ocultar lo que no está terminado. Lo usan Google y muchas empresas grandes.
+- **Git Flow**: branches `develop`, `release/*` y `hotfix/*`. Más pesado; encaja con versiones planificadas (apps móviles, software instalable).
 
-**Proteger `main`**: configura el repositorio para exigir PR, al menos una aprobación y CI en verde antes de fusionar.
+**Proteger `main`**: configura el repositorio para exigir PR, al menos una aprobación y CI en verde antes de mergear.
 
 ---
 
@@ -749,13 +749,13 @@ El `!` indica un **cambio incompatible**: en versionado semántico implica subir
 
 ## La idea: Git casi nunca pierde nada
 
-¿Hiciste un `reset --hard` por error? ¿Borraste una rama? Calma: aunque un commit deje de verse en el historial, **sigue existiendo** dentro de `.git` durante semanas. Solo hay que encontrarlo.
+¿Hiciste un `reset --hard` por error? ¿Borraste una branch? Calma: aunque un commit deje de verse en el historial, **sigue existiendo** dentro de `.git` durante semanas. Solo hay que encontrarlo.
 
 ---
 
 ## reflog: el diario de a dónde fuiste
 
-`git reflog` registra **cada movimiento de HEAD** en tu repositorio: commits, cambios de rama, resets, rebases…
+`git reflog` registra **cada movimiento de HEAD** en tu repositorio: commits, cambios de branch, resets, rebases…
 
 ```text
 $ git reflog
@@ -778,7 +778,7 @@ git branch rescate c41e7a2      # crea una rama en ese commit
 
 ## bisect: ¿qué commit rompió esto?
 
-Algo funcionaba en la versión 1.0 y hoy no. Entre medias hay 500 commits. `git bisect` hace una **búsqueda binaria**: te lleva al commit del medio, tú dices si está bien o mal, y repite descartando la mitad cada vez.
+Algo funcionaba en la versión 1.0 y hoy no. Entre medias hay 500 commits. `git bisect` hace una **binary search**: te lleva al commit del medio, tú dices si está bien o mal, y repite descartando la mitad cada vez.
 
 ```bash
 git bisect start
@@ -799,8 +799,8 @@ Incluso puedes automatizarlo con un script de test: `git bisect run pytest tests
 | Problema | Solución |
 |---|---|
 | Reset --hard por error | `git reflog` + `git reset --hard HEAD@{n}` |
-| Borré una rama sin fusionar | `git reflog`, busca su último commit, `git branch nombre <hash>` |
-| Commit en la rama equivocada | `git cherry-pick` en la correcta + `git reset` en la errónea |
+| Borré una branch sin mergear | `git reflog`, busca su último commit, `git branch nombre <hash>` |
+| Commit en la branch equivocada | `git cherry-pick` en la correcta + `git reset` en la errónea |
 | Subí un secreto | Revócalo **ya**; luego limpia el historial |
 | Rebase que salió mal | `git rebase --abort`, o `git reflog` si ya terminó |
 
@@ -809,7 +809,7 @@ Incluso puedes automatizarlo con un script de test: `git bisect run pytest tests
 ## Resumen
 
 - `git reflog` muestra todos los movimientos de HEAD: tu red de seguridad.
-- Recupera con `git reset --hard HEAD@{n}` o creando una rama en el hash.
-- `git bisect` encuentra el commit que introdujo un bug por búsqueda binaria.
+- Recupera con `git reset --hard HEAD@{n}` o creando una branch en el hash.
+- `git bisect` encuentra el commit que introdujo un bug por binary search.
 
 ?> contar en una entrevista cómo usaste `git bisect` o `reflog` para resolver un problema real demuestra dominio de Git más allá de lo básico.

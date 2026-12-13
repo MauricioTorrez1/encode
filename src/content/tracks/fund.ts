@@ -37,7 +37,7 @@ print(round(0.1 + 0.2, 2) == 0.3)`, `
     ]),
 
     lesson('fu-mem', 'Memoria: stack y heap', '', [
-      mc('¿Qué ocurre con una función recursiva sin caso base?', ['Desborda la pila (*stack overflow*)', 'Agota el heap', 'Se detiene sola', 'Se convierte en un bucle'], 'Cada llamada añade un marco a la pila hasta agotarla.'),
+      mc('¿Qué ocurre con una función recursiva sin caso base?', ['Desborda el stack (*stack overflow*)', 'Agota el heap', 'Se detiene sola', 'Se convierte en un loop'], 'Cada llamada añade un marco al stack hasta agotarlo.'),
       py(predict(`a = [1, 2]
 b = a
 b.append(3)
@@ -52,9 +52,9 @@ print(a)`, '[[1], [2]]', '`deepcopy` duplica también los objetos anidados.')),
         ['Stack', 'Memoria LIFO de variables locales y llamadas'],
         ['Heap', 'Zona de memoria de objetos dinámicos'],
         ['Fuga de memoria', 'Memoria reservada que ya no se usa pero nunca se libera'],
-        ['Recolector de basura', 'Libera automáticamente los objetos inalcanzables'],
+        ['Garbage collector', 'Libera automáticamente los objetos inalcanzables'],
       ]),
-      mc('¿Qué lenguaje de este curso gestiona la memoria sin recolector de basura ni liberación manual?', ['Rust', 'Java', 'Python', 'Go'], 'Rust lo logra con propiedad (*ownership*) y préstamos comprobados en compilación.'),
+      mc('¿Qué lenguaje de este curso gestiona la memoria sin garbage collector ni liberación manual?', ['Rust', 'Java', 'Python', 'Go'], 'Rust lo logra con ownership (*propiedad*) y préstamos comprobados en compilación.'),
       tf('Una variable local de tipo `int` en una función normalmente vive en el stack.', true, 'Y desaparece al terminar la función.'),
     ]),
 
@@ -62,14 +62,14 @@ print(a)`, '[[1], [2]]', '`deepcopy` duplica también los objetos anidados.')),
       mc('¿Qué produce el compilador de Go o Rust?', ['Un binario con código máquina nativo', 'Bytecode para una VM', 'Texto HTML', 'Nada: ejecuta línea a línea'], 'Por eso se distribuye como un ejecutable único.'),
       mc('¿Qué es el bytecode de Java?', ['Un código intermedio portable que ejecuta la JVM', 'Código máquina de Windows', 'Código fuente minificado', 'Un formato de imagen'], 'El mismo `.class` corre en cualquier sistema con JVM.'),
       match('Empareja cada lenguaje con su modelo de ejecución', [
-        ['Rust', 'Compilado a código máquina, sin recolector de basura'],
+        ['Rust', 'Compilado a código máquina, sin garbage collector'],
         ['Python', 'Interpretado'],
         ['Java', 'Bytecode + JVM con JIT'],
-        ['Go', 'Compilado a código nativo, con recolector de basura'],
+        ['Go', 'Compilado a código nativo, con garbage collector'],
       ]),
       mc('¿Cuándo se detecta un error de tipos en un lenguaje de tipado estático?', ['Al compilar, antes de ejecutar', 'Solo cuando esa línea se ejecuta', 'Nunca', 'En producción'], 'Es una de sus mayores ventajas.'),
       tf('El JIT compila en caliente las partes del programa que más se ejecutan.', true, 'Así la JVM optimiza según el comportamiento real del programa.'),
-      mc('Quieres un servicio que se despliegue como un único archivo sin instalar nada en el servidor. ¿Qué lenguaje encaja mejor?', ['Go', 'Python', 'JavaScript en Node', 'Java sin empaquetar'], 'Go genera binarios estáticos autocontenidos.'),
+      mc('Quieres un servicio que se deploy como un único archivo sin instalar nada en el servidor. ¿Qué lenguaje encaja mejor?', ['Go', 'Python', 'JavaScript en Node', 'Java sin empaquetar'], 'Go genera binarios estáticos autocontenidos.'),
     ]),
   ]),
 
@@ -93,7 +93,7 @@ print(a)`, '[[1], [2]]', '`deepcopy` duplica también los objetos anidados.')),
       sh(ask('Busca recursivamente el texto `TODO` en la carpeta `src`.', ['grep -r TODO src', 'grep -rn TODO src', 'grep -R TODO src', 'grep -rn "TODO" src', 'grep -r "TODO" src'], '`-r` recorre las subcarpetas; `-n` añade el número de línea.')),
       mc('¿Qué diferencia hay entre `>` y `>>`?', ['`>` sobrescribe el archivo; `>>` añade al final', '`>` añade; `>>` sobrescribe', 'Ninguna', '`>>` redirige los errores'], 'Con `>` un archivo existente se pierde.'),
       mc('¿Qué hace `tail -f app.log`?', ['Muestra las últimas líneas y sigue mostrando las nuevas en directo', 'Borra el log', 'Muestra la primera línea', 'Comprime el log'], 'Imprescindible para ver logs en vivo.'),
-      order('Ordena la tubería para ver las 3 IPs más frecuentes de un log', ['`cut -d" " -f1 access.log`', '`sort`', '`uniq -c`', '`sort -rn`', '`head -3`']),
+      order('Ordena el pipeline para ver las 3 IPs más frecuentes de un log', ['`cut -d" " -f1 access.log`', '`sort`', '`uniq -c`', '`sort -rn`', '`head -3`']),
       match('Empareja cada herramienta con su uso', [
         ['`grep`', 'Filtra líneas que contienen un patrón'],
         ['`find`', 'Localiza archivos por nombre, fecha o tamaño'],
@@ -119,9 +119,9 @@ pasos = 0
 for i in range(n):
     for j in range(n):
         pasos += 1
-print(pasos)`, '16', 'Dos bucles anidados de n iteraciones: n² = 16. Es O(n²).')),
+print(pasos)`, '16', 'Dos loops anidados de n iteraciones: n² = 16. Es O(n²).')),
       mc('¿Cuál es la complejidad de buscar un elemento en una lista **desordenada** de n elementos?', ['O(n)', 'O(1)', 'O(log n)', 'O(n²)'], 'En el peor caso hay que mirarlos todos.'),
-      mc('¿Y de la búsqueda binaria en una lista **ordenada**?', ['O(log n)', 'O(n)', 'O(1)', 'O(n log n)'], 'Cada comparación descarta la mitad.'),
+      mc('¿Y de la binary search en una lista **ordenada**?', ['O(log n)', 'O(n)', 'O(1)', 'O(n log n)'], 'Cada comparación descarta la mitad.'),
       py(predict(`def pasos_binaria(n):
     c = 0
     while n > 1:
@@ -131,16 +131,16 @@ print(pasos)`, '16', 'Dos bucles anidados de n iteraciones: n² = 16. Es O(n²).
 
 print(pasos_binaria(1024), pasos_binaria(1_000_000))`, '10 19', 'Dividir entre 2 hasta llegar a 1: log₂(n) pasos.')),
       match('Empareja cada código con su complejidad', [
-        ['Un bucle `for` sobre n elementos', 'O(n)'],
-        ['Dos bucles anidados sobre n', 'O(n²)'],
+        ['Un loop `for` sobre n elementos', 'O(n)'],
+        ['Dos loops anidados sobre n', 'O(n²)'],
         ['Acceso por índice a un array', 'O(1)'],
         ['Ordenar con merge sort', 'O(n log n)'],
       ]),
-      mc('Tienes dos bucles **seguidos** (no anidados), cada uno sobre n elementos. ¿Complejidad total?', ['O(n)', 'O(n²)', 'O(2ⁿ)', 'O(log n)'], 'Se suman: n + n = 2n, y las constantes se ignoran.'),
+      mc('Tienes dos loops **seguidos** (no anidados), cada uno sobre n elementos. ¿Complejidad total?', ['O(n)', 'O(n²)', 'O(2ⁿ)', 'O(log n)'], 'Se suman: n + n = 2n, y las constantes se ignoran.'),
       mc('Un algoritmo O(n²) tarda 1 s con n = 1 000. ¿Cuánto tardará aproximadamente con n = 10 000?', ['100 s', '10 s', '1 000 s', '1 s'], 'Multiplicar n por 10 multiplica el tiempo por 10² = 100.'),
     ]),
 
-    lesson('fu-lists', 'Arrays, listas, pilas y colas', '', [
+    lesson('fu-lists', 'Arrays, listas, stacks y queues', '', [
       py(predict(`pila = []
 pila.append(1)
 pila.append(2)
@@ -151,9 +151,9 @@ print(pila.pop(), pila.pop())`, '3 2', 'LIFO: sale primero lo último que entró
 cola = deque([1, 2, 3])
 cola.append(4)
 print(cola.popleft(), list(cola))`, '1 [2, 3, 4]', 'FIFO: sale primero lo primero que entró.')),
-      mc('¿Qué estructura usarías para implementar «Deshacer» (Ctrl+Z)?', ['Una pila', 'Una cola', 'Un set', 'Un árbol'], 'La última acción es la primera en deshacerse: LIFO.'),
-      mc('¿Y para procesar peticiones en el orden en que llegan?', ['Una cola', 'Una pila', 'Un diccionario', 'Un heap máximo'], 'FIFO garantiza el orden de llegada.'),
-      mc('¿Cuál es el coste de insertar al principio de un array dinámico de n elementos?', ['O(n): hay que desplazar todos los elementos', 'O(1)', 'O(log n)', 'O(n²)'], 'Por eso las colas no deben implementarse con `list.pop(0)`.'),
+      mc('¿Qué estructura usarías para implementar «Deshacer» (Ctrl+Z)?', ['Un stack', 'Una queue', 'Un set', 'Un árbol'], 'La última acción es la primera en deshacerse: LIFO.'),
+      mc('¿Y para procesar requests en el orden en que llegan?', ['Una queue', 'Un stack', 'Un diccionario', 'Un heap máximo'], 'FIFO garantiza el orden de llegada.'),
+      mc('¿Cuál es el coste de insertar al principio de un array dinámico de n elementos?', ['O(n): hay que desplazar todos los elementos', 'O(1)', 'O(log n)', 'O(n²)'], 'Por eso las queues no deben implementarse con `list.pop(0)`.'),
       code('Escribe `balanceado(texto)`: True si todos los paréntesis `(` `)` están bien emparejados.', `
         def balanceado(texto):
             pass`, `
@@ -166,7 +166,7 @@ print(cola.popleft(), list(cola))`, '1 [2, 3, 4]', 'FIFO: sale primero lo primer
                     if not pila:
                         return False
                     pila.pop()
-            return not pila`, [['balanceado("(a(b)c)")', 'True'], ['balanceado("(()")', 'False'], ['balanceado(")(")', 'False'], ['balanceado("")', 'True']], 'Con un contador bastaría aquí; con varios tipos de paréntesis hace falta una pila.'),
+            return not pila`, [['balanceado("(a(b)c)")', 'True'], ['balanceado("(()")', 'False'], ['balanceado(")(")', 'False'], ['balanceado("")', 'True']], 'Con un contador bastaría aquí; con varios tipos de paréntesis hace falta un stack.'),
     ]),
 
     lesson('fu-hash', 'Hash maps y sets', '', [
@@ -179,8 +179,8 @@ for n in [3, 1, 3, 2, 1]:
       py(predict(`from collections import Counter
 
 print(Counter("mississippi").most_common(2))`, "[('i', 4), ('s', 4)]", 'En empates, `most_common` conserva el orden de primera aparición.')),
-      mc('Tienes 1 millón de IDs y debes comprobar muchas veces si un ID existe. ¿Estructura?', ['Un `set` / hash set', 'Una lista', 'Una lista ordenada con búsqueda lineal', 'Una pila'], 'Pertenencia en O(1) frente a O(n).'),
-      mc('¿Qué es una colisión en una tabla hash?', ['Dos claves distintas que producen el mismo cubo', 'Dos valores iguales', 'Un error de memoria', 'Una clave repetida'], 'Las implementaciones las resuelven; el rendimiento medio sigue siendo O(1).'),
+      mc('Tienes 1 millón de IDs y debes comprobar muchas veces si un ID existe. ¿Estructura?', ['Un `set` / hash set', 'Una lista', 'Una lista ordenada con búsqueda lineal', 'Un stack'], 'Pertenencia en O(1) frente a O(n).'),
+      mc('¿Qué es una colisión en una hash table?', ['Dos claves distintas que producen el mismo cubo', 'Dos valores iguales', 'Un error de memoria', 'Una clave repetida'], 'Las implementaciones las resuelven; el performance medio sigue siendo O(1).'),
       mc('¿Por qué no puedes usar una lista como clave de un diccionario en Python?', ['Porque es mutable y no es hasheable', 'Porque es demasiado grande', 'Porque no tiene longitud', 'Sí se puede'], 'Si la clave cambiara, su hash cambiaría y no se encontraría el valor.'),
       code('Escribe `dos_suma(nums, objetivo)`: devuelve una tupla `(i, j)` con i < j de los índices de dos números que suman `objetivo`, en O(n).', `
         def dos_suma(nums, objetivo):
@@ -216,8 +216,8 @@ while cola:
             visitados.append(vecino)
             cola.append(vecino)
 print(visitados)`, "['A', 'B', 'C', 'D']", 'BFS visita por niveles: primero los vecinos de A, luego los siguientes.')),
-      mc('¿Qué estructura usa un recorrido en anchura (BFS)?', ['Una cola', 'Una pila', 'Un heap', 'Un set únicamente'], 'La cola mantiene el orden por niveles.'),
-      mc('¿Qué algoritmo encuentra el camino con menos aristas entre dos nodos en un grafo sin pesos?', ['BFS', 'DFS', 'Ordenación', 'Búsqueda binaria'], 'BFS explora por distancia creciente.'),
+      mc('¿Qué estructura usa un recorrido en anchura (BFS)?', ['Una queue', 'Un stack', 'Un heap', 'Un set únicamente'], 'La queue mantiene el orden por niveles.'),
+      mc('¿Qué algoritmo encuentra el camino con menos aristas entre dos nodos en un grafo sin pesos?', ['BFS', 'DFS', 'Ordenación', 'Binary search'], 'BFS explora por distancia creciente.'),
       match('Empareja cada problema con su estructura', [
         ['Autocompletar prefijos', 'Trie'],
         ['Extraer siempre el menor elemento', 'Heap (cola de prioridad)'],
@@ -230,7 +230,7 @@ print(visitados)`, "['A', 'B', 'C', 'D']", 'BFS visita por niveles: primero los 
     lesson('fu-sort', 'Búsqueda y ordenamiento', '', [
       py(predict(`datos = [("ana", 3), ("luis", 1), ("eva", 3), ("bea", 2)]
 print([n for n, _ in sorted(datos, key=lambda d: d[1])])`, "['luis', 'bea', 'ana', 'eva']", 'El sort es estable: ana y eva, ambos con 3, conservan su orden original.')),
-      mc('¿Qué requisito previo tiene la búsqueda binaria?', ['Que los datos estén ordenados', 'Que haya pocos datos', 'Que sean números', 'Que no haya repetidos'], 'Sin orden no se puede descartar la mitad.'),
+      mc('¿Qué requisito previo tiene la binary search?', ['Que los datos estén ordenados', 'Que haya pocos datos', 'Que sean números', 'Que no haya repetidos'], 'Sin orden no se puede descartar la mitad.'),
       mc('¿Cuál es la complejidad del peor caso de quicksort?', ['O(n²)', 'O(n log n)', 'O(n)', 'O(log n)'], 'Ocurre con pivotes muy malos (p. ej. datos ya ordenados con pivote en un extremo).'),
       py(predict(`def mezclar(a, b):
     res, i, j = [], 0, 0
@@ -241,12 +241,12 @@ print([n for n, _ in sorted(datos, key=lambda d: d[1])])`, "['luis', 'bea', 'ana
             res.append(b[j]); j += 1
     return res + a[i:] + b[j:]
 
-print(mezclar([1, 4, 7], [2, 3, 9]))`, '[1, 2, 3, 4, 7, 9]', 'La mezcla de merge sort: dos listas ordenadas se fusionan en O(n).')),
+print(mezclar([1, 4, 7], [2, 3, 9]))`, '[1, 2, 3, 4, 7, 9]', 'La mezcla de merge sort: dos listas ordenadas se mergean en O(n).')),
       match('Empareja cada algoritmo con su característica', [
         ['Merge sort', 'O(n log n) garantizado y estable'],
         ['Quicksort', 'Muy rápido en la práctica; O(n²) en el peor caso'],
         ['Burbuja', 'Simple pero O(n²)'],
-        ['Búsqueda binaria', 'O(log n) sobre datos ordenados'],
+        ['Binary search', 'O(log n) sobre datos ordenados'],
       ]),
       code('Escribe `buscar(nums, x)`: índice de x en la lista ordenada `nums` (búsqueda binaria), o -1.', `
         def buscar(nums, x):
@@ -287,7 +287,7 @@ cuenta_atras(3)`, `
     return base * potencia(base, exp - 1)
 
 print(potencia(2, 3))`, 2, 'No hay caso base: la recursión nunca se detiene (RecursionError). Falta `if exp == 0: return 1`.'),
-      mc('¿Por qué `fib(40)` recursivo ingenuo es lentísimo?', ['Recalcula los mismos subproblemas una y otra vez', 'Python es lento', 'Usa demasiada memoria RAM', 'Tiene un bucle infinito'], 'El árbol de llamadas es exponencial; la memoización lo reduce a lineal.'),
+      mc('¿Por qué `fib(40)` recursivo ingenuo es lentísimo?', ['Recalcula los mismos subproblemas una y otra vez', 'Python es lento', 'Usa demasiada memoria RAM', 'Tiene un loop infinito'], 'El árbol de llamadas es exponencial; la memoización lo reduce a lineal.'),
       py(predict(`from functools import lru_cache
 
 @lru_cache(maxsize=None)
@@ -296,7 +296,7 @@ def caminos(f, c):
         return 1
     return caminos(f - 1, c) + caminos(f, c - 1)
 
-print(caminos(3, 3), caminos(10, 10))`, '6 48620', 'Cada celda se alcanza desde arriba o desde la izquierda; la caché evita recalcular.')),
+print(caminos(3, 3), caminos(10, 10))`, '6 48620', 'Cada celda se alcanza desde arriba o desde la izquierda; la cache evita recalcular.')),
       code('Escribe `fib(n)` con programación dinámica iterativa (fib(0)=0, fib(1)=1). Debe ser rápido para n = 90.', `
         def fib(n):
             pass`, `
@@ -308,7 +308,7 @@ print(caminos(3, 3), caminos(10, 10))`, '6 48620', 'Cada celda se alcanza desde 
     ]),
   ]),
 
-  unit('fu4', 'El oficio', 'avanzado', 'Código limpio, pruebas, depuración, diseño orientado a objetos y patrones.', [
+  unit('fu4', 'El oficio', 'avanzado', 'Código limpio, pruebas, debugging, diseño orientado a objetos y patrones.', [
     lesson('fu-clean', 'Código limpio', '', [
       mc('¿Qué nombre es mejor para una función que calcula el precio con IVA?', ['`precio_con_iva`', '`calc`', '`f1`', '`hazlo`'], 'El nombre dice qué hace y qué devuelve.'),
       py(bug(`def procesar(x):
@@ -334,22 +334,22 @@ print(clasificar(-2), clasificar(0), clasificar(9))`, 'negativo cero positivo', 
     lesson('fu-test', 'Testing', '', [
       order('Ordena el ciclo de TDD', ['Escribir un test que falla (rojo)', 'Escribir el código mínimo para que pase (verde)', 'Refactorizar manteniendo los tests en verde']),
       mc('¿Qué tipo de test debería haber en mayor cantidad?', ['Unitarios', 'End-to-end', 'Manuales', 'De carga'], 'Son rápidos, baratos y localizan bien el fallo.'),
-      mc('Tu función llama a una API de pago. ¿Cómo la pruebas de forma unitaria?', ['Sustituyendo el cliente de la API por un doble (mock/fake)', 'Haciendo pagos reales en cada test', 'No probándola', 'Esperando a producción'], 'Un test unitario debe ser determinista y sin efectos externos.'),
+      mc('Tu función llama a una API de pago. ¿Cómo la pruebas con unit tests?', ['Sustituyendo el cliente de la API por un doble (mock/fake)', 'Haciendo pagos reales en cada test', 'No probándola', 'Esperando a producción'], 'Un unit test debe ser determinista y sin efectos externos.'),
       tf('Un 100 % de cobertura demuestra que el código no tiene bugs.', false, 'La cobertura mide qué líneas se ejecutan, no si se comprueba el comportamiento correcto.'),
-      code('Escribe `promedio(nums)`: devuelve la media; si la lista está vacía, devuelve 0. Piensa en los casos límite.', `
+      code('Escribe `promedio(nums)`: devuelve la media; si la lista está vacía, devuelve 0. Piensa en los edge cases.', `
         def promedio(nums):
             pass`, `
         def promedio(nums):
             return sum(nums) / len(nums) if nums else 0`, [['promedio([2, 4, 6])', '4.0'], ['promedio([])', '0'], ['promedio([5])', '5.0'], ['promedio([-1, 1])', '0.0']]),
-      match('Empareja cada doble de prueba con su descripción', [
+      match('Empareja cada test double con su descripción', [
         ['Stub', 'Devuelve respuestas predefinidas'],
         ['Mock', 'Además verifica cómo fue llamado'],
         ['Fake', 'Implementación simple y funcional (p. ej. BD en memoria)'],
       ]),
     ]),
 
-    lesson('fu-debug', 'Depuración', '', [
-      order('Ordena los pasos de una depuración sistemática', ['Reproducir el fallo de forma fiable', 'Aislar el caso mínimo que falla', 'Formular y comprobar una hipótesis', 'Corregir la causa raíz', 'Añadir un test de regresión']),
+    lesson('fu-debug', 'Debugging', '', [
+      order('Ordena los pasos de un debugging sistemático', ['Reproducir el fallo de forma fiable', 'Aislar el caso mínimo que falla', 'Formular y comprobar una hipótesis', 'Corregir la causa raíz', 'Añadir un test de regresión']),
       mc('Ante un *stack trace* largo, ¿por dónde empiezas a leer?', ['Por el final: el error y la última llamada, buscando la primera línea de tu código', 'Por el principio', 'Por la línea más larga', 'Por la primera librería'], 'En Python, el error está en la última línea; en Java, arriba.'),
       py(bug(`def media(nums):
     total = 0
@@ -357,9 +357,9 @@ print(clasificar(-2), clasificar(0), clasificar(9))`, 'negativo cero positivo', 
         total += n
     return total / len(nums)
 
-print(media([]))`, 5, 'Con una lista vacía, `len(nums)` es 0: ZeroDivisionError. Es un caso límite sin contemplar.')),
-      mc('¿Qué nivel de log usarías para un fallo que impide completar una petición?', ['ERROR', 'DEBUG', 'INFO', 'TRACE'], 'DEBUG/INFO para trazas normales; WARNING para anomalías recuperables.'),
-      mc('¿Para qué sirve `git bisect`?', ['Para encontrar el commit que introdujo un bug con búsqueda binaria', 'Para dividir un archivo grande', 'Para fusionar ramas', 'Para borrar commits'], 'Con 1 000 commits, unos 10 pasos.'),
+print(media([]))`, 5, 'Con una lista vacía, `len(nums)` es 0: ZeroDivisionError. Es un edge case sin contemplar.')),
+      mc('¿Qué nivel de log usarías para un fallo que impide completar un request?', ['ERROR', 'DEBUG', 'INFO', 'TRACE'], 'DEBUG/INFO para traces normales; WARNING para anomalías recuperables.'),
+      mc('¿Para qué sirve `git bisect`?', ['Para encontrar el commit que introdujo un bug con binary search', 'Para dividir un archivo grande', 'Para mergear branches', 'Para borrar commits'], 'Con 1 000 commits, unos 10 pasos.'),
       tf('Cuando arreglas un bug, basta con corregir el síntoma visible.', false, 'Corrige la causa raíz y añade un test, o el bug reaparecerá con otro aspecto.'),
     ]),
 
@@ -438,9 +438,9 @@ print(Servicio(RepoFalso()).nombre(1))`, 'ADA', 'Inyección de dependencias: en 
         ['PUT', 'Reemplazar un recurso completo'],
         ['DELETE', 'Eliminar un recurso'],
       ]),
-      mc('¿Qué significa que una operación sea idempotente?', ['Repetirla varias veces tiene el mismo efecto que hacerla una vez', 'Es muy rápida', 'No necesita autenticación', 'Devuelve siempre 200'], 'GET, PUT y DELETE lo son; POST normalmente no. Importa para reintentos seguros.'),
+      mc('¿Qué significa que una operación sea idempotente?', ['Repetirla varias veces tiene el mismo efecto que hacerla una vez', 'Es muy rápida', 'No necesita autenticación', 'Devuelve siempre 200'], 'GET, PUT y DELETE lo son; POST normalmente no. Importa para retries seguros.'),
       mc('¿Cuál es una URL REST bien diseñada para obtener los pedidos del usuario 7?', ['`GET /usuarios/7/pedidos`', '`GET /obtenerPedidosDeUsuario?id=7`', '`POST /getPedidos/7`', '`GET /usuario/7/dame-pedidos`'], 'Sustantivos en plural para recursos; el verbo lo da el método HTTP.'),
-      ask('¿Qué código HTTP devuelve un servidor cuando un cliente supera el límite de peticiones (rate limit)?', ['429'], '429 Too Many Requests; suele acompañarse de `Retry-After`.'),
+      ask('¿Qué código HTTP devuelve un servidor cuando un cliente supera el límite de requests (rate limit)?', ['429'], '429 Too Many Requests; suele acompañarse de `Retry-After`.'),
     ]),
 
     lesson('fu-sql', 'SQL esencial', '', [
@@ -456,14 +456,14 @@ print(Servicio(RepoFalso()).nombre(1))`, 'ADA', 'Inyección de dependencias: en 
       ]),
       sql(fill(`SELECT pais, ___(*) AS total
 FROM usuarios
-GROUP BY pais;`, ['COUNT'], undefined, undefined, 'Completa la consulta que cuenta usuarios por país')),
+GROUP BY pais;`, ['COUNT'], undefined, undefined, 'Completa la query que cuenta usuarios por país')),
     ]),
 
     lesson('fu-sql2', 'Joins, índices y transacciones', '', [
       sql(mc('Quieres listar todos los usuarios, tengan o no pedidos. ¿Qué JOIN usas?', ['`LEFT JOIN`', '`INNER JOIN`', '`CROSS JOIN` únicamente', '`UNION`'], '`INNER JOIN` descartaría a los usuarios sin pedidos.')),
-      mc('¿Qué garantiza la **A** de ACID (atomicidad)?', ['Que la transacción se aplica entera o no se aplica nada', 'Que los datos están cifrados', 'Que las consultas son rápidas', 'Que dos usuarios no pueden leer a la vez'], 'En una transferencia bancaria, o se hacen los dos movimientos o ninguno.'),
-      mc('Una consulta con `WHERE email = ...` es lenta en una tabla de 50 millones de filas. ¿Qué haces?', ['Crear un índice sobre `email`', 'Añadir más columnas', 'Quitar el `WHERE`', 'Reiniciar la base de datos'], 'El índice permite localizar la fila sin recorrer toda la tabla.'),
-      mc('¿Qué es el problema N+1?', ['Una consulta inicial más una consulta adicional por cada fila del resultado', 'Un índice duplicado', 'Un error de claves foráneas', 'Un fallo de red'], 'Con 100 pedidos, 101 consultas. Solución: JOIN o carga en bloque (`WHERE id IN (...)`).'),
+      mc('¿Qué garantiza la **A** de ACID (atomicidad)?', ['Que la transacción se aplica entera o no se aplica nada', 'Que los datos están cifrados', 'Que las queries son rápidas', 'Que dos usuarios no pueden leer a la vez'], 'En una transferencia bancaria, o se hacen los dos movimientos o ninguno.'),
+      mc('Una query con `WHERE email = ...` es lenta en una tabla de 50 millones de filas. ¿Qué haces?', ['Crear un índice sobre `email`', 'Añadir más columnas', 'Quitar el `WHERE`', 'Reiniciar la base de datos'], 'El índice permite localizar la fila sin recorrer toda la tabla.'),
+      mc('¿Qué es el problema N+1?', ['Una query inicial más una query adicional por cada fila del resultado', 'Un índice duplicado', 'Un error de foreign keys', 'Un fallo de red'], 'Con 100 pedidos, 101 queries. Solución: JOIN o carga en bloque (`WHERE id IN (...)`).'),
       tf('Los índices aceleran las lecturas pero ralentizan ligeramente las escrituras y ocupan espacio.', true, 'Cada INSERT/UPDATE debe mantener actualizados los índices: no indexes todo.'),
       order('Ordena una transferencia bancaria segura', ['`BEGIN`', 'Restar 100 de la cuenta origen', 'Sumar 100 a la cuenta destino', '`COMMIT` (o `ROLLBACK` si algo falló)']),
     ]),
@@ -474,7 +474,7 @@ GROUP BY pais;`, ['COUNT'], undefined, undefined, 'Completa la consulta que cuen
     cursor.execute("SELECT * FROM usuarios WHERE nombre = '" + nombre + "'")
     return cursor.fetchall()`, 2, 'Concatenar entrada del usuario permite inyección SQL (`\' OR \'1\'=\'1`). Usa parámetros: `cursor.execute("... WHERE nombre = ?", (nombre,))`.')),
       match('Empareja cada ataque con su defensa', [
-        ['Inyección SQL', 'Consultas parametrizadas'],
+        ['Inyección SQL', 'Queries parametrizadas'],
         ['XSS', 'Escapar la salida HTML y política CSP'],
         ['CSRF', 'Tokens anti-CSRF y cookies SameSite'],
         ['Fuerza bruta de contraseñas', 'Limitación de intentos y hash lento'],
@@ -499,30 +499,30 @@ def sumar():
 hilos = [threading.Thread(target=sumar) for _ in range(4)]
 for h in hilos: h.start()
 for h in hilos: h.join()
-print(total)`, '2000', 'El candado protege `total += 1`, que no es atómico.')),
-      mc('¿Qué es un deadlock?', ['Dos o más hilos esperándose mutuamente para siempre', 'Un hilo que termina antes de tiempo', 'Un error de memoria', 'Una excepción no capturada'], 'Se previene adquiriendo siempre los candados en el mismo orden.'),
-      mc('Tu servicio llama a otro que a veces falla. ¿Qué reintento es más sensato?', ['Reintentar con espera exponencial creciente y un máximo de intentos', 'Reintentar en bucle sin esperar', 'No reintentar nunca', 'Reintentar indefinidamente cada milisegundo'], 'El *backoff* exponencial (con *jitter*) evita saturar al servicio que ya sufre.'),
-      mc('Un cliente reintenta un pago porque no recibió respuesta. ¿Cómo evitas cobrar dos veces?', ['Haciendo la operación idempotente con una clave de idempotencia', 'No permitiendo reintentos', 'Cobrando siempre dos veces', 'Con un `sleep`'], 'El servidor guarda la clave y devuelve el resultado ya calculado.'),
+print(total)`, '2000', 'El lock protege `total += 1`, que no es atómico.')),
+      mc('¿Qué es un deadlock?', ['Dos o más threads esperándose mutuamente para siempre', 'Un thread que termina antes de tiempo', 'Un error de memoria', 'Una excepción no capturada'], 'Se previene adquiriendo siempre los locks en el mismo orden.'),
+      mc('Tu servicio llama a otro que a veces falla. ¿Qué retry es más sensato?', ['Reintentar con espera exponencial creciente y un máximo de intentos', 'Reintentar en loop sin esperar', 'No reintentar nunca', 'Reintentar indefinidamente cada milisegundo'], 'El *backoff* exponencial (con *jitter*) evita saturar al servicio que ya sufre.'),
+      mc('Un cliente reintenta un pago porque no recibió respuesta. ¿Cómo evitas cobrar dos veces?', ['Haciendo la operación idempotente con una idempotency key', 'No permitiendo retries', 'Cobrando siempre dos veces', 'Con un `sleep`'], 'El servidor guarda la clave y devuelve el resultado ya calculado.'),
       match('Empareja cada concepto con su descripción', [
-        ['Condición de carrera', 'Resultado que depende del orden de ejecución'],
-        ['Mutex', 'Garantiza que solo un hilo accede a la sección crítica'],
-        ['Cola de mensajes', 'Desacopla productores y consumidores'],
-        ['Backoff exponencial', 'Espera creciente entre reintentos'],
+        ['Race condition', 'Resultado que depende del orden de ejecución'],
+        ['Mutex', 'Garantiza que solo un thread accede a la sección crítica'],
+        ['Message queue', 'Desacopla productores y consumidores'],
+        ['Backoff exponencial', 'Espera creciente entre retries'],
       ]),
       tf('Concurrencia y paralelismo son exactamente lo mismo.', false, 'Concurrencia es estructura (varias tareas en progreso); paralelismo es ejecución simultánea en varios núcleos.'),
     ]),
 
     lesson('fu-ops', 'Docker y CI/CD', '', [
       mc('¿Qué diferencia hay entre una imagen y un contenedor de Docker?', ['La imagen es la plantilla; el contenedor es una instancia en ejecución', 'Son lo mismo', 'El contenedor es la plantilla', 'La imagen solo existe en producción'], 'De una imagen se pueden lanzar muchos contenedores.'),
-      order('Ordena un pipeline de CI/CD típico', ['Push del código al repositorio', 'Construir y ejecutar tests y linters', 'Construir la imagen y publicarla en un registro', 'Desplegar en un entorno de pruebas / producción']),
-      mc('En un Dockerfile, ¿por qué se copia `requirements.txt` e instala dependencias antes de copiar el resto del código?', ['Para aprovechar la caché de capas: las dependencias solo se reinstalan si cambian', 'Porque Docker lo exige', 'Para que la imagen sea más pequeña siempre', 'Para evitar errores de sintaxis'], 'Cada instrucción es una capa en caché; el código cambia mucho más que las dependencias.'),
-      match('Empareja cada estrategia de despliegue con su descripción', [
+      order('Ordena un pipeline de CI/CD típico', ['Push del código al repositorio', 'Construir y ejecutar tests y linters', 'Construir la imagen y publicarla en un registro', 'Deployar en un entorno de staging / producción']),
+      mc('En un Dockerfile, ¿por qué se copia `requirements.txt` e instala dependencias antes de copiar el resto del código?', ['Para aprovechar la cache de capas: las dependencias solo se reinstalan si cambian', 'Porque Docker lo exige', 'Para que la imagen sea más pequeña siempre', 'Para evitar errores de sintaxis'], 'Cada instrucción es una capa en cache; el código cambia mucho más que las dependencias.'),
+      match('Empareja cada estrategia de deploy con su descripción', [
         ['Blue/green', 'Dos entornos idénticos; se cambia el tráfico de uno a otro'],
         ['Canary', 'Una pequeña parte del tráfico va a la nueva versión primero'],
         ['Rolling', 'Se reemplazan las instancias poco a poco'],
       ]),
-      mc('¿Qué problema resuelve «funciona en mi máquina»?', ['Los contenedores y el entorno reproducible', 'Cambiar de lenguaje', 'Comprar un servidor mejor', 'Escribir más tests unitarios'], 'La imagen incluye el mismo sistema, librerías y configuración en todos los entornos.'),
-      tf('Un pipeline de CI en rojo no debería impedir fusionar el PR.', false, 'La rama principal debe mantenerse siempre desplegable: el CI en rojo bloquea la fusión.'),
+      mc('¿Qué problema resuelve «funciona en mi máquina»?', ['Los contenedores y el entorno reproducible', 'Cambiar de lenguaje', 'Comprar un servidor mejor', 'Escribir más unit tests'], 'La imagen incluye el mismo sistema, librerías y configuración en todos los entornos.'),
+      tf('Un pipeline de CI en rojo no debería impedir mergear el PR.', false, 'La branch principal debe mantenerse siempre desplegable: el CI en rojo bloquea el merge.'),
     ]),
 
     lesson('fu-regex', 'Expresiones regulares', '', [

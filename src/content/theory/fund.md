@@ -220,16 +220,16 @@ True
 
 Cuando un programa se ejecuta, necesita sitio para guardar sus datos. Tiene dos zonas principales de memoria, y cada una funciona de forma muy distinta:
 
-- **El stack (la pila)**: como una **pila de platos**. Solo pones o quitas platos de arriba. Es rapidísimo y ordenado.
+- **El stack (la pila)**: como un **stack de platos**. Solo pones o quitas platos de arriba. Es rapidísimo y ordenado.
 - **El heap (el montón)**: como un **almacén**. Puedes guardar cosas de cualquier tamaño donde haya hueco, pero hay que apuntar dónde está cada cosa y acordarse de liberar el sitio.
 
 > No te preocupes si no lo viste en clase: casi nadie lo explica bien. Vamos paso a paso.
 
 ---
 
-## El stack: la pila de llamadas
+## El stack: el call stack
 
-Cada vez que llamas a una función, el programa pone un **plato** nuevo en la pila: un **marco** (*frame*) con sus variables locales. Cuando la función termina, quita ese plato y todo lo que contenía desaparece.
+Cada vez que llamas a una función, el programa pone un **plato** nuevo en el stack: un **marco** (*frame*) con sus variables locales. Cuando la función termina, quita ese plato y todo lo que contenía desaparece.
 
 ```python
 def doble(n):
@@ -247,7 +247,7 @@ main()
 10
 ```
 
-Así evoluciona la pila mientras se ejecuta:
+Así evoluciona el stack mientras se ejecuta:
 
 ```text
 1) Empieza main()
@@ -329,18 +329,18 @@ El stack se limpia solo. El heap no: alguien tiene que liberar los objetos que y
 | Lenguaje | Quién libera el heap |
 |---|---|
 | C | Tú, a mano (`free`) |
-| Python, Java, Go | El **recolector de basura** |
+| Python, Java, Go | El **garbage collector** |
 | Rust | El compilador, con reglas de **propiedad** |
 
-El **recolector de basura** (*garbage collector*) busca de vez en cuando objetos a los que ya no apunta nadie y los borra.
+El **garbage collector** (*recolector de basura*) busca de vez en cuando objetos a los que ya no apunta nadie y los borra.
 
 !> Aun con recolector puede haber **fugas de memoria**: si guardas objetos en una lista global que nunca vacías, siguen «apuntados» y nunca se liberan.
 
 ---
 
-## Cuando la pila se desborda
+## Cuando el stack se desborda
 
-La pila es **pequeña** (unos pocos MB). Si una función se llama a sí misma sin parar, los platos se apilan hasta que no caben más: es un **stack overflow** (de ahí el nombre de la famosa web).
+El stack es **pequeña** (unos pocos MB). Si una función se llama a sí misma sin parar, los platos se apilan hasta que no caben más: es un **stack overflow** (de ahí el nombre de la famosa web).
 
 ```python
 def infinita(n):
@@ -363,7 +363,7 @@ la pila se llenó
 | | **Stack** | **Heap** |
 |---|---|---|
 | Qué guarda | Variables locales, llamadas | Objetos de tamaño variable |
-| Cómo se organiza | Pila: el último entra, el primero sale | Almacén con huecos |
+| Cómo se organiza | Stack: el último entra, el primero sale | Almacén con huecos |
 | Velocidad | Muy rápida | Más lenta |
 | Limpieza | Automática al salir de la función | Recolector, propiedad o a mano |
 | Error típico | Stack overflow | Fuga de memoria |
@@ -569,15 +569,15 @@ less archivo.log       # lo muestra paginado (q para salir)
 
 === fu-pipes ===
 
-## La idea: tuberías de agua
+## La idea: pipelines de agua
 
-En Unix, cada programa es como un **grifo con una entrada y una salida**. La filosofía es tener **programas pequeños que hacen una sola cosa bien** y conectarlos entre sí como tuberías.
+En Unix, cada programa es como un **grifo con una entrada y una salida**. La filosofía es tener **programas pequeños que hacen una sola cosa bien** y conectarlos entre sí como pipelines.
 
 - La **salida estándar** (*stdout*) es lo que un programa imprime.
 - La **entrada estándar** (*stdin*) es lo que recibe.
 - La **salida de errores** (*stderr*) es un canal aparte para los errores.
 
-El símbolo `|` (**pipe**, «tubería») conecta la salida de un comando con la entrada del siguiente.
+El símbolo `|` (**pipe**, «pipeline») conecta la salida de un comando con la entrada del siguiente.
 
 ---
 
@@ -593,7 +593,7 @@ Se lee de izquierda a derecha:
 2. `grep "404"` deja pasar solo las que contienen «404».
 3. `wc -l` cuenta cuántas líneas le llegaron.
 
-Resultado: cuántas peticiones dieron error 404. Ningún programa por separado hace eso, pero juntos sí.
+Resultado: cuántos requests dieron error 404. Ningún programa por separado hace eso, pero juntos sí.
 
 > Puedes leer un pipe como una frase: «muéstrame el log, quédate con los 404 y cuéntalos».
 
@@ -667,7 +667,7 @@ Otras piezas útiles: `head`/`tail` (principio y final), `tail -f` (sigue un log
 - `grep` busca texto; `find` busca archivos.
 - `sort | uniq -c | sort -rn` es la receta clásica para contar.
 
-?> en entrevistas de SRE o backend te pueden dar un log y pedirte, con comandos, cuántos errores hubo o qué IP hizo más peticiones.
+?> en entrevistas de SRE o backend te pueden dar un log y pedirte, con comandos, cuántos errores hubo o qué IP hizo más requests.
 
 === fu-perm ===
 
@@ -743,7 +743,7 @@ npm run dev &         # lo lanza en segundo plano
 
 **Ctrl+C** interrumpe el programa que está en primer plano.
 
-Cuando un comando termina deja un **código de salida**: `0` significa éxito; cualquier otro número, error. Los scripts y la integración continua se basan en eso.
+Cuando un comando termina deja un **código de salida**: `0` significa éxito; cualquier otro número, error. Los scripts y la integración continua (CI) se basan en eso.
 
 ```bash
 ls carpeta-que-no-existe
@@ -847,7 +847,7 @@ Recorrer una lista entera, sumar sus elementos o buscar algo sin orden: todo es 
 
 ## O(n²): cuadrático
 
-Aparece con **bucles anidados**: por cada elemento, recorres todos otra vez.
+Aparece con **loops anidados**: por cada elemento, recorres todos otra vez.
 
 ```python
 def hay_repetidos(lista):
@@ -868,7 +868,7 @@ print(hay_repetidos([1] * 100))
 
 Con 10 veces más datos, **100 veces** más pasos. Con un millón de elementos serían un billón de pasos: horas o días.
 
-!> El error más común en entrevistas: resolver con dos bucles anidados (O(n²)) algo que con un diccionario se hace en O(n).
+!> El error más común en entrevistas: resolver con dos loops anidados (O(n²)) algo que con un diccionario se hace en O(n).
 
 ---
 
@@ -889,7 +889,7 @@ print(pasos)
 19
 ```
 
-¡Solo 19 pasos para un millón de elementos! Es la **búsqueda binaria**, y solo funciona si los datos están **ordenados**.
+¡Solo 19 pasos para un millón de elementos! Es la **binary search**, y solo funciona si los datos están **ordenados**.
 
 ---
 
@@ -900,16 +900,16 @@ Para **n = 1 000 000**, aproximadamente:
 | Big-O | Nombre | Pasos | Ejemplo |
 |---|---|---|---|
 | O(1) | Constante | 1 | Acceso por índice o clave |
-| O(log n) | Logarítmico | 20 | Búsqueda binaria |
+| O(log n) | Logarítmico | 20 | Binary search |
 | O(n) | Lineal | 10⁶ | Recorrer una lista |
 | O(n log n) | Casi lineal | 2·10⁷ | Ordenar |
-| O(n²) | Cuadrático | 10¹² | Bucles anidados |
+| O(n²) | Cuadrático | 10¹² | Loops anidados |
 | O(2ⁿ) | Exponencial | imposible | Probar todas las combinaciones |
 
 Reglas para calcularlo:
 
 1. **Ignora las constantes**: 3n pasos sigue siendo O(n).
-2. **Bucles seguidos se suman** (n + n = O(n)); **anidados se multiplican** (n × n = O(n²)).
+2. **Loops seguidos se suman** (n + n = O(n)); **anidados se multiplican** (n × n = O(n²)).
 3. Quédate con el **término más grande**: n² + n es O(n²).
 4. Normalmente se analiza el **peor caso**.
 
@@ -921,7 +921,7 @@ También existe la **complejidad espacial**: cuánta memoria extra usa tu algori
 
 - Big-O describe **cómo crece** el trabajo con el tamaño de la entrada.
 - Del mejor al peor: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ).
-- Bucles anidados multiplican; bucles seguidos suman.
+- Loops anidados multiplican; loops seguidos suman.
 
 ?> en **todas** las entrevistas técnicas, tras resolver un problema te preguntarán «¿cuál es la complejidad temporal y espacial?». Practica decirlo en voz alta.
 
@@ -934,9 +934,9 @@ Una **estructura de datos** es una forma de organizar información para que cier
 En esta lección veremos cuatro estructuras lineales (los elementos van uno detrás de otro):
 
 - **Array** (lista dinámica): como los asientos numerados de un cine.
-- **Lista enlazada**: como una búsqueda del tesoro, donde cada pista te dice dónde está la siguiente.
-- **Pila**: una pila de platos.
-- **Cola**: la fila del supermercado.
+- **Linked list**: como una búsqueda del tesoro, donde cada pista te dice dónde está la siguiente.
+- **Stack**: un stack de platos.
+- **Queue**: la fila del supermercado.
 
 ---
 
@@ -959,7 +959,7 @@ En Python es `list`; en Java, `ArrayList`; en Go, slice; en Rust, `Vec`.
 
 ---
 
-## Lista enlazada: la búsqueda del tesoro
+## Linked list: la búsqueda del tesoro
 
 Cada elemento (**nodo**) guarda su valor y una **flecha** al siguiente. No están juntos en memoria.
 
@@ -987,11 +987,11 @@ while actual:
 10 20 30
 ```
 
-> En el día a día casi siempre usarás arrays. Las listas enlazadas aparecen mucho en **entrevistas**.
+> En el día a día casi siempre usarás arrays. Las linked lists aparecen mucho en **entrevistas**.
 
 ---
 
-## Pila (stack): el último en entrar sale primero
+## Stack (pila): el último en entrar sale primero
 
 Solo puedes poner (**push**) y quitar (**pop**) por arriba. A eso se le llama **LIFO** (*Last In, First Out*).
 
@@ -1009,11 +1009,11 @@ borrar línea
 ['abrir archivo', 'escribir']
 ```
 
-Usos reales: el botón **Deshacer**, el botón **Atrás** del navegador, comprobar si los paréntesis están equilibrados y la propia **pila de llamadas** del programa.
+Usos reales: el botón **Deshacer**, el botón **Atrás** del navegador, comprobar si los paréntesis están equilibrados y el propio **call stack** del programa.
 
 ---
 
-## Cola (queue): el primero en llegar sale primero
+## Queue (cola): el primero en llegar sale primero
 
 Se añade por un extremo y se saca por el otro: **FIFO** (*First In, First Out*), como la fila del súper.
 
@@ -1033,9 +1033,9 @@ Ana
 ['Luis', 'Eva']
 ```
 
-Usos reales: tareas pendientes en un servidor, la cola de impresión, mensajes entre servicios y el recorrido **en anchura** (BFS) de grafos.
+Usos reales: tareas pendientes en un servidor, la queue de impresión, mensajes entre servicios y el recorrido **en anchura** (BFS) de grafos.
 
-!> En Python no uses `lista.pop(0)` para una cola: es O(n) porque desplaza todo. Usa `deque`, que es O(1) en ambos extremos.
+!> En Python no uses `lista.pop(0)` para una queue: es O(n) porque desplaza todo. Usa `deque`, que es O(1) en ambos extremos.
 
 ---
 
@@ -1044,17 +1044,17 @@ Usos reales: tareas pendientes en un servidor, la cola de impresión, mensajes e
 | Estructura | Acceso | Insertar / quitar | Úsala para… |
 |---|---|---|---|
 | Array | O(1) | O(1) al final, O(n) en medio | Casi todo |
-| Lista enlazada | O(n) | O(1) con el nodo | Entrevistas, colas internas |
-| Pila | Solo la cima | O(1) | Deshacer, paréntesis |
-| Cola | Solo los extremos | O(1) | Tareas en orden de llegada |
+| Linked list | O(n) | O(1) con el nodo | Entrevistas, queues internas |
+| Stack | Solo la cima | O(1) | Deshacer, paréntesis |
+| Queue | Solo los extremos | O(1) | Tareas en orden de llegada |
 
-?> problemas clásicos: invertir una lista enlazada, validar paréntesis con una pila, implementar una cola con dos pilas.
+?> problemas clásicos: invertir una linked list, validar paréntesis con un stack, implementar una queue con dos stacks.
 
 === fu-hash ===
 
 ## La idea: el guardarropa
 
-En un guardarropa no buscas tu abrigo entre todos: te dan un **número** y vas directo al gancho. Una **tabla hash** funciona igual:
+En un guardarropa no buscas tu abrigo entre todos: te dan un **número** y vas directo al gancho. Una **hash table** funciona igual:
 
 1. Tomas la **clave** (por ejemplo, `"ana"`).
 2. Una **función hash** la convierte en un número.
@@ -1093,7 +1093,7 @@ False
 
 ## Set: solo las claves
 
-Un **set** es una tabla hash sin valores: sirve para saber si algo **ya está**, y elimina duplicados automáticamente.
+Un **set** es una hash table sin valores: sirve para saber si algo **ya está**, y elimina duplicados automáticamente.
 
 ```python
 visitas = ["ana", "luis", "ana", "eva", "luis"]
@@ -1111,7 +1111,7 @@ True
 
 ## El truco que resuelve medio examen
 
-Muchos problemas que parecen necesitar dos bucles (O(n²)) se resuelven en O(n) con un diccionario. Ejemplo: **¿qué dos números suman 9?**
+Muchos problemas que parecen necesitar dos loops (O(n²)) se resuelven en O(n) con un diccionario. Ejemplo: **¿qué dos números suman 9?**
 
 ```python
 nums = [2, 7, 11, 15]
@@ -1136,10 +1136,10 @@ En lugar de comparar cada número con todos los demás, **recordamos lo que ya v
 
 ## Resumen
 
-- Una tabla hash convierte la clave en una posición: búsqueda **O(1) de media**.
+- Una hash table convierte la clave en una posición: búsqueda **O(1) de media**.
 - `dict` guarda clave → valor; `set` solo guarda claves únicas.
 - Las claves deben ser **inmutables**.
-- Si tu solución tiene dos bucles anidados buscando algo, prueba con un diccionario.
+- Si tu solución tiene dos loops anidados buscando algo, prueba con un diccionario.
 
 ?> «Two Sum» es probablemente la pregunta de entrevista más famosa del mundo, y se resuelve exactamente como acabas de ver.
 
@@ -1156,7 +1156,7 @@ No todo es una fila. Hay datos con **forma de árbol** (carpetas dentro de carpe
 
 ---
 
-## Árbol binario de búsqueda (BST)
+## BST (binary search tree)
 
 Cada nodo tiene como mucho dos hijos, y cumple una regla: **los menores a la izquierda, los mayores a la derecha**.
 
@@ -1168,7 +1168,7 @@ Cada nodo tiene como mucho dos hijos, y cumple una regla: **los menores a la izq
    1   6      14
 ```
 
-Para buscar el 6: empiezas en 8 → 6 es menor, vas a la izquierda → llegas a 3 → 6 es mayor, vas a la derecha → ¡encontrado! Como en la búsqueda binaria, cada paso **descarta media rama**: **O(log n)** si el árbol está equilibrado.
+Para buscar el 6: empiezas en 8 → 6 es menor, vas a la izquierda → llegas a 3 → 6 es mayor, vas a la derecha → ¡encontrado! Como en la binary search, cada paso **descarta media rama**: **O(log n)** si el árbol está equilibrado.
 
 !> Si insertas datos ya ordenados (1, 2, 3, 4…), el árbol se convierte en una línea y buscar vuelve a ser O(n). Por eso existen árboles que se **auto-equilibran** (AVL, rojo-negro).
 
@@ -1228,8 +1228,8 @@ print(grafo["A"])
 
 ## BFS y DFS: dos formas de explorar
 
-- **BFS** (en anchura): explora **por niveles**, primero los vecinos, luego los vecinos de los vecinos. Usa una **cola**. Encuentra el **camino más corto** (en número de pasos).
-- **DFS** (en profundidad): sigue un camino hasta el fondo y luego retrocede. Usa una **pila** (o recursión). Útil para detectar ciclos o explorar todo.
+- **BFS** (en anchura): explora **por niveles**, primero los vecinos, luego los vecinos de los vecinos. Usa una **queue**. Encuentra el **camino más corto** (en número de pasos).
+- **DFS** (en profundidad): sigue un camino hasta el fondo y luego retrocede. Usa un **stack** (o recursión). Útil para detectar ciclos o explorar todo.
 
 ```python
 from collections import deque
@@ -1250,7 +1250,7 @@ print(visitados)
 ['A', 'B', 'C', 'D', 'E']
 ```
 
-> Otras estructuras útiles: el **heap** (saca siempre el menor en O(log n), ideal para colas de prioridad) y el **trie** (árbol de letras para autocompletar).
+> Otras estructuras útiles: el **heap** (saca siempre el menor en O(log n), ideal para priority queues) y el **trie** (árbol de letras para autocompletar).
 
 ---
 
@@ -1258,7 +1258,7 @@ print(visitados)
 
 - **Árbol**: jerarquía sin ciclos. **BST**: menores a la izquierda, mayores a la derecha; búsqueda O(log n) si está equilibrado.
 - **Grafo**: nodos y aristas; se guarda como lista de adyacencia.
-- **BFS** usa una cola y da el camino más corto; **DFS** usa una pila o recursión.
+- **BFS** usa una queue y da el camino más corto; **DFS** usa un stack o recursión.
 
 ?> árboles y grafos son el tema estrella de las entrevistas en empresas grandes: recorridos, profundidad máxima, número de islas, camino más corto.
 
@@ -1266,13 +1266,13 @@ print(visitados)
 
 ## La idea: ordenar para encontrar
 
-Buscar en datos **desordenados** obliga a mirarlos todos (O(n)). Si están **ordenados**, puedes usar búsqueda binaria (O(log n)). Por eso ordenar es una de las operaciones más importantes de la informática.
+Buscar en datos **desordenados** obliga a mirarlos todos (O(n)). Si están **ordenados**, puedes usar binary search (O(log n)). Por eso ordenar es una de las operaciones más importantes de la informática.
 
 > Piensa en una guía telefónica: si estuviera desordenada, sería inútil.
 
 ---
 
-## Búsqueda binaria paso a paso
+## Binary search paso a paso
 
 Buscamos el **23** en una lista ordenada:
 
@@ -1324,7 +1324,7 @@ print(nums)
 [1, 2, 4, 5]
 ```
 
-Dos bucles anidados → **O(n²)**. Fácil de entender, pero inservible con muchos datos.
+Dos loops anidados → **O(n²)**. Fácil de entender, pero inservible con muchos datos.
 
 ---
 
@@ -1372,12 +1372,12 @@ Fíjate: `ana` y `eva` tienen la misma edad y conservan su orden original. Eso e
 | Algoritmo | Complejidad | Nota |
 |---|---|---|
 | Búsqueda lineal | O(n) | Sin requisitos |
-| Búsqueda binaria | O(log n) | Datos ordenados |
+| Binary search | O(log n) | Datos ordenados |
 | Bubble / inserción | O(n²) | Solo para aprender |
 | Merge sort | O(n log n) | Estable y predecible |
 | Quicksort | O(n log n) medio | O(n²) en el peor caso |
 
-?> la búsqueda binaria aparece muchísimo en entrevistas, a veces disfrazada: «encuentra el primer día en que falló el build» o «la raíz cuadrada entera de un número».
+?> la binary search aparece muchísimo en entrevistas, a veces disfrazada: «encuentra el primer día en que falló el build» o «la raíz cuadrada entera de un número».
 
 === fu-rec ===
 
@@ -1422,7 +1422,7 @@ factorial(4)
 = 24
 ```
 
-Cada llamada espera a la siguiente en la **pila de llamadas**. Sin caso base, se llenaría la pila (stack overflow).
+Cada llamada espera a la siguiente en el **call stack**. Sin caso base, se llenaría el stack (stack overflow).
 
 ---
 
@@ -1506,7 +1506,7 @@ print(fib(90))
 ## Resumen
 
 - Recursión = caso base + paso recursivo con un problema más pequeño.
-- Cada llamada ocupa espacio en la pila: sin caso base, stack overflow.
+- Cada llamada ocupa espacio en el stack: sin caso base, stack overflow.
 - Si los subproblemas se repiten, la **programación dinámica** los guarda y pasa de exponencial a lineal.
 
 ?> la programación dinámica es lo que más miedo da en las entrevistas de empresas grandes. La ruta **Entrevistas** la trabaja paso a paso, de fácil a casi imposible.
@@ -1643,7 +1643,7 @@ Si `assert` falla, lanza un error y el test se marca en rojo. Herramientas como 
 
 ---
 
-## Prueba los casos límite
+## Prueba los edge cases
 
 Los bugs viven en los bordes. Además del caso normal, prueba:
 
@@ -1703,7 +1703,7 @@ La **cobertura** mide qué porcentaje de líneas ejecutan los tests.
 ## Resumen
 
 - Un test = Preparar, Actuar, Comprobar.
-- Prueba los **casos límite**: vacío, uno, cero, negativos, enormes.
+- Prueba los **edge cases**: vacío, uno, cero, negativos, enormes.
 - Muchos unitarios, algunos de integración, pocos end-to-end.
 - Usa **mocks** para lo externo.
 
@@ -1713,7 +1713,7 @@ La **cobertura** mide qué porcentaje de líneas ejecutan los tests.
 
 ## La idea: ser detective, no adivino
 
-Depurar es encontrar **por qué** un programa no hace lo que esperas. El error de principiante es cambiar cosas al azar hasta que «funcione». El método profesional se parece al de un detective:
+Debuggear es encontrar **por qué** un programa no hace lo que esperas. El error de principiante es cambiar cosas al azar hasta que «funcione». El método profesional se parece al de un detective:
 
 1. **Reproduce** el fallo de forma fiable.
 2. **Aísla**: reduce el caso al mínimo que sigue fallando.
@@ -1748,8 +1748,8 @@ ZeroDivisionError: division by zero
 
 - **print / logs**: imprime los valores en puntos clave para ver qué está pasando. Sencillo y eficaz.
 - **Logs con niveles**: `DEBUG` (detalle), `INFO` (eventos normales), `WARNING` (algo raro), `ERROR` (algo falló).
-- **Depurador**: pausa el programa en una línea (*breakpoint*) y te deja inspeccionar todas las variables y avanzar paso a paso. En Python, escribe `breakpoint()`; en VS Code, haz clic a la izquierda del número de línea.
-- **git bisect**: si algo funcionaba antes, encuentra el commit que lo rompió con búsqueda binaria.
+- **Debugger**: pausa el programa en una línea (*breakpoint*) y te deja inspeccionar todas las variables y avanzar paso a paso. En Python, escribe `breakpoint()`; en VS Code, haz clic a la izquierda del número de línea.
+- **git bisect**: si algo funcionaba antes, encuentra el commit que lo rompió con binary search.
 - **El patito de goma**: explica tu código, línea a línea, a un patito (o a un compañero). Al verbalizarlo, muchas veces descubres el error tú solo.
 
 ---
@@ -1788,7 +1788,7 @@ print(media([4, 6]), media([]))
 
 - Reproduce → aísla → hipótesis → corrige la causa → test.
 - Lee los errores de abajo arriba y busca la primera línea de tu código.
-- Usa prints, logs, el depurador y `git bisect`.
+- Usa prints, logs, el debugger y `git bisect`.
 
 ?> en entrevistas te pueden dar un código con un bug y pedirte que lo encuentres explicando tu razonamiento. Habla en voz alta siguiendo estos pasos.
 
@@ -1914,7 +1914,7 @@ Un **patrón de diseño** es una solución probada a un problema que aparece una
 
 ## Strategy: intercambiar el algoritmo
 
-**Problema**: tienes varias formas de hacer lo mismo (calcular un descuento, ordenar, pagar) y quieres elegir una en tiempo de ejecución sin llenar el código de `if`.
+**Problema**: tienes varias formas de hacer lo mismo (calcular un descuento, ordenar, pagar) y quieres elegir una en runtime sin llenar el código de `if`.
 
 **Solución**: cada forma es un objeto (o una función) intercambiable.
 
@@ -1965,7 +1965,7 @@ email para pedido 42
 stock actualizado 42
 ```
 
-Es la idea detrás de los eventos de JavaScript, los webhooks y las colas de mensajes.
+Es la idea detrás de los eventos de JavaScript, los webhooks y las message queues.
 
 ---
 
@@ -1998,15 +1998,15 @@ Es la idea detrás de los eventos de JavaScript, los webhooks y las colas de men
 
 ## La idea: pedir y responder
 
-Cada vez que abres una web o una app carga datos, tu dispositivo (el **cliente**) envía una **petición** a un **servidor**, y el servidor devuelve una **respuesta**. El idioma que usan es **HTTP**.
+Cada vez que abres una web o una app carga datos, tu dispositivo (el **cliente**) envía un **request** a un **servidor**, y el servidor devuelve una **respuesta**. El idioma que usan es **HTTP**.
 
 > Es como pedir en un restaurante: dices qué quieres (petición), la cocina lo prepara y el camarero te trae el plato o te dice «no queda» (respuesta con un código).
 
-HTTP es **sin estado**: cada petición es independiente. El servidor no «recuerda» la anterior a menos que le envíes algo que te identifique (una cookie o un token).
+HTTP es **sin estado**: cada request es independiente. El servidor no «recuerda» la anterior a menos que le envíes algo que te identifique (una cookie o un token).
 
 ---
 
-## Anatomía de una petición
+## Anatomía de un request
 
 ```http
 GET /api/usuarios/42 HTTP/1.1
@@ -2017,7 +2017,7 @@ Accept: application/json
 
 - **Método** (`GET`): qué quieres hacer.
 - **Ruta** (`/api/usuarios/42`): sobre qué recurso.
-- **Cabeceras**: información extra (quién eres, qué formato aceptas).
+- **Headers**: información extra (quién eres, qué formato aceptas).
 - **Cuerpo** (opcional): los datos que envías, por ejemplo al crear algo.
 
 Y la respuesta:
@@ -2041,7 +2041,7 @@ Content-Type: application/json
 | `PATCH` | Modificar una parte | Cambiar solo el email |
 | `DELETE` | Borrar | Eliminar la cuenta |
 
-Una operación es **idempotente** si hacerla varias veces tiene el mismo efecto que hacerla una vez. `GET`, `PUT` y `DELETE` lo son; `POST` no (dos POST crean dos usuarios). Importa mucho cuando hay que **reintentar** una petición que falló por la red.
+Una operación es **idempotente** si hacerla varias veces tiene el mismo efecto que hacerla una vez. `GET`, `PUT` y `DELETE` lo son; `POST` no (dos POST crean dos usuarios). Importa mucho cuando hay que **reintentar** un request que falló por la red.
 
 ---
 
@@ -2050,8 +2050,8 @@ Una operación es **idempotente** si hacerla varias veces tiene el mismo efecto 
 El primer dígito te dice de quién es el problema:
 
 - **2xx — Todo bien**: `200 OK`, `201 Created` (se creó algo), `204 No Content`.
-- **3xx — Ve a otro sitio**: `301` (se mudó para siempre), `304` (no cambió, usa tu caché).
-- **4xx — Error del cliente** (tú pediste algo mal): `400` datos mal formados, `401` no sabemos quién eres, `403` sabemos quién eres pero no tienes permiso, `404` no existe, `429` demasiadas peticiones.
+- **3xx — Ve a otro sitio**: `301` (se mudó para siempre), `304` (no cambió, usa tu cache).
+- **4xx — Error del cliente** (tú pediste algo mal): `400` datos mal formados, `401` no sabemos quién eres, `403` sabemos quién eres pero no tienes permiso, `404` no existe, `429` demasiados requests.
 - **5xx — Error del servidor** (no es culpa tuya): `500` fallo interno, `502`/`503`/`504` problemas con servidores intermedios o caídos.
 
 > Truco: **4xx = «tú»**, **5xx = «yo»** (el servidor).
@@ -2194,7 +2194,7 @@ for fila in db.execute("SELECT pais, COUNT(*) FROM usuarios GROUP BY pais"):
 | Borrar | `DELETE FROM … WHERE …` |
 | Resumir | `COUNT/SUM/AVG … GROUP BY … HAVING …` |
 
-?> casi todas las entrevistas de backend o datos incluyen una consulta SQL: «el país con más usuarios», «usuarios sin pedidos», «el segundo salario más alto».
+?> casi todas las entrevistas de backend o datos incluyen una query SQL: «el país con más usuarios», «usuarios sin pedidos», «el segundo salario más alto».
 
 === fu-sql2 ===
 
@@ -2216,7 +2216,7 @@ En lugar de repetir los datos del usuario en cada pedido, se guardan en tablas s
 | 10 | 1 | 50 |
 | 11 | 1 | 20 |
 
-`usuario_id` es una **clave foránea**: apunta al `id` (la **clave primaria**) de `usuarios`. Luis no tiene pedidos.
+`usuario_id` es una **foreign key**: apunta al `id` (la **primary key**) de `usuarios`. Luis no tiene pedidos.
 
 ---
 
@@ -2262,7 +2262,7 @@ CREATE INDEX idx_pedidos_usuario ON pedidos(usuario_id);
 - Acelera mucho las búsquedas por esa columna (`WHERE`, `JOIN`, `ORDER BY`).
 - A cambio, ocupa espacio y hace un poco más lentas las escrituras (hay que actualizar el índice).
 
-> Con `EXPLAIN` (o `EXPLAIN ANALYZE` en PostgreSQL) ves si una consulta usa un índice o recorre toda la tabla.
+> Con `EXPLAIN` (o `EXPLAIN ANALYZE` en PostgreSQL) ves si una query usa un índice o recorre toda la tabla.
 
 ---
 
@@ -2288,15 +2288,15 @@ Las bases de datos relacionales garantizan **ACID**:
 
 ## El problema N+1
 
-Un error muy común con ORMs: cargas 100 pedidos y luego, **uno a uno**, haces una consulta para obtener el usuario de cada pedido. Resultado: 1 + 100 = **101 consultas**.
+Un error muy común con ORMs: cargas 100 pedidos y luego, **uno a uno**, haces una query para obtener el usuario de cada pedido. Resultado: 1 + 100 = **101 queries**.
 
-!> Si tu página tarda y ves cientos de consultas parecidas en los logs, sospecha de un N+1. Se arregla con un `JOIN` o cargando todo de una vez (`WHERE id IN (...)`).
+!> Si tu página tarda y ves cientos de queries parecidas en los logs, sospecha de un N+1. Se arregla con un `JOIN` o cargando todo de una vez (`WHERE id IN (...)`).
 
 ---
 
 ## Resumen
 
-- Clave primaria identifica; clave foránea relaciona.
+- Primary key identifica; foreign key relaciona.
 - `INNER JOIN` solo coincidencias; `LEFT JOIN` todo lo de la izquierda.
 - Los **índices** aceleran lecturas a cambio de espacio y escrituras.
 - **Transacciones ACID**: todo o nada.
@@ -2354,7 +2354,7 @@ print(consulta)
 SELECT * FROM usuarios WHERE nombre = 'x' OR '1'='1'
 ```
 
-¡La condición siempre es verdadera y devuelve **todos** los usuarios! La solución es **nunca concatenar** datos del usuario en SQL. Usa **consultas parametrizadas**: la base de datos trata el valor como dato, nunca como código.
+¡La condición siempre es verdadera y devuelve **todos** los usuarios! La solución es **nunca concatenar** datos del usuario en SQL. Usa **queries parametrizadas**: la base de datos trata el valor como dato, nunca como código.
 
 ```python
 import sqlite3
@@ -2376,11 +2376,11 @@ print(filas)
 ## Otros ataques del OWASP Top 10
 
 - **XSS**: inyectar JavaScript en una página que verán otros usuarios (por ejemplo, en un comentario). Defensa: **escapar** todo lo que muestras en HTML y usar *Content Security Policy*.
-- **CSRF**: una web maliciosa hace que tu navegador envíe una petición a otra web donde tienes sesión iniciada. Defensa: tokens anti-CSRF y cookies `SameSite`.
-- **Control de acceso roto**: el usuario 5 cambia la URL a `/pedidos/6` y ve el pedido de otro. Defensa: **comprueba permisos en el servidor** en cada petición.
+- **CSRF**: una web maliciosa hace que tu navegador envíe un request a otra web donde tienes sesión iniciada. Defensa: tokens anti-CSRF y cookies `SameSite`.
+- **Control de acceso roto**: el usuario 5 cambia la URL a `/pedidos/6` y ve el pedido de otro. Defensa: **comprueba permisos en el servidor** en cada request.
 - **Secretos expuestos**: claves de API subidas a GitHub. Defensa: variables de entorno, `.gitignore` y gestores de secretos.
 
-!> Ocultar un botón en la interfaz no es seguridad: cualquiera puede enviar la petición directamente.
+!> Ocultar un botón en la interfaz no es seguridad: cualquiera puede enviar el request directamente.
 
 ---
 
@@ -2397,7 +2397,7 @@ print(filas)
 
 - Autenticación = quién eres; autorización = qué puedes hacer.
 - Contraseñas con **bcrypt/Argon2**, nunca en claro ni con MD5.
-- **Consultas parametrizadas** contra la inyección SQL.
+- **Queries parametrizadas** contra la inyección SQL.
 - Escapa el HTML (XSS), usa tokens anti-CSRF y **comprueba permisos en el servidor**.
 - Secretos fuera del código; HTTPS siempre.
 
@@ -2417,19 +2417,19 @@ Si hay **dos** cocineros trabajando literalmente al mismo tiempo, eso es **paral
 
 ## Por qué importa: la espera
 
-La mayor parte del tiempo, un servidor **espera**: a la base de datos, a la red, al disco. Si atiende las peticiones una por una, el procesador está ocioso casi siempre.
+La mayor parte del tiempo, un servidor **espera**: a la base de datos, a la red, al disco. Si atiende los requests uno por uno, el procesador está ocioso casi siempre.
 
 Herramientas para hacer varias cosas a la vez:
 
-- **Hilos** (*threads*): varios flujos de ejecución dentro del mismo programa que comparten memoria.
+- **Threads** (*hilos*): varios flujos de ejecución dentro del mismo programa que comparten memoria.
 - **Procesos**: programas separados con su propia memoria.
-- **Asincronía** (`async/await`): un solo hilo que, mientras espera algo, atiende otras tareas.
+- **Asincronía** (`async/await`): un solo thread que, mientras espera algo, atiende otras tareas.
 
 ---
 
-## El peligro: la condición de carrera
+## El peligro: la race condition
 
-Cuando dos hilos modifican el mismo dato a la vez, el resultado puede depender de quién llega primero. `contador += 1` parece una sola operación, pero son tres: **leer** el valor, **sumar** 1 y **escribir**.
+Cuando dos threads modifican el mismo dato a la vez, el resultado puede depender de quién llega primero. `contador += 1` parece una sola operación, pero son tres: **leer** el valor, **sumar** 1 y **escribir**.
 
 ```text
 Hilo A: lee 5          Hilo B: lee 5
@@ -2437,7 +2437,7 @@ Hilo A: escribe 6      Hilo B: escribe 6
 → resultado 6, ¡debería ser 7!
 ```
 
-La solución es un **candado** (*lock* o *mutex*): solo un hilo a la vez puede entrar en la zona crítica.
+La solución es un **lock** (*lock* o *mutex*): solo un thread a la vez puede entrar en la zona crítica.
 
 ```python
 import threading
@@ -2467,34 +2467,34 @@ print(contador)
 
 ## Deadlock: el abrazo mortal
 
-Dos hilos, dos candados. El hilo A tiene el candado 1 y espera el 2; el hilo B tiene el 2 y espera el 1. Ninguno avanza nunca: es un **deadlock**.
+Dos threads, dos locks. El thread A tiene el lock 1 y espera el 2; el thread B tiene el 2 y espera el 1. Ninguno avanza nunca: es un **deadlock**.
 
 ```text
 A: tiene 🔒1, espera 🔒2
 B: tiene 🔒2, espera 🔒1
 ```
 
-> La regla para evitarlo: todos los hilos toman los candados **siempre en el mismo orden**.
+> La regla para evitarlo: todos los threads toman los locks **siempre en el mismo orden**.
 
 ---
 
 ## En sistemas reales
 
 - **Timeouts**: toda llamada por red debe tener un tiempo máximo de espera.
-- **Reintentos con backoff exponencial**: si algo falla, reintenta esperando 1 s, 2 s, 4 s… para no saturar al servicio que ya sufre.
+- **Retries con backoff exponencial**: si algo falla, reintenta esperando 1 s, 2 s, 4 s… para no saturar al servicio que ya sufre.
 - **Idempotencia**: si reintentas un pago, no debe cobrarse dos veces.
-- **Colas de mensajes**: un servicio deja trabajos en una cola y otros los procesan a su ritmo; así se absorben los picos de carga.
+- **Message queues**: un servicio deja trabajos en una queue y otros los procesan a su ritmo; así se absorben los picos de carga.
 
 ---
 
 ## Resumen
 
 - Concurrencia = organizar tareas solapadas; paralelismo = ejecutarlas a la vez.
-- Datos compartidos + varios hilos = **condición de carrera**; se protege con **candados**.
-- **Deadlock**: espera circular; se evita con un orden fijo de candados.
-- En red: timeouts, reintentos con backoff e idempotencia.
+- Datos compartidos + varios threads = **race condition**; se protege con **locks**.
+- **Deadlock**: espera circular; se evita con un orden fijo de locks.
+- En red: timeouts, retries con backoff e idempotencia.
 
-?> preguntas típicas: diferencia entre concurrencia y paralelismo, qué es una condición de carrera, cómo evitar un deadlock.
+?> preguntas típicas: diferencia entre concurrencia y paralelismo, qué es una race condition, cómo evitar un deadlock.
 
 === fu-ops ===
 
@@ -2532,13 +2532,13 @@ docker build -t miapp .
 docker run -p 8080:8000 miapp
 ```
 
-> Se copian las dependencias **antes** que el código porque Docker guarda cada paso en caché: si solo cambias tu código, no reinstala todo.
+> Se copian las dependencias **antes** que el código porque Docker guarda cada paso en cache: si solo cambias tu código, no reinstala todo.
 
 ---
 
 ## Varios servicios: Docker Compose
 
-Una app real suele necesitar más piezas: la aplicación, una base de datos, una caché…
+Una app real suele necesitar más piezas: la aplicación, una base de datos, una cache…
 
 ```yaml
 services:
@@ -2557,9 +2557,9 @@ services:
 
 ## CI/CD: la cadena de montaje
 
-**Integración continua (CI)**: cada vez que subes código, un servidor lo descarga, lo compila y ejecuta los tests automáticamente. Si algo falla, te avisa antes de que llegue a los demás.
+**Integración continua (CI) (CI)**: cada vez que subes código, un servidor lo descarga, lo compila y ejecuta los tests automáticamente. Si algo falla, te avisa antes de que llegue a los demás.
 
-**Entrega/despliegue continuo (CD)**: si todo pasa, se publica automáticamente.
+**Entrega/deploy continuo (CD)**: si todo pasa, se publica automáticamente.
 
 ```text
 push → compilar → tests → imagen → desplegar
@@ -2567,7 +2567,7 @@ push → compilar → tests → imagen → desplegar
 
 Herramientas: GitHub Actions (la que usa esta misma app), GitLab CI, Jenkins.
 
-Estrategias para desplegar sin miedo:
+Estrategias para deployar sin miedo:
 
 - **Canary**: la versión nueva recibe primero solo un 5 % del tráfico.
 - **Blue/green**: dos entornos idénticos; cambias el tráfico de uno a otro de golpe y puedes volver atrás al instante.
@@ -2580,7 +2580,7 @@ Estrategias para desplegar sin miedo:
 - **Imagen** = plantilla; **contenedor** = imagen en ejecución.
 - Un **Dockerfile** describe cómo construir la imagen; **Compose** levanta varios servicios.
 - **CI** prueba cada cambio; **CD** lo publica.
-- Despliega con canary o blue/green y ten siempre un rollback.
+- Deploya con canary o blue/green y ten siempre un rollback.
 
 ?> en entrevistas te pueden pedir que expliques qué pasa desde que haces `git push` hasta que el código está en producción.
 

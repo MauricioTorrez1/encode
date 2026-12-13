@@ -60,14 +60,14 @@ npm run verify:content
 
 Ejecuta **cada snippet** de `predict`, `fill`, `parsons`, `code`, Rosetta, katas, problemas de entrevista y **los ejemplos de la teoría** (más de 800) con `python3`, `java` (21+), `go` y `rustc`, y comprueba que la salida coincide con la declarada. Ningún ejemplo de código llega a producción sin pasar.
 
-### Prueba de humo en navegador
+### Smoke test en navegador
 
 ```bash
 npm run build && npx vite preview --port 4173 &
 node scripts/smoke.mjs          # SHOTS=dir para guardar capturas
 ```
 
-Recorre onboarding, lecciones, Pyodide (incluido un bucle infinito), el simulador de git, gimnasio, pantallas y persistencia. Necesita Playwright (`NODE_PATH` global o `npm i -D playwright`).
+Recorre onboarding, lecciones, Pyodide (incluido un loop infinito), el simulador de git, gimnasio, pantallas y persistencia. Necesita Playwright (`NODE_PATH` global o `npm i -D playwright`).
 
 ## Estructura
 
@@ -77,10 +77,12 @@ src/engine/     Lógica pura y testeada: store, xp, racha, SRS, misiones, logros
 src/git/        Simulador de git (motor) + terminal y grafo
 src/runners/    Python (Pyodide en un Worker), Go/Rust/Java (playgrounds en línea) y envoltorios de snippets
 src/screens/    Pantallas · src/ui/ componentes y los 13 tipos de ejercicio
-scripts/        Copia de Pyodide, verificación de contenido, prueba de humo
+scripts/        Copia de Pyodide, verificación de contenido, smoke test
 ```
 
 ## Añadir contenido
+
+**Vocabulario**: escribe como se habla en un equipo de desarrollo: *stack*, *heap*, *queue*, *branch*, *merge*, *request*, *header*, *deploy*, *debuggear*, *thread*, *lock*, *loop*, *edge cases*, *two pointers*… La primera vez que aparece un término puede llevar la glosa en español entre paréntesis («Stack (pila)»). `python3 scripts/jargon.py` aplica esta convención a la teoría y a los ejercicios sin tocar el código; la ruta de Inglés queda fuera porque sus traducciones son parte del ejercicio.
 
 **Teoría** — en `src/content/theory/<ruta>.md`, una sección por lección:
 

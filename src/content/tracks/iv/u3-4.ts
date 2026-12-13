@@ -2,10 +2,10 @@
 import { lesson, mc, problem, tf, unit } from '../../dsl'
 
 export default [
-  unit('iv3', 'Dos punteros y ventana deslizante', 'intermedio', 'Recorrer una sola vez moviendo dos índices con una regla inteligente.', [
-    lesson('iv-two', 'Dos punteros', '', [
+  unit('iv3', 'Two pointers y sliding window', 'intermedio', 'Recorrer una sola vez moviendo dos índices con una regla inteligente.', [
+    lesson('iv-two', 'Two pointers', '', [
       mc('En una lista ordenada buscas dos números que sumen 10. La suma actual es 12. ¿Qué puntero mueves?', ['El derecho, hacia la izquierda', 'El izquierdo, hacia la derecha', 'Los dos', 'Ninguno: no hay solución'], 'Para bajar la suma hay que cambiar el número grande por uno menor.'),
-      tf('La técnica de dos punteros desde los extremos para buscar una suma funciona aunque la lista no esté ordenada.', false, 'La regla «demasiado grande → mueve la derecha» solo es válida si la lista está ordenada.'),
+      tf('La técnica de two pointers desde los extremos para buscar una suma funciona aunque la lista no esté ordenada.', false, 'La regla «demasiado grande → mueve la derecha» solo es válida si la lista está ordenada.'),
       problem({
         q: 'Escribe `es_palindromo(s)`: True si el texto se lee igual al derecho y al revés, considerando solo letras y números y sin distinguir mayúsculas. Ej.: `"Anita lava la tina!"` → True.',
         level: 1,
@@ -78,8 +78,8 @@ export default [
                               izq += 1
               return res`,
         tests: [['sorted(tres_suma([-1, 0, 1, 2, -1, -4]))', '[[-1, -1, 2], [-1, 0, 1]]'], ['tres_suma([0, 1, 1])', '[]'], ['tres_suma([0, 0, 0, 0])', '[[0, 0, 0]]'], ['len(tres_suma(list(range(-300, 300))))', 'len([1 for a in range(-300, 300) for b in range(a + 1, 300) if b < -a - b < 300])']],
-        hints: ['Ordena la lista primero.', 'Fija el primer número `nums[i]` y busca con dos punteros dos números a su derecha que sumen `-nums[i]`.', 'Para no repetir tripletes, salta los valores iguales consecutivos (tanto para `i` como para el puntero izquierdo).'],
-        why: 'Ordenar es O(n log n) y, para cada i, los dos punteros son O(n): O(n²) en total. La fuerza bruta con tres bucles es O(n³).',
+        hints: ['Ordena la lista primero.', 'Fija el primer número `nums[i]` y busca con two pointers dos números a su derecha que sumen `-nums[i]`.', 'Para no repetir tripletes, salta los valores iguales consecutivos (tanto para `i` como para el puntero izquierdo).'],
+        why: 'Ordenar es O(n log n) y, para cada i, los two pointers son O(n): O(n²) en total. La fuerza bruta con tres loops es O(n³).',
       }),
       problem({
         q: 'Escribe `mas_agua(alturas)`: cada número es la altura de una pared. Elige dos paredes que, junto con el suelo, formen el recipiente que más agua contenga. Devuelve esa cantidad (ancho × la menor de las dos alturas).',
@@ -124,14 +124,14 @@ export default [
                       der -= 1
               return agua`,
         tests: [['agua_atrapada([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1])', '6'], ['agua_atrapada([4, 2, 0, 3, 2, 5])', '9'], ['agua_atrapada([])', '0'], ['agua_atrapada([3, 2, 1])', '0'], ['agua_atrapada([5] + [0] * 100000 + [5])', '500000']],
-        hints: ['Sobre cada barra se acumula: `min(la más alta a su izquierda, la más alta a su derecha) - su altura`.', 'Calcular esos máximos para cada barra con dos listas auxiliares da una solución O(n) con O(n) de memoria.', 'Con dos punteros: avanza siempre por el lado cuya barra es más baja. En ese lado, el máximo de su propio lado es el que limita el agua.'],
-        why: 'Versión de dos punteros: O(n) de tiempo y O(1) de espacio. Es uno de los problemas «difíciles» más famosos; entender por qué basta con el máximo del lado más bajo es la clave.',
+        hints: ['Sobre cada barra se acumula: `min(la más alta a su izquierda, la más alta a su derecha) - su altura`.', 'Calcular esos máximos para cada barra con dos listas auxiliares da una solución O(n) con O(n) de memoria.', 'Con two pointers: avanza siempre por el lado cuya barra es más baja. En ese lado, el máximo de su propio lado es el que limita el agua.'],
+        why: 'Versión de two pointers: O(n) de tiempo y O(1) de espacio. Es uno de los problemas «difíciles» más famosos; entender por qué basta con el máximo del lado más bajo es la clave.',
       }),
     ]),
 
-    lesson('iv-window', 'Ventana deslizante', '', [
+    lesson('iv-window', 'Sliding window', '', [
       mc('En la subcadena más larga sin repetir, llega una letra que ya está en la ventana. ¿Qué haces?', ['Mover el borde izquierdo hasta sacar la letra repetida', 'Empezar una ventana nueva desde cero en la siguiente letra', 'Ignorar la letra', 'Mover el borde derecho hacia atrás'], 'La ventana se encoge desde la izquierda; nunca retrocede el derecho.'),
-      mc('¿Por qué la ventana deslizante es O(n) aunque tenga un `while` dentro de un `for`?', ['Porque cada puntero solo avanza y como mucho recorre la lista una vez', 'Porque el while nunca se ejecuta', 'Porque Python optimiza los bucles', 'No lo es: es O(n²)'], 'El trabajo total del while está acotado por n: análisis amortizado.'),
+      mc('¿Por qué la sliding window es O(n) aunque tenga un `while` dentro de un `for`?', ['Porque cada puntero solo avanza y como mucho recorre la lista una vez', 'Porque el while nunca se ejecuta', 'Porque Python optimiza los loops', 'No lo es: es O(n²)'], 'El trabajo total del while está acotado por n: análisis amortizado.'),
       problem({
         q: 'Escribe `mejor_ganancia(precios)`: `precios[i]` es el precio de una acción el día `i`. Compras un día y vendes otro posterior. Devuelve la máxima ganancia posible (0 si no se puede ganar).',
         level: 1,
@@ -229,10 +229,10 @@ export default [
     ]),
   ]),
 
-  unit('iv4', 'Pilas y búsqueda binaria', 'intermedio', 'Pilas para lo pendiente, pila monótona para «el siguiente mayor», y búsqueda binaria sobre datos y sobre respuestas.', [
-    lesson('iv-stack', 'Pilas y pila monótona', '', [
-      mc('Validas `"([)]"` con una pila. ¿Dónde falla?', ['Al leer `)`: la cima es `[`, no `(`', 'Al leer `[`', 'Al final, porque la pila queda vacía', 'No falla: es válida'], 'Cada cierre debe coincidir con el último abierto.'),
-      mc('¿Qué guarda la pila monótona en el problema de «días hasta más calor»?', ['Índices de días que aún esperan un día más caluroso', 'Todas las temperaturas ordenadas', 'Solo la temperatura máxima', 'Los días ya resueltos'], 'Los pendientes quedan en orden decreciente de temperatura.'),
+  unit('iv4', 'Stacks y binary search', 'intermedio', 'Stacks para lo pendiente, monotonic stack para «el siguiente mayor», y binary search sobre datos y sobre respuestas.', [
+    lesson('iv-stack', 'Stacks y monotonic stack', '', [
+      mc('Validas `"([)]"` con un stack. ¿Dónde falla?', ['Al leer `)`: la cima es `[`, no `(`', 'Al leer `[`', 'Al final, porque el stack queda vacío', 'No falla: es válida'], 'Cada cierre debe coincidir con el último abierto.'),
+      mc('¿Qué guarda el monotonic stack en el problema de «días hasta más calor»?', ['Índices de días que aún esperan un día más caluroso', 'Todas las temperaturas ordenadas', 'Solo la temperatura máxima', 'Los días ya resueltos'], 'Los pendientes quedan en orden decreciente de temperatura.'),
       problem({
         q: 'Escribe `parentesis_validos(s)`: True si cada `(`, `[` y `{` se cierra con su pareja y en el orden correcto.',
         level: 1,
@@ -251,7 +251,7 @@ export default [
                           return False
               return not pila`,
         tests: [['parentesis_validos("()[]{}")', 'True'], ['parentesis_validos("([)]")', 'False'], ['parentesis_validos("((")', 'False'], ['parentesis_validos("")', 'True'], ['parentesis_validos("}")', 'False']],
-        hints: ['Guarda los que se abren en una pila.', 'Al cerrar, la cima debe ser su pareja. Al final, la pila debe quedar vacía.'],
+        hints: ['Guarda los que se abren en un stack.', 'Al cerrar, la cima debe ser su pareja. Al final, el stack debe quedar vacío.'],
         why: 'O(n) de tiempo y O(n) de espacio en el peor caso.',
       }),
       problem({
@@ -305,7 +305,7 @@ export default [
                       salida.append(p.minimo())
               return salida`,
         tests: [['probar_pila_min([("push", -2), ("push", 0), ("push", -3), ("min",), ("pop",), ("top",), ("min",)])', '[-3, -3, 0, -2]'], ['probar_pila_min([("push", 5), ("push", 5), ("pop",), ("min",)])', '[5, 5]']],
-        hints: ['El problema es saber el mínimo tras hacer `pop`.', 'Guarda junto a cada elemento el mínimo de la pila **en ese momento**.'],
+        hints: ['El problema es saber el mínimo tras hacer `pop`.', 'Guarda junto a cada elemento el mínimo del stack **en ese momento**.'],
         why: 'Cada elemento lleva su mínimo: todas las operaciones O(1) y O(n) de espacio.',
       }),
       problem({
@@ -352,8 +352,8 @@ export default [
                   pila.append(i)
               return res`,
         tests: [['dias_hasta_calor([73, 74, 75, 71, 69, 72, 76, 73])', '[1, 1, 4, 2, 1, 1, 0, 0]'], ['dias_hasta_calor([30, 40, 50, 60])', '[1, 1, 1, 0]'], ['dias_hasta_calor([])', '[]'], ['sum(dias_hasta_calor(list(range(100000, 0, -1)) + [100001]))', 'sum(range(1, 100001))']],
-        hints: ['Mirar hacia delante desde cada día es O(n²).', 'Guarda en una pila los índices de los días que aún no han encontrado uno más caluroso.', 'Cuando llega un día más caluroso que la cima, resuelve la cima (`i - j`) y repite.'],
-        why: 'Cada índice entra y sale una vez de la pila: O(n) de tiempo y espacio.',
+        hints: ['Mirar hacia delante desde cada día es O(n²).', 'Guarda en un stack los índices de los días que aún no han encontrado uno más caluroso.', 'Cuando llega un día más caluroso que la cima, resuelve la cima (`i - j`) y repite.'],
+        why: 'Cada índice entra y sale una vez del stack: O(n) de tiempo y espacio.',
       }),
       problem({
         q: 'Escribe `rectangulo_mayor(alturas)`: las alturas forman un histograma de barras de ancho 1. Devuelve el área del rectángulo más grande que cabe dentro.',
@@ -374,14 +374,14 @@ export default [
                   pila.append((inicio, h))
               return mejor`,
         tests: [['rectangulo_mayor([2, 1, 5, 6, 2, 3])', '10'], ['rectangulo_mayor([2, 4])', '4'], ['rectangulo_mayor([])', '0'], ['rectangulo_mayor([1, 1, 1, 1])', '4'], ['rectangulo_mayor(list(range(1, 50001)))', '625025000']],
-        hints: ['Para cada barra, el rectángulo que la usa como altura se extiende hasta la primera barra más baja a cada lado.', 'Usa una pila monótona creciente de (índice de inicio, altura).', 'Cuando llega una barra más baja, saca las más altas: cada una «termina» ahí, y su ancho va desde su inicio hasta la posición actual. La nueva barra hereda el inicio de la última que sacaste.'],
-        why: 'Cada barra entra y sale una vez: O(n). Añadir un 0 al final fuerza a vaciar la pila.',
+        hints: ['Para cada barra, el rectángulo que la usa como altura se extiende hasta la primera barra más baja a cada lado.', 'Usa un monotonic stack creciente de (índice de inicio, altura).', 'Cuando llega una barra más baja, saca las más altas: cada una «termina» ahí, y su ancho va desde su inicio hasta la posición actual. La nueva barra hereda el inicio de la última que sacaste.'],
+        why: 'Cada barra entra y sale una vez: O(n). Añadir un 0 al final fuerza a vaciar el stack.',
       }),
     ]),
 
-    lesson('iv-bsearch', 'Búsqueda binaria', '', [
-      mc('¿Cuántos pasos necesita aproximadamente una búsqueda binaria en mil millones de elementos?', ['30', '1 000', '1 000 000', '500 millones'], '2³⁰ ≈ mil millones: unos 30 pasos.'),
-      mc('¿Qué condición necesitas para «buscar sobre la respuesta» con búsqueda binaria?', ['Que si un valor sirve, todos los mayores (o menores) también sirvan', 'Que la lista esté vacía', 'Que la respuesta sea par', 'Que no haya negativos'], 'Esa monotonía permite descartar la mitad en cada paso.'),
+    lesson('iv-bsearch', 'Binary search', '', [
+      mc('¿Cuántos pasos necesita aproximadamente una binary search en mil millones de elementos?', ['30', '1 000', '1 000 000', '500 millones'], '2³⁰ ≈ mil millones: unos 30 pasos.'),
+      mc('¿Qué condición necesitas para «buscar sobre la respuesta» con binary search?', ['Que si un valor sirve, todos los mayores (o menores) también sirvan', 'Que la lista esté vacía', 'Que la respuesta sea par', 'Que no haya negativos'], 'Esa monotonía permite descartar la mitad en cada paso.'),
       problem({
         q: 'Escribe `buscar_insercion(nums, x)`: `nums` está ordenada. Devuelve el índice de `x` si está, o el índice donde habría que insertarlo para mantener el orden. En O(log n).',
         level: 1,
@@ -426,7 +426,7 @@ export default [
               return False`,
         tests: [['buscar_en_matriz([[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 3)', 'True'], ['buscar_en_matriz([[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 13)', 'False'], ['buscar_en_matriz([], 1)', 'False'], ['buscar_en_matriz([[5]], 5)', 'True']],
         hints: ['Si «aplanas» la matriz, es una sola lista ordenada.', 'El índice plano `k` corresponde a la fila `k // columnas` y la columna `k % columnas`.'],
-        why: 'Búsqueda binaria sobre filas × columnas posiciones virtuales: O(log(f·c)) y O(1) de espacio.',
+        why: 'Binary search sobre filas × columnas posiciones virtuales: O(log(f·c)) y O(1) de espacio.',
       }),
       problem({
         q: 'Escribe `minimo_rotado(nums)`: una lista ordenada sin repetidos fue rotada (p. ej. `[4, 5, 6, 7, 0, 1, 2]`). Devuelve el mínimo en O(log n).',
@@ -449,7 +449,7 @@ export default [
         why: 'Cada paso descarta la mitad: O(log n). Recorrer toda la lista sería O(n).',
       }),
       problem({
-        q: 'Escribe `velocidad_minima(montones, h)`: cada hora comes como mucho `v` plátanos de un solo montón (si quedan menos, terminas ese montón y esperas a la hora siguiente). Devuelve el menor `v` entero que te permite terminar en `h` horas o menos.',
+        q: 'Escribe `velocidad_minima(montones, h)`: cada hora comes como mucho `v` plátanos de un solo heap (si quedan menos, terminas ese heap y esperas a la hora siguiente). Devuelve el menor `v` entero que te permite terminar en `h` horas o menos.',
         level: 3,
         starter: `
           def velocidad_minima(montones, h):
@@ -466,8 +466,8 @@ export default [
                       lo = v + 1
               return lo`,
         tests: [['velocidad_minima([3, 6, 7, 11], 8)', '4'], ['velocidad_minima([30, 11, 23, 4, 20], 5)', '30'], ['velocidad_minima([30, 11, 23, 4, 20], 6)', '23'], ['velocidad_minima([1000000000], 2)', '500000000']],
-        hints: ['Si con velocidad `v` terminas a tiempo, con cualquier velocidad mayor también.', 'Busca con búsqueda binaria la menor `v` en el rango `[1, max(montones)]`.', 'Las horas para un montón `m` a velocidad `v` son `ceil(m / v)` = `(m + v - 1) // v`.'],
-        why: 'O(n · log M), con M el montón más grande. Probar todas las velocidades una a una sería O(n · M).',
+        hints: ['Si con velocidad `v` terminas a tiempo, con cualquier velocidad mayor también.', 'Busca con binary search la menor `v` en el rango `[1, max(montones)]`.', 'Las horas para un heap `m` a velocidad `v` son `ceil(m / v)` = `(m + v - 1) // v`.'],
+        why: 'O(n · log M), con M el heap más grande. Probar todas las velocidades una a una sería O(n · M).',
       }),
       problem({
         q: 'Escribe `mediana_dos(a, b)`: `a` y `b` están ordenadas. Devuelve la mediana de todos sus elementos juntos (como float). El objetivo es O(log(min(len(a), len(b)))) sin mezclarlas.',
@@ -499,8 +499,8 @@ export default [
                   else:
                       lo = i + 1`,
         tests: [['mediana_dos([1, 3], [2])', '2.0'], ['mediana_dos([1, 2], [3, 4])', '2.5'], ['mediana_dos([], [1])', '1.0'], ['mediana_dos([0, 0], [0, 0])', '0.0'], ['mediana_dos(list(range(0, 2000000, 2)), list(range(1, 2000000, 2)))', '999999.5']],
-        hints: ['Mezclar las dos listas es O(m + n). Para O(log) hay que **partir** cada lista en una mitad izquierda y otra derecha.', 'Elige cuántos elementos `i` tomas de `a` para la mitad izquierda; de `b` tomas `j = (m + n + 1) // 2 - i`. Busca `i` con búsqueda binaria sobre la lista más corta.', 'La partición es correcta cuando `a[i-1] <= b[j]` y `b[j-1] <= a[i]` (usa ±infinito en los bordes). Entonces la mediana sale de los extremos de la partición.'],
-        why: 'Búsqueda binaria sobre la lista más corta: O(log(min(m, n))). Es considerado uno de los problemas más difíciles de las entrevistas clásicas.',
+        hints: ['Mezclar las dos listas es O(m + n). Para O(log) hay que **partir** cada lista en una mitad izquierda y otra derecha.', 'Elige cuántos elementos `i` tomas de `a` para la mitad izquierda; de `b` tomas `j = (m + n + 1) // 2 - i`. Busca `i` con binary search sobre la lista más corta.', 'La partición es correcta cuando `a[i-1] <= b[j]` y `b[j-1] <= a[i]` (usa ±infinito en los bordes). Entonces la mediana sale de los extremos de la partición.'],
+        why: 'Binary search sobre la lista más corta: O(log(min(m, n))). Es considerado uno de los problemas más difíciles de las entrevistas clásicas.',
       }),
     ]),
   ]),

@@ -1,4 +1,4 @@
-// Prueba de humo en un navegador real (Playwright). Requiere `npm run build` y un servidor:
+// Smoke test en un navegador real (Playwright). Requiere `npm run build` y un servidor:
 //   npx vite preview --port 4173 &  node scripts/smoke.mjs
 import { createRequire } from 'node:module'
 import { mkdirSync } from 'node:fs'
@@ -80,13 +80,13 @@ await page.click('text=Ejecutar')
 await page.waitForSelector('.test.bad', { timeout: 30_000 })
 check(await page.locator('.test.bad').count() > 0, 'código incorrecto muestra tests fallidos')
 
-// ── Bucle infinito: el worker se corta por tiempo ──
+// ── Loop infinito: el worker se corta por timeout ──
 await go('s/kata/primo')
 await page.waitForSelector('.editor-ta')
 await page.fill('.editor-ta', 'def es_primo(n):\n    while True:\n        pass\n')
 await page.click('text=Ejecutar')
 await page.waitForSelector('.code.out.bad', { timeout: 30_000 })
-check((await stat('.code.out.bad')).includes('Tiempo agotado'), 'un bucle infinito se interrumpe con mensaje claro')
+check((await stat('.code.out.bad')).includes('Timeout'), 'un loop infinito se interrumpe con mensaje claro')
 
 // ── Simulador de git ──
 await start('s/lesson/git-first')
@@ -174,4 +174,4 @@ for (const h of ['', 'rutas', 'ruta/python', 'entrenar', 'perfil', 'tienda']) {
 }
 await browser.close()
 if (errors.length) { console.error('\n' + errors.join('\n')); process.exit(1) }
-console.log('\nPrueba de humo OK')
+console.log('\nSmoke test OK')

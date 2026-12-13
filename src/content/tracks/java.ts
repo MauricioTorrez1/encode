@@ -104,7 +104,7 @@ export default withTheory(track('java', 'java', [
             sb.append(i).append("-");
         }
         System.out.println(sb);`, '1-2-3-'),
-      mc('¿Por qué usar `StringBuilder` al concatenar dentro de un bucle largo?', ['Evita crear un String nuevo en cada iteración', 'Porque `+` no funciona con strings', 'Porque es seguro entre hilos', 'Porque ordena el texto'], 'Cada `+` copia todo lo acumulado: O(n²) en total. `StringBuilder` modifica un único búfer.'),
+      mc('¿Por qué usar `StringBuilder` al concatenar dentro de un loop largo?', ['Evita crear un String nuevo en cada iteración', 'Porque `+` no funciona con strings', 'Porque es seguro entre threads', 'Porque ordena el texto'], 'Cada `+` copia todo lo acumulado: O(n²) en total. `StringBuilder` modifica un único buffer.'),
       code('Completa el programa para que imprima la palabra al revés usando `StringBuilder`.', `
         public class Main {
             public static void main(String[] args) {
@@ -310,7 +310,7 @@ export default withTheory(track('java', 'java', [
         }
         Volador v = new Dron();
         System.out.println(v.volar());`, ['implements'], undefined, 'zum'),
-      mc('¿Por qué declarar `List<String> nombres = new ArrayList<>()` y no `ArrayList<String> nombres`?', ['El código depende del contrato y se puede cambiar la implementación', 'Porque `ArrayList` está obsoleta', 'Porque `List` es más rápida', 'Porque `ArrayList` no admite genéricos'], 'Es el principio de programar contra interfaces.'),
+      mc('¿Por qué declarar `List<String> nombres = new ArrayList<>()` y no `ArrayList<String> nombres`?', ['El código depende del contrato y se puede cambiar la implementación', 'Porque `ArrayList` está obsoleta', 'Porque `List` es más rápida', 'Porque `ArrayList` no admite generics'], 'Es el principio de programar contra interfaces.'),
       predict(`
         interface Operacion {
             int aplicar(int a, int b);
@@ -356,7 +356,7 @@ export default withTheory(track('java', 'java', [
     ]),
   ]),
 
-  unit('jv3', 'Biblioteca estándar', 'intermedio', 'Colecciones, genéricos, excepciones y Optional: las herramientas de cada día.', [
+  unit('jv3', 'Librería estándar', 'intermedio', 'Colecciones, generics, excepciones y Optional: las herramientas de cada día.', [
     lesson('j-coll', 'Colecciones', '', [
       predict(`
         List<String> langs = new ArrayList<>();
@@ -389,7 +389,7 @@ export default withTheory(track('java', 'java', [
         ['Lista con acceso por índice', '`ArrayList`'],
         ['Comprobar pertenencia sin duplicados', '`HashSet`'],
         ['Diccionario ordenado por clave', '`TreeMap`'],
-        ['Pila o cola eficiente', '`ArrayDeque`'],
+        ['Stack o queue eficiente', '`ArrayDeque`'],
       ]),
       predict(`
         Deque<Integer> pila = new ArrayDeque<>();
@@ -399,7 +399,7 @@ export default withTheory(track('java', 'java', [
         System.out.println(pila.pop() + " " + pila.peek());`, '3 2', '`push`/`pop` trabajan por la cabeza: último en entrar, primero en salir.'),
     ]),
 
-    lesson('j-gen', 'Genéricos', '', [
+    lesson('j-gen', 'Generics', '', [
       predict(`
         class Caja<T> {
             private final T valor;
@@ -408,11 +408,11 @@ export default withTheory(track('java', 'java', [
         }
         Caja<String> c = new Caja<>("hola");
         System.out.println(c.get().length());`, '4'),
-      mc('¿Qué ventaja dan los genéricos frente a usar `Object`?', ['Los errores de tipo se detectan al compilar y no hacen falta casts', 'El programa ocupa menos memoria', 'Permiten usar tipos primitivos directamente', 'Hacen el código más rápido en ejecución'], 'Sin genéricos, un cast incorrecto falla en producción con `ClassCastException`.'),
+      mc('¿Qué ventaja dan los generics frente a usar `Object`?', ['Los errores de tipo se detectan al compilar y no hacen falta casts', 'El programa ocupa menos memoria', 'Permiten usar tipos primitivos directamente', 'Hacen el código más rápido en ejecución'], 'Sin generics, un cast incorrecto falla en producción con `ClassCastException`.'),
       bug(`
         List<int> numeros = new ArrayList<>();
         numeros.add(5);
-        System.out.println(numeros);`, 1, 'Los genéricos no admiten primitivos: debe ser `List<Integer>`.'),
+        System.out.println(numeros);`, 1, 'Los generics no admiten primitivos: debe ser `List<Integer>`.'),
       predict(`
         Integer a = 127, b = 127;
         Integer c = 1000, d = 1000;
@@ -432,7 +432,7 @@ export default withTheory(track('java', 'java', [
                 System.out.println(mayor("go", "rust") + " " + mayor(3, 9));
             }
         }`, ['extends'], 'El límite `extends Comparable<T>` garantiza que existe `compareTo`.', 'rust 9'),
-      tf('En tiempo de ejecución, la JVM distingue entre `List<String>` y `List<Integer>`.', false, 'Por el borrado de tipos (*type erasure*), ambos son simplemente `List`.'),
+      tf('En runtime, la JVM distingue entre `List<String>` y `List<Integer>`.', false, 'Por el borrado de tipos (*type erasure*), ambos son simplemente `List`.'),
     ]),
 
     lesson('j-exc', 'Excepciones', '', [
@@ -478,7 +478,7 @@ export default withTheory(track('java', 'java', [
                 }
             }
         }`, ['throws'], 'Una excepción checked que no se captura debe declararse en la firma con `throws`.', 'no existe a.txt'),
-      mc('¿Qué garantiza `try (var r = abrir()) { ... }`?', ['Que `r.close()` se llama al salir del bloque, haya error o no', 'Que no se lanzará ninguna excepción', 'Que el bloque se ejecuta en otro hilo', 'Que `r` no puede ser null'], 'Es *try-with-resources*: funciona con cualquier `AutoCloseable`.'),
+      mc('¿Qué garantiza `try (var r = abrir()) { ... }`?', ['Que `r.close()` se llama al salir del bloque, haya error o no', 'Que no se lanzará ninguna excepción', 'Que el bloque se ejecuta en otro thread', 'Que `r` no puede ser null'], 'Es *try-with-resources*: funciona con cualquier `AutoCloseable`.'),
       predict(`
         class Main {
             static int probar() {
@@ -523,7 +523,7 @@ export default withTheory(track('java', 'java', [
     ]),
   ]),
 
-  unit('jv4', 'Java funcional y concurrente', 'avanzado', 'Lambdas, streams, hilos y cómo gestiona la memoria la JVM.', [
+  unit('jv4', 'Java funcional y concurrente', 'avanzado', 'Lambdas, streams, threads y cómo gestiona la memoria la JVM.', [
     lesson('j-lambda', 'Lambdas e interfaces funcionales', '', [
       predict(`
         Function<Integer, Integer> doble = x -> x * 2;
@@ -613,22 +613,22 @@ export default withTheory(track('java', 'java', [
         Future<Integer> f = pool.submit(() -> 6 * 7);
         System.out.println(f.get());
         pool.shutdown();`, '42'),
-      mc('Dos hilos ejecutan `contador++` un millón de veces cada uno sin sincronizar. ¿Resultado?', ['Un valor impredecible, normalmente menor que 2 000 000', 'Siempre 2 000 000', 'Siempre 1 000 000', 'Un error de compilación'], '`contador++` son tres pasos (leer, sumar, escribir): los hilos se pisan. Es una condición de carrera.'),
+      mc('Dos threads ejecutan `contador++` un millón de veces cada uno sin sincronizar. ¿Resultado?', ['Un valor impredecible, normalmente menor que 2 000 000', 'Siempre 2 000 000', 'Siempre 1 000 000', 'Un error de compilación'], '`contador++` son tres pasos (leer, sumar, escribir): los threads se pisan. Es una race condition.'),
       predict(`
         AtomicInteger contador = new AtomicInteger();
         Thread a = new Thread(() -> { for (int i = 0; i < 1000; i++) contador.incrementAndGet(); });
         Thread b = new Thread(() -> { for (int i = 0; i < 1000; i++) contador.incrementAndGet(); });
         a.start(); b.start();
         a.join(); b.join();
-        System.out.println(contador.get());`, '2000', '`AtomicInteger` hace el incremento de forma atómica; `join` espera a que acaben los hilos.'),
-      mc('¿Qué es un *deadlock*?', ['Dos o más hilos bloqueados para siempre, esperando cada uno un recurso que tiene el otro', 'Un hilo que consume el 100 % de CPU', 'Un hilo que termina antes de tiempo', 'Una excepción no capturada en un hilo'], 'Se evita adquiriendo los candados siempre en el mismo orden.'),
+        System.out.println(contador.get());`, '2000', '`AtomicInteger` hace el incremento de forma atómica; `join` espera a que acaben los threads.'),
+      mc('¿Qué es un *deadlock*?', ['Dos o más threads bloqueados para siempre, esperando cada uno un recurso que tiene el otro', 'Un thread que consume el 100 % de CPU', 'Un thread que termina antes de tiempo', 'Una excepción no capturada en un thread'], 'Se evita adquiriendo los locks siempre en el mismo orden.'),
       predict(`
         CompletableFuture<String> f = CompletableFuture
             .supplyAsync(() -> "hola")
             .thenApply(String::toUpperCase)
             .thenApply(s -> s + "!");
         System.out.println(f.get());`, 'HOLA!'),
-      mc('¿Para qué están pensados los hilos virtuales de Java 21?', ['Para manejar muchísimas tareas concurrentes de E/S con poco coste', 'Para acelerar cálculos intensivos de CPU', 'Para sustituir al recolector de basura', 'Para ejecutar código en la GPU'], 'Mientras un hilo virtual espera E/S, libera el hilo real del sistema operativo.'),
+      mc('¿Para qué están pensados los virtual threads de Java 21?', ['Para manejar muchísimas tareas concurrentes de E/S con poco coste', 'Para acelerar cálculos intensivos de CPU', 'Para sustituir al garbage collector', 'Para ejecutar código en la GPU'], 'Mientras un virtual thread espera E/S, libera el thread real del sistema operativo.'),
       fill(`
         class Contador {
             private int n = 0;
@@ -639,20 +639,20 @@ export default withTheory(track('java', 'java', [
         Thread a = new Thread(() -> { for (int i = 0; i < 500; i++) c.sumar(); });
         Thread b = new Thread(() -> { for (int i = 0; i < 500; i++) c.sumar(); });
         a.start(); b.start(); a.join(); b.join();
-        System.out.println(c.valor());`, ['synchronized'], 'Solo un hilo a la vez puede ejecutar un método `synchronized` del mismo objeto.', '1000'),
+        System.out.println(c.valor());`, ['synchronized'], 'Solo un thread a la vez puede ejecutar un método `synchronized` del mismo objeto.', '1000'),
     ]),
 
     lesson('j-mem', 'JVM y memoria', '', [
       mc('¿Dónde se almacenan los objetos creados con `new`?', ['En el heap', 'En el stack', 'En el bytecode', 'En el registro de la CPU'], 'En el stack solo queda la referencia (y los primitivos locales).'),
-      mc('¿Qué error produce una recursión sin caso base?', ['`StackOverflowError`', '`OutOfMemoryError`', '`NullPointerException`', '`ClassNotFoundException`'], 'Cada llamada añade un marco a la pila hasta agotarla.'),
+      mc('¿Qué error produce una recursión sin caso base?', ['`StackOverflowError`', '`OutOfMemoryError`', '`NullPointerException`', '`ClassNotFoundException`'], 'Cada llamada añade un marco al stack hasta agotarlo.'),
       match('Empareja cada pieza con su función', [
         ['`javac`', 'Compila el código fuente a bytecode'],
         ['JVM', 'Ejecuta el bytecode'],
         ['JIT', 'Compila a código máquina las partes más ejecutadas'],
         ['GC', 'Libera los objetos inalcanzables'],
       ]),
-      tf('Con recolector de basura es imposible tener fugas de memoria en Java.', false, 'Si una colección de larga vida (p. ej. un `static Map`) conserva referencias, esos objetos nunca se liberan.'),
-      mc('¿Qué opción de la JVM fija el tamaño máximo del heap?', ['`-Xmx`', '`-Xss`', '`-cp`', '`-D`'], '`-Xmx2g` permite hasta 2 GB de heap. `-Xss` ajusta el tamaño de la pila por hilo.'),
+      tf('Con garbage collector es imposible tener fugas de memoria en Java.', false, 'Si una colección de larga vida (p. ej. un `static Map`) conserva referencias, esos objetos nunca se liberan.'),
+      mc('¿Qué opción de la JVM fija el tamaño máximo del heap?', ['`-Xmx`', '`-Xss`', '`-cp`', '`-D`'], '`-Xmx2g` permite hasta 2 GB de heap. `-Xss` ajusta el tamaño del stack por thread.'),
       predict(`
         String a = "hola";
         String b = "hola";
@@ -712,7 +712,7 @@ export default withTheory(track('java', 'java', [
       match('Empareja cada herramienta con su papel', [
         ['Maven / Gradle', 'Build y gestión de dependencias'],
         ['JUnit', 'Framework de tests'],
-        ['Mockito', 'Dobles de prueba (mocks)'],
+        ['Mockito', 'Test doubles (mocks)'],
         ['Spring Boot', 'Framework para servicios y APIs'],
       ]),
       order('Ordena las fases de un build típico', ['Resolver y descargar dependencias', 'Compilar el código fuente', 'Ejecutar los tests', 'Empaquetar el artefacto (.jar)']),

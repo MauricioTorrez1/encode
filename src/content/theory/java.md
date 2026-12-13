@@ -124,7 +124,7 @@ La condición debe ser un `boolean`: en Java `if (1)` no compila.
 
 ---
 
-## Bucles
+## Loops
 
 ```
 for (int i = 1; i <= 3; i++) {       // inicio; condición; paso
@@ -151,7 +151,7 @@ Java Go Rust
 243
 ```
 
-`break` sale del bucle y `continue` salta a la siguiente vuelta.
+`break` sale del loop y `continue` salta a la siguiente vuelta.
 
 ---
 
@@ -263,7 +263,7 @@ Precio: 9.50 €
 
 > Sin `Locale.US`, `%.2f` usa el separador decimal del idioma del sistema (en español, coma: `9,50`).
 
-Para **concatenar en un bucle**, usa `StringBuilder`: modifica un único búfer en lugar de crear un `String` nuevo en cada vuelta.
+Para **concatenar en un loop**, usa `StringBuilder`: modifica un único buffer en lugar de crear un `String` nuevo en cada vuelta.
 
 ```
 StringBuilder sb = new StringBuilder();
@@ -286,7 +286,7 @@ System.out.println(sb.reverse());
 
 - `String` es inmutable: `length`, `charAt`, `substring`, `toUpperCase`, `contains`, `replace`.
 - Compara contenido con `.equals()`, nunca con `==`.
-- `String.format` para formatear; `StringBuilder` para construir en bucles.
+- `String.format` para formatear; `StringBuilder` para construir en loops.
 
 === j-arr ===
 
@@ -572,7 +572,7 @@ Cuadrado: 4.0
 Circulo: 3.14
 ```
 
-El bucle no sabe ni le importa qué figura es cada una: cada objeto sabe calcular su área.
+El loop no sabe ni le importa qué figura es cada una: cada objeto sabe calcular su área.
 
 ---
 
@@ -803,7 +803,7 @@ false
 [1, 2, 3]
 ```
 
-> Los genéricos `<String>` indican el tipo de los elementos: el compilador no te dejará meter un número en una lista de textos.
+> Los generics `<String>` indican el tipo de los elementos: el compilador no te dejará meter un número en una lista de textos.
 
 ---
 
@@ -834,11 +834,11 @@ true
 
 ---
 
-## Inmutables, pilas y colas
+## Inmutables, stacks y queues
 
 `List.of(...)`, `Set.of(...)` y `Map.of(...)` crean colecciones **inmutables**: intentar modificarlas lanza `UnsupportedOperationException`.
 
-`ArrayDeque` sirve como **pila** y como **cola**:
+`ArrayDeque` sirve como **stack** y como **queue**:
 
 ```
 Deque<Integer> pila = new ArrayDeque<>();
@@ -868,14 +868,14 @@ Ana 1
 | Lista ordenada | `ArrayList` |
 | Sin duplicados | `HashSet` / `TreeSet` |
 | Clave → valor | `HashMap` / `TreeMap` |
-| Pila o cola | `ArrayDeque` |
+| Stack o queue | `ArrayDeque` |
 | Siempre el menor | `PriorityQueue` |
 
 === j-gen ===
 
 ## La idea: código que funciona con cualquier tipo
 
-Sin genéricos, una «caja» que guarde cualquier cosa tendría que usar `Object`, y al sacar el valor habría que convertirlo a mano (y equivocarse explotaría en ejecución). Los **genéricos** parametrizan el tipo: escribes el código una vez y el compilador comprueba los tipos en cada uso.
+Sin generics, una «caja» que guarde cualquier cosa tendría que usar `Object`, y al sacar el valor habría que convertirlo a mano (y equivocarse explotaría en ejecución). Los **generics** parametrizan el tipo: escribes el código una vez y el compilador comprueba los tipos en cada uso.
 
 ```
 public class Main {
@@ -925,9 +925,9 @@ rust
 
 ---
 
-## Autoboxing: primitivos y genéricos
+## Autoboxing: primitivos y generics
 
-Los genéricos **no admiten primitivos**: no existe `List<int>`. Se usan sus «envoltorios»: `Integer`, `Double`, `Boolean`… Java convierte automáticamente (*autoboxing*).
+Los generics **no admiten primitivos**: no existe `List<int>`. Se usan sus «envoltorios»: `Integer`, `Double`, `Boolean`… Java convierte automáticamente (*autoboxing*).
 
 !> Cuidado al comparar envoltorios con `==`: Java reutiliza los `Integer` entre −128 y 127, pero fuera de ese rango son objetos distintos.
 
@@ -951,7 +951,7 @@ Usa siempre `.equals()` con objetos.
 
 ## Borrado de tipos
 
-Los genéricos solo existen **al compilar**. En ejecución, `List<String>` y `List<Integer>` son la misma clase `List` (*type erasure*). Por eso no puedes hacer `new T()` ni `x instanceof List<String>`.
+Los generics solo existen **al compilar**. En ejecución, `List<String>` y `List<Integer>` son la misma clase `List` (*type erasure*). Por eso no puedes hacer `new T()` ni `x instanceof List<String>`.
 
 Comodines, para métodos que aceptan familias de tipos:
 
@@ -966,8 +966,8 @@ Comodines, para métodos que aceptan familias de tipos:
 
 - `Clase<T>` y `<T> metodo(...)` para código reutilizable y tipado.
 - `T extends X` limita los tipos aceptados.
-- Sin primitivos en genéricos: `Integer`, `Double`… y compara con `.equals()`.
-- Los genéricos se borran en ejecución.
+- Sin primitivos en generics: `Integer`, `Double`… y compara con `.equals()`.
+- Los generics se borran en ejecución.
 
 === j-exc ===
 
@@ -1307,7 +1307,7 @@ Ana, Luis, Eva
 ## Cuándo no usarlos
 
 - Un stream **se consume una vez**: no puedes recorrerlo dos veces.
-- Para lógica con muchos `if`, estados o `break`, un bucle `for` normal suele ser más claro.
+- Para lógica con muchos `if`, estados o `break`, un loop `for` normal suele ser más claro.
 - `parallelStream()` reparte el trabajo en varios núcleos, pero solo compensa con muchos datos y operaciones costosas.
 
 ---
@@ -1322,9 +1322,9 @@ Ana, Luis, Eva
 
 ## La idea: varias tareas a la vez
 
-Un servidor Java atiende miles de peticiones simultáneas. Para eso usa **hilos** (*threads*): flujos de ejecución que avanzan a la vez y **comparten memoria**. Compartir memoria es potente pero peligroso.
+Un servidor Java atiende miles de requests simultáneas. Para eso usa **threads** (*hilos*): flujos de ejecución que avanzan a la vez y **comparten memoria**. Compartir memoria es potente pero peligroso.
 
-En lugar de crear hilos a mano, se usa un **pool de hilos** (`ExecutorService`): un grupo de hilos reutilizables al que entregas tareas.
+En lugar de crear threads a mano, se usa un **thread pool** (`ExecutorService`): un grupo de threads reutilizables al que entregas tareas.
 
 ```
 ExecutorService pool = Executors.newFixedThreadPool(4);
@@ -1339,11 +1339,11 @@ pool.shutdown();
 
 ---
 
-## Condiciones de carrera
+## Race conditions
 
-`contador++` parece una operación, pero son tres: **leer**, **sumar** y **escribir**. Dos hilos pueden leer el mismo valor a la vez y perder incrementos. Soluciones:
+`contador++` parece una operación, pero son tres: **leer**, **sumar** y **escribir**. Dos threads pueden leer el mismo valor a la vez y perder incrementos. Soluciones:
 
-- `synchronized`: solo un hilo a la vez ejecuta ese método o bloque.
+- `synchronized`: solo un thread a la vez ejecuta ese método o bloque.
 - Clases **atómicas**: `AtomicInteger`, `AtomicLong`.
 - Colecciones concurrentes: `ConcurrentHashMap`.
 
@@ -1387,9 +1387,9 @@ PEDIDO 42 listo
 
 ---
 
-## Hilos virtuales y deadlocks
+## Virtual threads y deadlocks
 
-**Hilos virtuales** (Java 21): hilos ultraligeros gestionados por la JVM. Puedes crear **millones**; cuando uno espera (red, base de datos), libera el hilo real del sistema. Ideales para servidores con mucha E/S.
+**Virtual threads** (Java 21): threads ultraligeros gestionados por la JVM. Puedes crear **millones**; cuando uno espera (red, base de datos), libera el thread real del sistema. Ideales para servidores con mucha E/S.
 
 ```
 try (var exec = Executors.newVirtualThreadPerTaskExecutor()) {
@@ -1408,16 +1408,16 @@ try (var exec = Executors.newVirtualThreadPerTaskExecutor()) {
 14
 ```
 
-!> **Deadlock**: el hilo A tiene el candado 1 y espera el 2; el B tiene el 2 y espera el 1. Ninguno avanza nunca. Se evita tomando los candados siempre en el **mismo orden**.
+!> **Deadlock**: el thread A tiene el lock 1 y espera el 2; el B tiene el 2 y espera el 1. Ninguno avanza nunca. Se evita tomando los locks siempre en el **mismo orden**.
 
 ---
 
 ## Resumen
 
-- Usa pools (`ExecutorService`), no hilos sueltos.
+- Usa pools (`ExecutorService`), no threads sueltos.
 - Datos compartidos: `synchronized`, atómicos o colecciones concurrentes.
 - `CompletableFuture` para encadenar trabajo asíncrono.
-- Hilos virtuales para mucha E/S; evita deadlocks con un orden fijo de candados.
+- Virtual threads para mucha E/S; evita deadlocks con un orden fijo de locks.
 
 === j-mem ===
 
@@ -1435,7 +1435,7 @@ Por eso Java es portable («escribe una vez, ejecuta en cualquier sitio») y por
 
 ## Stack y heap en Java
 
-- **Stack** (uno por hilo): las llamadas a métodos, las variables locales primitivas y las **referencias**.
+- **Stack** (uno por thread): las llamadas a métodos, las variables locales primitivas y las **referencias**.
 - **Heap** (compartido): **todos los objetos** creados con `new`.
 
 ```text
@@ -1452,7 +1452,7 @@ Por eso Java es portable («escribe una vez, ejecuta en cualquier sitio») y por
 
 ---
 
-## El recolector de basura
+## El garbage collector
 
 El **garbage collector** (GC) libera automáticamente los objetos a los que **ya no llega ninguna referencia**. No tienes que liberar memoria a mano, pero sí entender cómo funciona:
 
@@ -1470,14 +1470,14 @@ true
 true
 ```
 
-!> El GC **no evita las fugas**: si una colección estática o una caché sin límite guarda referencias para siempre, esos objetos nunca se liberan y el heap acaba lleno.
+!> El GC **no evita las fugas**: si una colección estática o una cache sin límite guarda referencias para siempre, esos objetos nunca se liberan y el heap acaba lleno.
 
 ---
 
 ## Herramientas y ajustes
 
-- `-Xmx2g`: tamaño máximo del heap. `-Xss`: tamaño de la pila por hilo.
-- `jcmd`, `jstack` (volcado de hilos para ver bloqueos), `jmap` (volcado del heap).
+- `-Xmx2g`: tamaño máximo del heap. `-Xss`: tamaño del stack por thread.
+- `jcmd`, `jstack` (thread dump para ver bloqueos), `jmap` (heap dump).
 - **VisualVM** y **Java Flight Recorder** para perfilar en producción.
 
 ```bash
@@ -1592,7 +1592,7 @@ System.out.println(mapa);
 {a=1}
 ```
 
-Otras novedades: **records** (lección anterior), **hilos virtuales** (concurrencia) y colecciones secuenciadas (`getFirst()`, `getLast()`).
+Otras novedades: **records** (lección anterior), **virtual threads** (concurrencia) y colecciones secuenciadas (`getFirst()`, `getLast()`).
 
 ---
 
@@ -1600,7 +1600,7 @@ Otras novedades: **records** (lección anterior), **hilos virtuales** (concurren
 
 - `instanceof` con variable y `switch` con patrones y `when`.
 - `sealed` + records = modelar datos con casos cerrados y `switch` exhaustivo.
-- Bloques de texto `"""`, `var`, hilos virtuales.
+- Bloques de texto `"""`, `var`, virtual threads.
 
 === j-build ===
 

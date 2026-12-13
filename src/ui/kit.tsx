@@ -166,7 +166,7 @@ export function Md({ text, lang }: { text: string; lang?: Lang }) {
       i++
       while (i < lines.length && !lines[i].startsWith('```')) buf.push(lines[i++])
       i++
-      if (info === 'out') blocks.push(<div key={k++} className="md-out"><span className="md-out-l">Salida</span><pre>{buf.join('\n')}</pre></div>)
+      if (info === 'out') blocks.push(<div key={k++} className="md-out"><span className="md-out-l">Output</span><pre>{buf.join('\n')}</pre></div>)
       else if (info === 'prose') blocks.push(<pre key={k++} className="code prose">{buf.join('\n')}</pre>)
       else blocks.push(<CodeBlock key={k++} code={buf.join('\n')} lang={(info || lang) as Lang | undefined} />)
     } else if (/^#+ /.test(line)) {

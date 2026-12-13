@@ -2,7 +2,7 @@
 
 ## La idea: antes de construir, entender
 
-**Diseñar un sistema** es decidir qué piezas (servidores, bases de datos, cachés, colas…) necesitas y cómo se conectan para cumplir unos objetivos. Igual que un arquitecto no dibuja un edificio sin saber si es una casa o un hospital, tú no diseñas sin conocer los **requisitos**.
+**Diseñar un sistema** es decidir qué piezas (servidores, bases de datos, caches, queues…) necesitas y cómo se conectan para cumplir unos objetivos. Igual que un arquitecto no dibuja un edificio sin saber si es una casa o un hospital, tú no diseñas sin conocer los **requisitos**.
 
 - **Funcionales**: qué hace el sistema. «El usuario puede subir fotos», «puede seguir a otros».
 - **No funcionales**: cómo de bien lo hace. «Responde en menos de 200 ms», «disponible el 99,9 % del tiempo», «soporta 10 millones de usuarios».
@@ -18,7 +18,7 @@ No necesitas números exactos, sino el **orden de magnitud** («¿miles o millon
 | Dato | Valor |
 |---|---|
 | Segundos en un día | ≈ 86 400 (≈ 10⁵) |
-| 1 millón de peticiones al día | ≈ 12 por segundo |
+| 1 millón de requests al día | ≈ 12 por segundo |
 | Pico de tráfico | ≈ 2–5 veces la media |
 
 ```python
@@ -47,7 +47,7 @@ print(gb_dia, "GB/día ≈", round(gb_dia * 365 / 1000, 2), "TB/año")
 | Ida y vuelta dentro del mismo centro de datos | 0,5 ms |
 | Ida y vuelta entre continentes | 150 ms |
 
-Consecuencias: la memoria es muchísimo más rápida que el disco (por eso existen las cachés), y la red entre continentes es lenta (por eso existen las CDN).
+Consecuencias: la memoria es muchísimo más rápida que el disco (por eso existen las caches), y la red entre continentes es lenta (por eso existen las CDN).
 
 ---
 
@@ -85,9 +85,9 @@ Tu app empieza en un solo servidor. Crece, y ese servidor se satura. Dos caminos
 
 ---
 
-## El balanceador de carga
+## El load balancer de carga
 
-Con varios servidores, alguien tiene que **repartir** las peticiones: el **balanceador de carga**.
+Con varios servidores, alguien tiene que **repartir** los requests: el **load balancer de carga**.
 
 ```text
                 ┌──► servidor 1
@@ -118,7 +118,7 @@ Además hace **health checks**: si un servidor no responde, deja de enviarle tr�
 
 ## La clave: servidores sin estado
 
-Si el servidor 1 guarda en su memoria que «Ana inició sesión», y la siguiente petición de Ana va al servidor 2, Ana aparece desconectada.
+Si el servidor 1 guarda en su memoria que «Ana inició sesión», y la siguiente request de Ana va al servidor 2, Ana aparece desconectada.
 
 La solución es que los servidores sean **sin estado** (*stateless*): no guardan nada importante en su memoria. El estado vive **fuera**:
 
@@ -126,22 +126,22 @@ La solución es que los servidores sean **sin estado** (*stateless*): no guardan
 - Archivos subidos → en almacenamiento de objetos (S3).
 - Datos → en la base de datos.
 
-Así **cualquier** servidor puede atender **cualquier** petición, y puedes añadir o quitar servidores en función de la carga (**autoescalado**).
+Así **cualquier** servidor puede atender **cualquier** request, y puedes añadir o quitar servidores en función de la carga (**autoescalado**).
 
 ---
 
 ## Antes de escalar: mide
 
-!> Muchos problemas de rendimiento no se arreglan con más servidores: una consulta sin índice seguirá siendo lenta en 10 servidores. Primero mide dónde está el cuello de botella.
+!> Muchos problemas de performance no se arreglan con más servidores: una query sin índice seguirá siendo lenta en 10 servidores. Primero mide dónde está el cuello de botella.
 
-Otras palancas antes o junto al escalado horizontal: **caché**, **CDN** para archivos estáticos, **colas** para el trabajo pesado y **réplicas de lectura** de la base de datos.
+Otras palancas antes o junto al escalado horizontal: **cache**, **CDN** para archivos estáticos, **queues** para el trabajo pesado y **réplicas de lectura** de la base de datos.
 
 ---
 
 ## Resumen
 
-- **Vertical**: máquina más grande (límite y punto único de fallo). **Horizontal**: más máquinas.
-- El **balanceador** reparte y detecta servidores caídos.
+- **Vertical**: máquina más grande (límite y single point of failure). **Horizontal**: más máquinas.
+- El **load balancer** reparte y detecta servidores caídos.
 - Servidores **sin estado**: el estado vive en BD, Redis o almacenamiento externo.
 - Mide antes de escalar.
 
@@ -149,11 +149,11 @@ Otras palancas antes o junto al escalado horizontal: **caché**, **CDN** para ar
 
 ## La idea: tener a mano lo que más usas
 
-Una **caché** guarda una copia de datos que son **caros de obtener** (una consulta lenta, un cálculo, una llamada a otra API) en un sitio **rápido** (normalmente la memoria). La próxima vez, en lugar de repetir el trabajo, lees la copia.
+Una **cache** guarda una copia de datos que son **caros de obtener** (una query lenta, un cálculo, una llamada a otra API) en un sitio **rápido** (normalmente la memoria). La próxima vez, en lugar de repetir el trabajo, lees la copia.
 
 > Como tener en la mesa los libros que más consultas, en lugar de ir a la biblioteca cada vez.
 
-Se pone caché en muchos niveles: el navegador, la **CDN**, la aplicación (**Redis**, **Memcached**) y la propia base de datos.
+Se pone cache en muchos niveles: el navegador, la **CDN**, la aplicación (**Redis**, **Memcached**) y la propia base de datos.
 
 ---
 
@@ -192,7 +192,7 @@ consultas a la BD: 3 de 6 peticiones
 
 ## ¿Qué se expulsa cuando se llena?
 
-La memoria es limitada. Cuando la caché se llena, hay que expulsar algo:
+La memoria es limitada. Cuando la cache se llena, hay que expulsar algo:
 
 - **LRU** (*Least Recently Used*): el que lleva más tiempo sin usarse. La más común.
 - **LFU** (*Least Frequently Used*): el que menos veces se ha usado.
@@ -215,13 +215,13 @@ print(cuadrado.cache_info().hits, cuadrado.cache_info().misses)
 
 ---
 
-## Los problemas de la caché
+## Los problemas de la cache
 
-> «Solo hay dos cosas difíciles en informática: invalidar la caché y ponerle nombre a las cosas.»
+> «Solo hay dos cosas difíciles en informática: invalidar la cache y ponerle nombre a las cosas.»
 
-- **Datos obsoletos**: si el dato cambia en la BD, la caché puede seguir dando el viejo. Soluciones: TTL corto, o **borrar la entrada** al actualizar el dato.
-- **Estampida** (*cache stampede*): una clave muy popular caduca y miles de peticiones van a la vez a la BD. Solución: que solo una regenere el dato y las demás esperen, o renovar antes de que caduque.
-- **Tasa de aciertos** (*hit ratio*): si casi todo es MISS, la caché solo añade complejidad.
+- **Datos obsoletos**: si el dato cambia en la BD, la cache puede seguir dando el viejo. Soluciones: TTL corto, o **borrar la entrada** al actualizar el dato.
+- **Estampida** (*cache stampede*): una clave muy popular caduca y miles de requests van a la vez a la BD. Solución: que solo una regenere el dato y las demás esperen, o renovar antes de que caduque.
+- **Tasa de aciertos** (*hit ratio*): si casi todo es MISS, la cache solo añade complejidad.
 
 !> No caches datos donde un valor antiguo sea inaceptable (el saldo antes de un pago) sin pensar muy bien la invalidación.
 
@@ -229,12 +229,12 @@ print(cuadrado.cache_info().hits, cuadrado.cache_info().misses)
 
 ## Resumen
 
-- Caché = copia rápida de datos caros.
-- **Cache-aside**: mirar en caché, si falla ir a la BD y guardar.
+- Cache = copia rápida de datos caros.
+- **Cache-aside**: mirar en cache, si falla ir a la BD y guardar.
 - Expulsión: LRU, LFU, TTL.
 - Riesgos: datos obsoletos y estampidas.
 
-?> en casi cualquier entrevista de diseño la caché aparece. Justifícala con la proporción lecturas/escrituras y di qué estrategia de invalidación usarías.
+?> en casi cualquier entrevista de diseño la cache aparece. Justifícala con la proporción lecturas/escrituras y di qué estrategia de invalidación usarías.
 
 === sd-db ===
 
@@ -245,7 +245,7 @@ No todas las bases de datos son iguales: cada tipo está optimizado para un uso.
 | Tipo | Ejemplos | Ideal para |
 |---|---|---|
 | Relacional (SQL) | PostgreSQL, MySQL | Datos relacionados, transacciones. **La opción por defecto** |
-| Clave-valor | Redis, DynamoDB | Acceso rapidísimo por clave, caché, sesiones |
+| Key-value | Redis, DynamoDB | Acceso rapidísimo por clave, cache, sesiones |
 | Documentos | MongoDB | Datos con estructura flexible |
 | Columnar | Cassandra | Escrituras masivas y distribuidas |
 | Búsqueda | Elasticsearch | Búsqueda de texto completo |
@@ -259,9 +259,9 @@ No todas las bases de datos son iguales: cada tipo está optimizado para un uso.
 
 La base de datos suele ser el primer cuello de botella. Las soluciones, de la más simple a la más compleja:
 
-1. **Índices y consultas bien hechas**. A menudo basta con eso.
-2. **Caché** delante de la BD.
-3. **Réplicas de lectura**: un servidor **líder** recibe las escrituras y las copia a varios **seguidores**, que atienden las lecturas.
+1. **Índices y queries bien hechas**. A menudo basta con eso.
+2. **Cache** delante de la BD.
+3. **Réplicas de lectura**: un servidor **líder** recibe las escrituras y las copia a varios **followers**, que atienden las lecturas.
 4. **Particionado** (*sharding*): repartir los datos entre varias bases de datos.
 
 ```text
@@ -277,7 +277,7 @@ app ─────────────────► líder
 
 ## Sharding: repartir los datos
 
-Cuando los datos no caben en una máquina o las escrituras la saturan, se reparten por una **clave de partición**:
+Cuando los datos no caben en una máquina o las escrituras la saturan, se reparten por una **partition key**:
 
 ```python
 import hashlib
@@ -304,15 +304,15 @@ Un **hash** de la clave reparte de forma uniforme. Elegir mal la clave crea **pu
 
 Con `hash % N`, si pasas de 4 a 5 servidores casi **todas** las claves cambian de sitio. El **hashing consistente** coloca servidores y claves en un anillo: al añadir un servidor, solo se mueve una pequeña fracción de las claves.
 
-Otras dificultades del sharding: las consultas que cruzan shards (JOINs) y las transacciones entre shards son mucho más complicadas. Por eso es el **último** recurso.
+Otras dificultades del sharding: las queries que cruzan shards (JOINs) y las transacciones entre shards son mucho más complicadas. Por eso es el **último** recurso.
 
 ---
 
 ## Resumen
 
 - Relacional por defecto; otros tipos para casos concretos.
-- Escalar: índices → caché → réplicas de lectura → sharding.
-- Réplicas: retraso de replicación. Sharding: buena clave de partición y hashing consistente.
+- Escalar: índices → cache → réplicas de lectura → sharding.
+- Réplicas: retraso de replicación. Sharding: buena partition key y hashing consistente.
 
 === sd-cap ===
 
@@ -392,7 +392,7 @@ Por eso los clústeres de consenso tienen un número **impar** de nodos.
 
 Cuando te registras en una web, el sistema tiene que: crear tu cuenta, enviar un email de bienvenida, generar tu avatar, avisar al equipo de ventas… Si hiciera todo **antes** de responderte, tardarías varios segundos.
 
-Con una **cola de mensajes**, el servidor crea la cuenta, **deja recados** en una cola («enviar email a Ana») y te responde al instante. Otros procesos (**workers**) recogen los recados y los hacen a su ritmo.
+Con una **message queue**, el servidor crea la cuenta, **deja recados** en una queue («enviar email a Ana») y te responde al instante. Otros procesos (**workers**) recogen los recados y los hacen a su ritmo.
 
 ```text
 API ──► [ cola: email, avatar, ventas ] ──► workers
@@ -403,9 +403,9 @@ API ──► [ cola: email, avatar, ventas ] ──► workers
 ## Qué ganas
 
 - **Respuestas rápidas**: el usuario no espera al trabajo pesado.
-- **Absorber picos**: si llegan 10 000 pedidos de golpe, la cola los guarda y los workers los procesan poco a poco.
+- **Absorber picos**: si llegan 10 000 pedidos de golpe, la queue los guarda y los workers los procesan poco a poco.
 - **Desacoplar**: quien produce no necesita saber quién consume ni que esté disponible en ese momento.
-- **Reintentos**: si un worker falla, el mensaje vuelve a la cola.
+- **Retries**: si un worker falla, el mensaje vuelve a la queue.
 
 ```python
 from collections import deque
@@ -429,7 +429,7 @@ worker procesa p3
 
 ## Entregas duplicadas e idempotencia
 
-La mayoría de colas garantizan entrega **al menos una vez**: si un worker procesa el mensaje pero se cae antes de confirmarlo, la cola lo vuelve a entregar. Así que un mensaje **puede llegar dos veces**.
+La mayoría de queues garantizan entrega **al menos una vez**: si un worker procesa el mensaje pero se cae antes de confirmarlo, la queue lo vuelve a entregar. Así que un mensaje **puede llegar dos veces**.
 
 Por eso los consumidores deben ser **idempotentes**: procesar dos veces el mismo mensaje debe dar el mismo resultado que una.
 
@@ -456,9 +456,9 @@ Los mensajes que fallan una y otra vez se apartan a una **dead-letter queue** pa
 
 ---
 
-## Colas, pub/sub y Kafka
+## Queues, pub/sub y Kafka
 
-- **Cola de tareas** (RabbitMQ, SQS): cada mensaje lo procesa **un** worker.
+- **Task queue** (RabbitMQ, SQS): cada mensaje lo procesa **un** worker.
 - **Pub/Sub**: un evento («pedido pagado») lo reciben **todos** los suscriptores (email, stock, puntos).
 - **Kafka**: un **registro de eventos** persistente y particionado. Cada consumidor lleva su posición (*offset*) y puede releer el historial. El orden se garantiza **dentro de una partición**, así que los eventos de un mismo usuario se envían a la misma.
 
@@ -468,10 +468,10 @@ Patrones avanzados: **outbox** (guardar el evento en la misma transacción que e
 
 ## Resumen
 
-- Las colas desacoplan, absorben picos y aceleran las respuestas.
+- Las queues desacoplan, absorben picos y aceleran las respuestas.
 - Entrega «al menos una vez» → consumidores **idempotentes**.
 - Dead-letter queue para los mensajes que fallan.
-- Cola (un consumidor) vs. pub/sub (todos) vs. Kafka (registro persistente).
+- Queue (un consumidor) vs. pub/sub (todos) vs. Kafka (registro persistente).
 
 === sd-api ===
 
@@ -494,7 +494,7 @@ Tres estilos principales:
 Nunca devuelvas «todos los pedidos»: pueden ser millones. Hay dos formas de paginar:
 
 - **Offset**: `?page=500&limit=20`. Simple, pero la base de datos tiene que recorrer y descartar 10 000 filas para llegar ahí, y si alguien inserta un registro, se ven duplicados.
-- **Cursor**: `?after=pedido_9871&limit=20`. La consulta es `WHERE id > 9871 LIMIT 20`, que usa el índice y es igual de rápida en la página 1 que en la 10 000.
+- **Cursor**: `?after=pedido_9871&limit=20`. La query es `WHERE id > 9871 LIMIT 20`, que usa el índice y es igual de rápida en la página 1 que en la 10 000.
 
 ```python
 pedidos = list(range(1, 101))
@@ -525,8 +525,8 @@ print(items, cursor)
 **Protecciones** de una API pública:
 
 - **Autenticación** y permisos por recurso.
-- **Limitación de peticiones** (*rate limiting*): responde `429 Too Many Requests` con `Retry-After`.
-- **Idempotencia** en los POST sensibles con una cabecera `Idempotency-Key`: si el cliente reintenta un pago, no se cobra dos veces.
+- **Rate limiting** (*limitación de peticiones*): responde `429 Too Many Requests` con `Retry-After`.
+- **Idempotencia** en los POST sensibles con un header `Idempotency-Key`: si el cliente reintenta un pago, no se cobra dos veces.
 
 ---
 
@@ -535,7 +535,7 @@ print(items, cursor)
 Quien llama a otra API debe protegerse de sus fallos:
 
 - **Timeouts** en todas las llamadas.
-- **Reintentos con backoff exponencial y jitter** (esperas de 1 s, 2 s, 4 s… con algo de azar).
+- **Retries con backoff exponencial y jitter** (esperas de 1 s, 2 s, 4 s… con algo de azar).
 - **Circuit breaker**: tras varios fallos seguidos, deja de llamar un rato y falla rápido, en lugar de saturar al servicio caído.
 
 ```python
@@ -565,9 +565,9 @@ print([round(espera(i), 2) for i in range(5)])
 
 ## La idea: una casa o un barrio
 
-Un **monolito** es una sola aplicación que contiene todo: usuarios, pedidos, pagos, notificaciones. Se despliega de una vez.
+Un **monolito** es una sola aplicación que contiene todo: usuarios, pedidos, pagos, notificaciones. Se deploya de una vez.
 
-Los **microservicios** dividen el sistema en **servicios pequeños e independientes**, cada uno con su propia base de datos, que se comunican por la red y se despliegan por separado.
+Los **microservicios** dividen el sistema en **servicios pequeños e independientes**, cada uno con su propia base de datos, que se comunican por la red y se deployan por separado.
 
 > Un monolito es como una casa grande: todo a mano, pero reformar la cocina afecta a toda la casa. Los microservicios son un barrio: cada casa es independiente, pero ir de una a otra requiere salir a la calle.
 
@@ -578,23 +578,23 @@ Los **microservicios** dividen el sistema en **servicios pequeños e independien
 | | Monolito | Microservicios |
 |---|---|---|
 | Empezar | Rápido y simple | Lento: mucha infraestructura |
-| Despliegue | Uno, todo junto | Muchos, independientes |
+| Deploy | Uno, todo junto | Muchos, independientes |
 | Escalado | Todo junto | Cada servicio por separado |
 | Fallos | Una llamada es una función | Una llamada puede fallar por red |
 | Datos | Transacciones simples | Consistencia eventual, sagas |
 | Equipos | Pocos | Muchos, autónomos |
-| Depurar | Fácil | Necesita trazas distribuidas |
+| Debuggear | Fácil | Necesita distributed tracing |
 
 ---
 
 ## Cuándo tiene sentido dividir
 
-Los microservicios resuelven **problemas de organización** más que técnicos: permiten que 20 equipos trabajen y desplieguen sin pisarse. Su coste es enorme: red, fallos parciales, observabilidad, despliegues, consistencia de datos.
+Los microservicios resuelven **problemas de organización** más que técnicos: permiten que 20 equipos trabajen y deployen sin pisarse. Su coste es enorme: red, fallos parciales, observabilidad, deploys, consistencia de datos.
 
 Recomendación habitual:
 
-1. Empieza con un **monolito modular**: un solo despliegue, pero con módulos bien separados (pedidos no toca la base de datos de usuarios directamente).
-2. Extrae un servicio cuando haya una **razón concreta**: un módulo con necesidades de escala muy distintas, o un equipo que necesita desplegar a su ritmo.
+1. Empieza con un **monolito modular**: un solo deploy, pero con módulos bien separados (pedidos no toca la base de datos de usuarios directamente).
+2. Extrae un servicio cuando haya una **razón concreta**: un módulo con necesidades de escala muy distintas, o un equipo que necesita deployar a su ritmo.
 3. Corta por **dominios de negocio** (pagos, catálogo, envíos), no por capas técnicas.
 
 !> El peor resultado es un **monolito distribuido**: microservicios tan acoplados que hay que desplegarlos todos juntos. Tienes lo malo de ambos mundos.
@@ -604,7 +604,7 @@ Recomendación habitual:
 ## Comunicación entre servicios
 
 - **Síncrona** (HTTP/gRPC): «te pregunto y espero». Simple, pero si el otro cae, tú también fallas.
-- **Asíncrona** (eventos y colas): «publico que pasó algo y sigo». Más resistente, pero más difícil de seguir.
+- **Asíncrona** (eventos y queues): «publico que pasó algo y sigo». Más resistente, pero más difícil de seguir.
 
 Cada servicio debe tener **su propia base de datos**: compartir una base de datos entre servicios vuelve a acoplarlos.
 
@@ -622,7 +622,7 @@ Cada servicio debe tener **su propia base de datos**: compartir una base de dato
 
 ## La idea: todo falla, siempre
 
-Discos que se rompen, redes que se cortan, despliegues con bugs, centros de datos sin luz. En un sistema grande, **algo está fallando en todo momento**. La fiabilidad no consiste en evitar los fallos, sino en **diseñar para sobrevivir a ellos**.
+Discos que se rompen, redes que se cortan, deploys con bugs, centros de datos sin luz. En un sistema grande, **algo está fallando en todo momento**. La fiabilidad no consiste en evitar los fallos, sino en **diseñar para sobrevivir a ellos**.
 
 > Werner Vogels (CTO de Amazon): «Todo falla, todo el tiempo».
 
@@ -630,9 +630,9 @@ Discos que se rompen, redes que se cortan, despliegues con bugs, centros de dato
 
 ## Técnicas para sobrevivir
 
-- **Redundancia**: al menos dos de todo lo importante, en zonas distintas. Ningún **punto único de fallo** (SPOF).
+- **Redundancia**: al menos dos de todo lo importante, en zonas distintas. Ningún **single point of failure** (SPOF).
 - **Degradación elegante**: si falla algo no esencial, el resto sigue. Si caen las recomendaciones, la tienda sigue vendiendo sin ellas.
-- **Timeouts y reintentos** con backoff, y **circuit breakers** para no insistir contra un servicio caído.
+- **Timeouts y retries** con backoff, y **circuit breakers** para no insistir contra un servicio caído.
 - **Bulkheads** (mamparos): aislar recursos para que un fallo no hunda todo, como los compartimentos estancos de un barco.
 - **Limitación de carga** (*load shedding*): ante una avalancha, rechazar parte del tráfico para servir bien al resto.
 
@@ -656,12 +656,12 @@ print(pagina_producto("ana"))
 
 ---
 
-## Desplegar sin miedo
+## Deployar sin miedo
 
 La mayoría de caídas vienen de **cambios** (nuevas versiones, configuración). Por eso:
 
 - **Canary**: la versión nueva recibe primero un 1–5 % del tráfico; si las métricas van bien, se amplía.
-- **Feature flags**: activar o desactivar funciones sin desplegar.
+- **Feature flags**: activar o desactivar funciones sin deployar.
 - **Rollback** rápido y probado.
 - **Migraciones de base de datos compatibles** con la versión anterior del código.
 
@@ -682,9 +682,9 @@ Dos números definen tu plan de recuperación:
 
 ## Resumen
 
-- Diseña para el fallo: redundancia, sin puntos únicos de fallo.
+- Diseña para el fallo: redundancia, sin single points of failure.
 - Degradación elegante, timeouts, circuit breakers, bulkheads.
-- Despliegues canary, feature flags y rollback.
+- Deploys canary, feature flags y rollback.
 - RPO y RTO; backups probados; postmortems sin culpa.
 
 === sd-obs ===
@@ -695,7 +695,7 @@ Cuando un usuario dice «va lento», necesitas responder **qué** va lento, **d�
 
 ---
 
-## Logs, métricas y trazas
+## Logs, métricas y traces
 
 **Logs**: registros de eventos concretos. Mejor **estructurados** (JSON) que texto libre, para poder filtrarlos:
 
@@ -711,9 +711,9 @@ print(json.dumps(evento))
 {"nivel": "ERROR", "servicio": "pagos", "pedido": 42, "mensaje": "tarjeta rechazada", "request_id": "a1b2"}
 ```
 
-**Métricas**: números agregados en el tiempo (peticiones por segundo, % de errores, uso de CPU). Baratas y perfectas para gráficas y alertas (Prometheus + Grafana).
+**Métricas**: números agregados en el tiempo (requests por segundo, % de errores, uso de CPU). Baratas y perfectas para gráficas y alertas (Prometheus + Grafana).
 
-**Trazas distribuidas**: el recorrido de **una** petición a través de varios servicios, con cuánto tardó cada tramo (OpenTelemetry, Jaeger). Imprescindibles con microservicios.
+**Distributed tracing**: el recorrido de **una** request a través de varios servicios, con cuánto tardó cada tramo (OpenTelemetry, Jaeger). Imprescindibles con microservicios.
 
 ---
 
@@ -721,16 +721,16 @@ print(json.dumps(evento))
 
 Si solo puedes vigilar cuatro cosas de un servicio (según el libro de SRE de Google):
 
-1. **Latencia**: cuánto tardan las peticiones.
-2. **Tráfico**: cuántas peticiones llegan.
+1. **Latencia**: cuánto tardan los requests.
+2. **Tráfico**: cuántos requests llegan.
 3. **Errores**: qué porcentaje falla.
-4. **Saturación**: cómo de lleno está (CPU, memoria, colas).
+4. **Saturación**: cómo de lleno está (CPU, memoria, queues).
 
 ---
 
 ## La media miente: percentiles
 
-Si 99 peticiones tardan 100 ms y una tarda 10 s, la media es ~200 ms: parece aceptable, pero un usuario esperó 10 segundos. Por eso se usan **percentiles**:
+Si 99 requests tardan 100 ms y uno tarda 10 s, la media es ~200 ms: parece aceptable, pero un usuario esperó 10 segundos. Por eso se usan **percentiles**:
 
 ```python
 import statistics
@@ -752,8 +752,8 @@ p50: 100.0 p99: 2000.0
 
 ## SLI, SLO, SLA
 
-- **SLI** (indicador): lo que mides. «% de peticiones que responden en menos de 300 ms».
-- **SLO** (objetivo): la meta interna. «99,9 % de las peticiones en menos de 300 ms».
+- **SLI** (indicador): lo que mides. «% de requests que responden en menos de 300 ms».
+- **SLO** (objetivo): la meta interna. «99,9 % de los requests en menos de 300 ms».
 - **SLA** (acuerdo): el compromiso con el cliente, con penalizaciones si no se cumple.
 
 El **presupuesto de error**: un SLO del 99,9 % te deja un 0,1 % de fallos. Si sobra presupuesto, puedes lanzar cambios más rápido; si se agota, toca priorizar la estabilidad.
@@ -764,7 +764,7 @@ El **presupuesto de error**: un SLO del 99,9 % te deja un 0,1 % de fallos. Si so
 
 ## Resumen
 
-- **Logs** estructurados, **métricas** agregadas, **trazas** por petición.
+- **Logs** estructurados, **métricas** agregadas, **traces** por request.
 - Señales de oro: latencia, tráfico, errores, saturación.
 - Usa **percentiles** (p50, p95, p99), no la media.
 - SLI / SLO / SLA y presupuesto de error; alertas accionables.
@@ -795,7 +795,7 @@ print(round(escrituras_s), round(lecturas_s), almacenamiento_tb)
 39 3858 3.0
 ```
 
-Conclusiones: ~40 escrituras/s (poco), ~4 000 lecturas/s (muchas, y picos ×3) y unos 3 TB en 5 años. Es un sistema **de lectura intensiva**: la caché será clave.
+Conclusiones: ~40 escrituras/s (poco), ~4 000 lecturas/s (muchas, y picos ×3) y unos 3 TB en 5 años. Es un sistema **de lectura intensiva**: la cache será clave.
 
 ---
 
@@ -835,19 +835,19 @@ usuario ─► balanceador ─► servidores (sin estado)
 ```
 
 - **Crear**: `POST /v1/urls {url}` → genera el código, lo guarda y lo devuelve.
-- **Redirigir**: `GET /{codigo}` → busca en la caché; si no está, en la BD; responde con una redirección.
+- **Redirigir**: `GET /{codigo}` → busca en la cache; si no está, en la BD; responde con una redirección.
 - **301 o 302**: un **301** (permanente) lo cachea el navegador y no vuelve a pasar por ti (menos carga, pero pierdes las estadísticas). Un **302** (temporal) pasa siempre por ti: permite contar clics.
 
 ---
 
 ## Profundizar
 
-- **Estadísticas**: no las escribas en la petición de redirección (la ralentizaría); envía un evento a una **cola** y procésalo aparte.
-- **Base de datos**: el acceso es siempre por código, así que una **clave-valor** (DynamoDB, Cassandra) o una relacional particionada por el código funcionan bien.
-- **Abuso**: limitación de peticiones al crear y detección de URLs maliciosas.
-- **Caducidad**: TTL en la BD y en la caché.
+- **Estadísticas**: no las escribas en el request de redirección (la ralentizaría); envía un evento a una **queue** y procésalo aparte.
+- **Base de datos**: el acceso es siempre por código, así que una **key-value** (DynamoDB, Cassandra) o una relacional particionada por el código funcionan bien.
+- **Abuso**: rate limiting al crear y detección de URLs maliciosas.
+- **Caducidad**: TTL en la BD y en la cache.
 
-?> en la entrevista, recorre este orden: requisitos → estimaciones → API → generación del código → arquitectura → caché y BD → estadísticas y abuso.
+?> en la entrevista, recorre este orden: requisitos → estimaciones → API → generación del código → arquitectura → cache y BD → estadísticas y abuso.
 
 === sd-chat ===
 
@@ -889,7 +889,7 @@ Luis ═WS═ gateway 7 ─┘          │
 
 ¿Cómo se construye «lo último de las personas que sigues»?
 
-- **Fan-out al escribir** (*push*): cuando alguien publica, se añade el post al feed precalculado de **cada** seguidor. Leer es instantáneo. Pero una cuenta con 50 millones de seguidores provoca 50 millones de escrituras.
+- **Fan-out al escribir** (*push*): cuando alguien publica, se añade el post al feed precalculado de **cada** follower. Leer es instantáneo. Pero una cuenta con 50 millones de followers provoca 50 millones de escrituras.
 - **Fan-out al leer** (*pull*): al abrir la app, se buscan los posts recientes de cada persona que sigues y se mezclan. Escribir es barato, leer es caro.
 - **Híbrido** (lo que hacen las redes reales): push para cuentas normales y pull para las celebridades.
 

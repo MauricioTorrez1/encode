@@ -6,11 +6,11 @@ export default [
     lesson('iv-metodo', 'Cómo resolver un problema en una entrevista', '', [
       order('Ordena el método para resolver un problema en una entrevista', [
         'Entender el problema y hacer preguntas', 'Probar ejemplos a mano', 'Describir la fuerza bruta y su complejidad',
-        'Buscar una solución más eficiente', 'Escribir el código explicándolo', 'Probar con ejemplos y casos límite', 'Decir la complejidad final',
+        'Buscar una solución más eficiente', 'Escribir el código explicándolo', 'Probar con ejemplos y edge cases', 'Decir la complejidad final',
       ]),
-      mc('Te piden «encuentra el número que más se repite». ¿Qué pregunta de aclaración es más útil?', ['¿Qué devuelvo si hay empate o si la lista está vacía?', '¿En qué lenguaje está escrito el enunciado?', '¿Cuánto dura la entrevista?', '¿Puedo usar internet?'], 'Los casos límite y los empates cambian el código. Preguntarlo demuestra rigor.'),
+      mc('Te piden «encuentra el número que más se repite». ¿Qué pregunta de aclaración es más útil?', ['¿Qué devuelvo si hay empate o si la lista está vacía?', '¿En qué lenguaje está escrito el enunciado?', '¿Cuánto dura la entrevista?', '¿Puedo usar internet?'], 'Los edge cases y los empates cambian el código. Preguntarlo demuestra rigor.'),
       mc('Llevas dos minutos sin ver la solución óptima. ¿Qué es lo mejor?', ['Explicar la fuerza bruta y razonar en voz alta cómo mejorarla', 'Quedarte callado hasta que se te ocurra', 'Decir que no sabes y pasar', 'Escribir código al azar'], 'Una fuerza bruta correcta y bien explicada ya puntúa, y da pie a optimizar.'),
-      tf('En una entrevista técnica solo importa que el código final funcione.', false, 'También se evalúa la comunicación, el análisis de casos límite, la limpieza del código y la complejidad.'),
+      tf('En una entrevista técnica solo importa que el código final funcione.', false, 'También se evalúa la comunicación, el análisis de edge cases, la limpieza del código y la complejidad.'),
       problem({
         q: 'Escribe `mayor_diferencia(nums)`: devuelve la diferencia entre el mayor y el menor número de la lista. Si la lista tiene menos de 2 elementos, devuelve 0.',
         level: 1,
@@ -23,8 +23,8 @@ export default [
                   return 0
               return max(nums) - min(nums)`,
         tests: [['mayor_diferencia([3, 9, 1, 7])', '8'], ['mayor_diferencia([5])', '0'], ['mayor_diferencia([])', '0'], ['mayor_diferencia([-4, -1, -9])', '8']],
-        hints: ['Primero cubre el caso límite: ¿qué pasa con 0 o 1 elementos?', 'La diferencia máxima siempre es mayor − menor. Python tiene `max()` y `min()`.'],
-        why: 'Recorrer la lista para hallar el máximo y el mínimo es O(n) de tiempo y O(1) de espacio. Lo importante aquí era el caso límite.',
+        hints: ['Primero cubre el edge case: ¿qué pasa con 0 o 1 elementos?', 'La diferencia máxima siempre es mayor − menor. Python tiene `max()` y `min()`.'],
+        why: 'Recorrer la lista para hallar el máximo y el mínimo es O(n) de tiempo y O(1) de espacio. Lo importante aquí era el edge case.',
       }),
       problem({
         q: 'Escribe `es_anagrama(a, b)`: True si las dos palabras usan exactamente las mismas letras con la misma frecuencia (distingue mayúsculas).',
@@ -44,8 +44,8 @@ export default [
     ]),
 
     lesson('iv-complejidad', 'Analizar la complejidad', '', [
-      mc('¿Qué complejidad de tiempo tienen dos bucles `for` anidados que recorren la misma lista de tamaño n?', ['O(n²)', 'O(n)', 'O(2n)', 'O(log n)'], 'Bucles anidados sobre la misma entrada se multiplican: n × n.'),
-      mc('¿Complejidad de `if x in mi_lista:` dentro de un bucle de n vueltas, con la lista de tamaño n?', ['O(n²): cada `in` en lista recorre la lista', 'O(n): `in` es O(1)', 'O(log n)', 'O(1)'], '`in` en una lista es O(n). Con un `set` sería O(1) y el total, O(n).'),
+      mc('¿Qué complejidad de tiempo tienen dos loops `for` anidados que recorren la misma lista de tamaño n?', ['O(n²)', 'O(n)', 'O(2n)', 'O(log n)'], 'Loops anidados sobre la misma entrada se multiplican: n × n.'),
+      mc('¿Complejidad de `if x in mi_lista:` dentro de un loop de n vueltas, con la lista de tamaño n?', ['O(n²): cada `in` en lista recorre la lista', 'O(n): `in` es O(1)', 'O(log n)', 'O(1)'], '`in` en una lista es O(n). Con un `set` sería O(1) y el total, O(n).'),
       mc('Una función ordena la lista y luego la recorre una vez. ¿Complejidad?', ['O(n log n)', 'O(n)', 'O(n²)', 'O(n + log n)'], 'O(n log n) + O(n): domina el término mayor.'),
       match('Empareja el tamaño de la entrada con la complejidad que suele buscarse', [
         ['n ≤ 20', 'O(2ⁿ): probar combinaciones'],
@@ -77,7 +77,7 @@ export default [
 
   unit('iv2', 'Arrays y hashing', 'basico', 'El patrón más rentable: recordar lo que ya viste en un diccionario o un set para pasar de O(n²) a O(n).', [
     lesson('iv-hash', 'Hashing: recordar lo que ya viste', '', [
-      mc('Quieres saber si dos números de una lista suman 10. ¿Qué es más eficiente?', ['Recorrer una vez guardando en un set lo visto y preguntar por 10 − x', 'Dos bucles anidados', 'Ordenar y luego probar todos los pares', 'Probar todos los subconjuntos'], 'Con un set, cada pregunta es O(1): O(n) en total.'),
+      mc('Quieres saber si dos números de una lista suman 10. ¿Qué es más eficiente?', ['Recorrer una vez guardando en un set lo visto y preguntar por 10 − x', 'Dos loops anidados', 'Ordenar y luego probar todos los pares', 'Probar todos los subconjuntos'], 'Con un set, cada pregunta es O(1): O(n) en total.'),
       mc('¿Qué clave usarías para agrupar palabras que son anagramas?', ['Las letras de la palabra ordenadas', 'La longitud de la palabra', 'La primera letra', 'La palabra al revés'], 'Todos los anagramas comparten las mismas letras ordenadas: «roma» y «amor» → «amor».'),
       problem({
         q: 'Escribe `dos_suma(nums, objetivo)`: devuelve una tupla `(i, j)` con `i < j` de los índices de los dos números que suman `objetivo`. Siempre hay exactamente una solución. Hazlo en O(n).',
@@ -94,7 +94,7 @@ export default [
                   vistos[x] = i`,
         tests: [['dos_suma([2, 7, 11, 15], 9)', '(0, 1)'], ['dos_suma([3, 2, 4], 6)', '(1, 2)'], ['dos_suma([3, 3], 6)', '(0, 1)'], ['dos_suma(list(range(100000)), 199997)', '(99998, 99999)']],
         hints: ['Para cada número `x`, el número que te falta es `objetivo - x`.', 'Guarda en un diccionario cada valor visto junto a su índice.', 'Antes de guardar `x`, pregunta si `objetivo - x` ya está en el diccionario.'],
-        why: 'Una pasada con un diccionario: O(n) de tiempo y O(n) de espacio. La fuerza bruta con dos bucles es O(n²).',
+        why: 'Una pasada con un diccionario: O(n) de tiempo y O(n) de espacio. La fuerza bruta con dos loops es O(n²).',
       }),
       problem({
         q: 'Escribe `agrupar_anagramas(palabras)`: devuelve una lista de grupos (listas) con las palabras que son anagramas entre sí. El orden no importa.',
@@ -161,11 +161,11 @@ export default [
       }),
     ]),
 
-    lesson('iv-prefix', 'Sumas de prefijos', '', [
+    lesson('iv-prefix', 'Prefix sums', '', [
       mc('Con `prefijo = [0, 3, 4, 8, 9, 14]` (de `nums = [3, 1, 4, 1, 5]`), ¿cuánto suma `nums[2..4]`?', ['10', '14', '9', '6'], 'prefijo[5] − prefijo[2] = 14 − 4 = 10 (4 + 1 + 5).'),
-      mc('¿Por qué la técnica «prefijos + diccionario» funciona con números negativos y la ventana deslizante no?', ['Porque no supone que añadir elementos aumente la suma', 'Porque los diccionarios ordenan los números', 'Porque ignora los negativos', 'Sí funcionan las dos igual'], 'La ventana deslizante necesita que la suma crezca al ampliar la ventana; con negativos eso no se cumple.'),
+      mc('¿Por qué la técnica «prefijos + diccionario» funciona con números negativos y la sliding window no?', ['Porque no supone que añadir elementos aumente la suma', 'Porque los diccionarios ordenan los números', 'Porque ignora los negativos', 'Sí funcionan las dos igual'], 'La sliding window necesita que la suma crezca al ampliar la ventana; con negativos eso no se cumple.'),
       problem({
-        q: 'Escribe la clase `SumaRango` que recibe una lista y responde muchas consultas `suma(a, b)` (suma de los elementos entre los índices `a` y `b`, ambos incluidos) en O(1) cada una.',
+        q: 'Escribe la clase `SumaRango` que recibe una lista y responde muchas queries `suma(a, b)` (suma de los elementos entre los índices `a` y `b`, ambos incluidos) en O(1) cada una.',
         level: 2,
         starter: `
           class SumaRango:
@@ -185,7 +185,7 @@ export default [
                   return self.prefijo[b + 1] - self.prefijo[a]`,
         tests: [['SumaRango([3, 1, 4, 1, 5]).suma(1, 3)', '6'], ['SumaRango([3, 1, 4, 1, 5]).suma(0, 4)', '14'], ['SumaRango([-2, 0, 3, -5, 2, -1]).suma(2, 5)', '-1'], ['SumaRango([7]).suma(0, 0)', '7']],
         hints: ['Precalcula en el constructor una lista donde la posición `i` guarde la suma de los primeros `i` elementos.', 'La suma de `a..b` es `prefijo[b + 1] - prefijo[a]`.'],
-        why: 'Construir los prefijos es O(n) una sola vez; cada consulta es O(1).',
+        why: 'Construir los prefijos es O(n) una sola vez; cada query es O(1).',
       }),
       problem({
         q: 'Escribe `producto_excepto(nums)`: devuelve una lista donde la posición `i` es el producto de todos los números **excepto** `nums[i]`. Sin usar división y en O(n).',
@@ -229,7 +229,7 @@ export default [
                   vistos[actual] += 1
               return total`,
         tests: [['subarreglos_suma_k([1, 1, 1], 2)', '2'], ['subarreglos_suma_k([1, 2, 3], 3)', '2'], ['subarreglos_suma_k([1, -1, 0], 0)', '3'], ['subarreglos_suma_k([], 0)', '0'], ['subarreglos_suma_k([1] * 30000, 30000)', '1']],
-        hints: ['La suma de un tramo es la diferencia entre dos sumas de prefijos.', 'Si el prefijo actual es `P`, un tramo que termina aquí suma `k` cuando existe un prefijo anterior igual a `P - k`.', 'Guarda en un diccionario cuántas veces ha aparecido cada prefijo. Empieza con `{0: 1}` para contar los tramos que empiezan en la posición 0.'],
+        hints: ['La suma de un tramo es la diferencia entre dos prefix sums.', 'Si el prefijo actual es `P`, un tramo que termina aquí suma `k` cuando existe un prefijo anterior igual a `P - k`.', 'Guarda en un diccionario cuántas veces ha aparecido cada prefijo. Empieza con `{0: 1}` para contar los tramos que empiezan en la posición 0.'],
         why: 'Una pasada con un diccionario de prefijos: O(n) de tiempo y espacio. La fuerza bruta prueba los O(n²) tramos.',
       }),
     ]),

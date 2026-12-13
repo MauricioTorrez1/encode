@@ -71,7 +71,7 @@ function Predict({ ex, answer, setAnswer, checked }: ExProps<PredictEx>) {
   return (
     <>
       <CodeBlock code={ex.code} lang={ex.lang} />
-      <label className="field-label">Salida{rows > 1 ? ` (${rows} líneas)` : ''}</label>
+      <label className="field-label">Output{rows > 1 ? ` (${rows} líneas)` : ''}</label>
       {rows > 1 ? (
         <textarea className="input mono" rows={rows} value={value} disabled={checked} onChange={(e) => setAnswer(e.target.value || null)} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Escribe la salida exacta, línea por línea" />
       ) : (
@@ -265,12 +265,12 @@ function CodeLab({ ex, checked, submit }: ExProps<CodeEx>) {
     <div className="lab">
       {ex.prelude && (
         <details className="prelude">
-          <summary>Código de apoyo ya cargado (puedes usarlo)</summary>
+          <summary>Helpers ya cargados (puedes usarlos)</summary>
           <CodeBlock code={ex.prelude} lang={ex.lang} />
         </details>
       )}
       <Editor value={src} onChange={setSrc} lang={ex.lang} disabled={checked} />
-      {ex.out !== undefined && <div className="lab-expect"><span className="field-label">Salida esperada</span><pre className="code out">{ex.out}</pre></div>}
+      {ex.out !== undefined && <div className="lab-expect"><span className="field-label">Output esperado</span><pre className="code out">{ex.out}</pre></div>}
       {!checked && (
         <div className="row gap wrap">
           <Key onClick={execute} disabled={run.kind === 'running'}><Icon name="play" size={18} fill /> {run.kind === 'running' ? 'Ejecutando…' : 'Ejecutar'}</Key>
@@ -308,7 +308,7 @@ function CodeLab({ ex, checked, submit }: ExProps<CodeEx>) {
           {!run.pass && !run.stderr && <p className="hint">La salida no coincide con la esperada.</p>}
         </div>
       )}
-      {run.kind === 'offline' && <p className="hint">No se pudo contactar con el compilador en línea. Compara tu código con la solución y evalúate con honestidad.</p>}
+      {run.kind === 'offline' && <p className="hint">No se pudo contactar con el playground online. Compara tu código con la solución y evalúate con honestidad.</p>}
       {reveal && !checked && (
         <div className="lab-sol">
           <span className="field-label">Solución modelo</span>

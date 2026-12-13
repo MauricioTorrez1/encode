@@ -128,7 +128,7 @@ largo: 6
 
 ---
 
-## Un solo bucle: for
+## Un solo loop: for
 
 Go **solo** tiene `for`, pero con varias formas:
 
@@ -161,7 +161,7 @@ for i := range 3 {                    // Go 1.22+: range sobre un entero
 0 1 2 
 ```
 
-`for { }` sin nada es un bucle infinito (se sale con `break` o `return`).
+`for { }` sin nada es un loop infinito (se sale con `break` o `return`).
 
 ---
 
@@ -238,7 +238,7 @@ Devolver varios valores es la base del manejo de errores en Go: `resultado, err 
 
 ## defer: para el final
 
-`defer` pospone una llamada hasta que la función **termina** (por un `return` o por un error). Se usa para cerrar archivos, conexiones o liberar candados justo después de abrirlos, para no olvidarlo.
+`defer` pospone una llamada hasta que la función **termina** (por un `return` o por un error). Se usa para cerrar archivos, conexiones o liberar locks justo después de abrirlos, para no olvidarlo.
 
 ```
 func main() {
@@ -485,7 +485,7 @@ zumo 3
 Otras precauciones:
 
 - Un map declarado con `var m map[string]int` es **nil**: leer vale, pero **escribir provoca panic**. Créalo con `make(map[string]int)` o con `{}`.
-- Los maps **no son seguros** para usarse desde varias goroutines a la vez sin un candado.
+- Los maps **no son seguros** para usarse desde varias goroutines a la vez sin un lock.
 
 ---
 
@@ -917,7 +917,7 @@ go enviarEmail(usuario)   // se lanza y el programa sigue sin esperar
 
 Son ligerísimas: empiezan con unos pocos KB de memoria, así que puedes tener **cientos de miles** a la vez. El *scheduler* de Go las reparte entre los núcleos de la CPU.
 
-> Esta es la gran fortaleza de Go: un servidor puede atender cada petición en su propia goroutine sin preocuparse por el coste.
+> Esta es la gran fortaleza de Go: un servidor puede atender cada request en su propia goroutine sin preocuparse por el coste.
 
 ---
 
@@ -945,7 +945,7 @@ fmt.Println(resultados)
 
 ---
 
-## Condiciones de carrera
+## Race conditions
 
 Si varias goroutines **modifican la misma variable** sin coordinarse, el resultado es impredecible. Se protege con un `sync.Mutex`:
 
@@ -983,7 +983,7 @@ fmt.Println(total)
 
 Un programa concurrente puede ejecutarse en un solo núcleo (turnándose) o en muchos.
 
-> Proverbio de Go: «No te comuniques compartiendo memoria; **comparte memoria comunicándote**». En lugar de candados, Go prefiere pasar datos entre goroutines por **channels** (la siguiente lección).
+> Proverbio de Go: «No te comuniques compartiendo memoria; **comparte memoria comunicándote**». En lugar de locks, Go prefiere pasar datos entre goroutines por **channels** (la siguiente lección).
 
 ---
 
@@ -996,9 +996,9 @@ Un programa concurrente puede ejecutarse en un solo núcleo (turnándose) o en m
 
 === go-chan ===
 
-## La idea: tuberías entre goroutines
+## La idea: pipelines entre goroutines
 
-Un **channel** es una tubería tipada por la que una goroutine **envía** valores y otra los **recibe**. Además de transportar datos, **sincroniza**: quien envía y quien recibe se esperan.
+Un **channel** es un conducto tipado por el que una goroutine **envía** valores y otra los **recibe**. Además de transportar datos, **sincroniza**: quien envía y quien recibe se esperan.
 
 ```
 canal := make(chan string)
@@ -1015,10 +1015,10 @@ hola desde otra goroutine
 
 ---
 
-## Con búfer y sin búfer
+## Con buffer y sin buffer
 
-- **Sin búfer** (`make(chan int)`): enviar **bloquea** hasta que alguien recibe. Es una entrega en mano.
-- **Con búfer** (`make(chan int, 3)`): caben hasta 3 valores sin que nadie reciba; solo bloquea cuando está lleno. Es un buzón.
+- **Sin buffer** (`make(chan int)`): enviar **bloquea** hasta que alguien recibe. Es una entrega en mano.
+- **Con buffer** (`make(chan int, 3)`): caben hasta 3 valores sin que nadie reciba; solo bloquea cuando está lleno. Es un buzón.
 
 ```
 buzon := make(chan int, 3)
@@ -1089,7 +1089,7 @@ Esto es un **pipeline**: cada etapa es una goroutine conectada por channels.
 
 - **Solo el emisor cierra** un channel. Enviar a un channel cerrado provoca panic.
 - Si todas las goroutines quedan bloqueadas esperando, Go detecta el **deadlock** y aborta: `fatal error: all goroutines are asleep - deadlock!`.
-- Enviar a un channel sin búfer desde `main` sin nadie que reciba es el deadlock más típico.
+- Enviar a un channel sin buffer desde `main` sin nadie que reciba es el deadlock más típico.
 
 !> Una goroutine bloqueada para siempre en un channel es una **fuga de goroutines**: consume memoria hasta que el programa termina.
 
@@ -1098,7 +1098,7 @@ Esto es un **pipeline**: cada etapa es una goroutine conectada por channels.
 ## Resumen
 
 - `ch <- v` envía; `v := <-ch` recibe; ambos sincronizan.
-- Sin búfer = entrega en mano; con búfer = buzón.
+- Sin buffer = entrega en mano; con buffer = buzón.
 - `close` lo hace el emisor; `range` recibe hasta el cierre.
 - Pipelines: etapas conectadas por channels.
 
@@ -1171,7 +1171,7 @@ Además de `WaitGroup` y `Mutex`:
 
 - `sync.RWMutex`: muchos lectores a la vez o un solo escritor.
 - `sync.Once`: ejecutar algo **una sola vez** (inicialización perezosa).
-- `sync/atomic`: contadores sin candado.
+- `sync/atomic`: contadores sin lock.
 
 ```
 var once sync.Once
@@ -1206,11 +1206,11 @@ inicializado una sola vez
 
 ## La idea: poder cancelar
 
-Un usuario hace una petición, tu servidor llama a la base de datos y a otros dos servicios… y el usuario cierra la pestaña. ¿Debe seguir todo ese trabajo? No. **`context.Context`** transporta a lo largo de toda la cadena de llamadas:
+Un usuario hace un request, tu servidor llama a la base de datos y a otros dos servicios… y el usuario cierra la pestaña. ¿Debe seguir todo ese trabajo? No. **`context.Context`** transporta a lo largo de toda la cadena de llamadas:
 
 - una señal de **cancelación**,
 - una **fecha límite** (*deadline*),
-- y algunos valores de la petición.
+- y algunos valores del request.
 
 Por convención es el **primer parámetro** de cualquier función que haga E/S o pueda tardar: `func buscar(ctx context.Context, id int)`.
 
@@ -1249,7 +1249,7 @@ context canceled
 
 ## Cancelación en cascada
 
-Los contextos forman un **árbol**: si cancelas uno, se cancelan todos sus hijos. Así, cancelar la petición del usuario detiene automáticamente las llamadas a la base de datos y a otros servicios que colgaban de ella.
+Los contextos forman un **árbol**: si cancelas uno, se cancelan todos sus hijos. Así, cancelar el request del usuario detiene automáticamente las llamadas a la base de datos y a otros servicios que colgaban de ella.
 
 ```
 func trabajador(ctx context.Context, id int, wg *sync.WaitGroup) {
@@ -1274,13 +1274,13 @@ func main() {
 trabajador 1 se detiene
 ```
 
-!> No guardes un `Context` dentro de un struct ni uses `WithValue` para pasar parámetros normales: el contexto es para cancelación, plazos y datos transversales de la petición (como un ID de traza).
+!> No guardes un `Context` dentro de un struct ni uses `WithValue` para pasar parámetros normales: el contexto es para cancelación, plazos y datos transversales del request (como un Trace ID).
 
 ---
 
 ## Resumen
 
-- `context.Context` lleva cancelación, plazos y valores de la petición.
+- `context.Context` lleva cancelación, plazos y valores del request.
 - Primer parámetro de las funciones que hacen E/S.
 - `WithTimeout`, `WithCancel`; siempre `defer cancel()`.
 - Cancelar un contexto cancela a todos sus hijos.
@@ -1289,7 +1289,7 @@ trabajador 1 se detiene
 
 ## La idea: no repetir por cada tipo
 
-Antes de Go 1.18, para sumar una lista de `int` y otra de `float64` escribías dos funciones idénticas. Los **genéricos** permiten escribir una sola, con **parámetros de tipo** entre corchetes:
+Antes de Go 1.18, para sumar una lista de `int` y otra de `float64` escribías dos funciones idénticas. Los **generics** permiten escribir una sola, con **parámetros de tipo** entre corchetes:
 
 ```
 func Sumar[T int | float64](nums []T) T {
@@ -1385,7 +1385,7 @@ func main() {
 b false
 ```
 
-> La biblioteca estándar ya trae funciones genéricas en `slices`, `maps` y `cmp`. Úsalas antes de escribir las tuyas. Y no conviertas todo en genérico: úsalos cuando eviten duplicación real.
+> La librería estándar ya trae funciones genéricas en `slices`, `maps` y `cmp`. Úsalas antes de escribir las tuyas. Y no conviertas todo en genérico: úsalos cuando eviten duplicación real.
 
 ---
 
@@ -1424,7 +1424,7 @@ go test -race -cover   # detector de carreras y cobertura
 
 ## Table-driven tests
 
-El estilo idiomático: una **tabla de casos** y un bucle. Añadir un caso es añadir una fila.
+El estilo idiomático: una **tabla de casos** y un loop. Añadir un caso es añadir una fila.
 
 ```go
 func TestEsPar(t *testing.T) {
@@ -1493,9 +1493,9 @@ go test -bench=. -benchmem    # tiempo y memoria por operación
 
 === go-http ===
 
-## La idea: una API solo con la biblioteca estándar
+## La idea: una API solo con la librería estándar
 
-Go se hizo popular para servidores porque **la biblioteca estándar ya trae** un servidor HTTP de calidad de producción. No necesitas framework para una API sencilla.
+Go se hizo popular para servidores porque **la librería estándar ya trae** un servidor HTTP de calidad de producción. No necesitas framework para una API sencilla.
 
 ```go
 package main
@@ -1556,7 +1556,7 @@ Linus l@x.dev <nil>
 
 ## Probar un handler sin red
 
-`httptest` simula peticiones y respuestas: así se testean los handlers en milisegundos.
+`httptest` simula requests y respuestas: así se testean los handlers en milisegundos.
 
 ```
 func saludo(w http.ResponseWriter, r *http.Request) {
@@ -1590,7 +1590,7 @@ func main() {
 
 Otras buenas prácticas:
 
-- Usa el `r.Context()` de la petición para cancelar el trabajo si el cliente se va.
+- Usa el `r.Context()` del request para cancelar el trabajo si el cliente se va.
 - Haz un **apagado ordenado** con `server.Shutdown(ctx)`.
 - Para el cliente HTTP, crea un `http.Client` con `Timeout`: el cliente por defecto tampoco lo tiene.
 
@@ -1622,11 +1622,11 @@ go build -gcflags=-m                # ¿qué variables escapan al heap?
 
 ## Reducir asignaciones
 
-Cada objeto en el heap es trabajo extra para el **recolector de basura**. Las mejoras más comunes:
+Cada objeto en el heap es trabajo extra para el **garbage collector**. Las mejoras más comunes:
 
 - **Reservar capacidad** cuando sabes el tamaño: `make([]T, 0, n)`.
-- **`strings.Builder`** para construir texto en bucles.
-- Reutilizar búferes temporales con **`sync.Pool`**.
+- **`strings.Builder`** para construir texto en loops.
+- Reutilizar buffers temporales con **`sync.Pool`**.
 
 ```
 var sb strings.Builder
@@ -1666,7 +1666,7 @@ func nuevo() *Usuario {
 
 ---
 
-## El recolector de basura
+## El garbage collector
 
 El GC de Go es **concurrente** y está diseñado para pausas muy cortas (menos de un milisegundo). Se ajusta con:
 

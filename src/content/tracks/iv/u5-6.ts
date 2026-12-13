@@ -17,13 +17,13 @@ def con_ciclo(valores, pos):
 `
 
 export default [
-  unit('iv5', 'Listas enlazadas y árboles', 'avanzado', 'Manipular referencias sin perderlas y pensar los árboles de forma recursiva.', [
-    lesson('iv-linked', 'Listas enlazadas', '', [
+  unit('iv5', 'Linked lists y árboles', 'avanzado', 'Manipular referencias sin perderlas y pensar los árboles de forma recursiva.', [
+    lesson('iv-linked', 'Linked lists', '', [
       mc('Al invertir una lista, ¿qué debes guardar **antes** de cambiar `actual.next`?', ['`actual.next`, para no perder el resto de la lista', 'La cabeza original', 'El valor del nodo', 'Nada'], 'Si giras la flecha sin guardar a dónde apuntaba, pierdes el resto.'),
       mc('¿Para qué sirve un nodo ficticio (*dummy*) delante de la cabeza?', ['Para no tratar como caso especial que la cabeza cambie o se borre', 'Para ahorrar memoria', 'Para que la lista sea doble', 'Para ordenar la lista'], 'Al final se devuelve `dummy.next`.'),
-      tf('El algoritmo de la liebre y la tortuga detecta un ciclo usando O(1) de memoria extra.', true, 'Solo usa dos punteros; guardar los nodos visitados en un set usaría O(n).'),
+      tf('El algoritmo de la liebre y la tortuga detecta un ciclo usando O(1) de memoria extra.', true, 'Solo usa two pointers; guardar los nodos visitados en un set usaría O(n).'),
       problem({
-        q: 'Escribe `invertir_lista(cabeza)`: invierte una lista enlazada y devuelve la nueva cabeza. Debe funcionar con 100 000 nodos (hazlo iterativo). `ListNode`, `de_lista` y `a_lista` ya están cargados.',
+        q: 'Escribe `invertir_lista(cabeza)`: invierte una linked list y devuelve la nueva cabeza. Debe funcionar con 100 000 nodos (hazlo iterativo). `ListNode`, `de_lista` y `a_lista` ya están cargados.',
         level: 1,
         prelude: LISTA,
         starter: `
@@ -41,10 +41,10 @@ export default [
               return anterior`,
         tests: [['a_lista(invertir_lista(de_lista([1, 2, 3, 4])))', '[4, 3, 2, 1]'], ['a_lista(invertir_lista(de_lista([])))', '[]'], ['a_lista(invertir_lista(de_lista([7])))', '[7]'], ['a_lista(invertir_lista(de_lista(list(range(100000)))))[:3]', '[99999, 99998, 99997]']],
         hints: ['Usa tres variables: `anterior` (empieza en None), `actual` y `siguiente`.', 'En cada paso: guarda `actual.next`, haz que `actual.next` apunte a `anterior`, y avanza los dos.'],
-        why: 'O(n) de tiempo y O(1) de espacio. La versión recursiva usa O(n) de pila y falla con listas muy largas.',
+        why: 'O(n) de tiempo y O(1) de espacio. La versión recursiva usa O(n) de stack y falla con listas muy largas.',
       }),
       problem({
-        q: 'Escribe `fusionar_listas(a, b)`: dos listas enlazadas ordenadas; devuelve una sola lista ordenada reutilizando sus nodos.',
+        q: 'Escribe `fusionar_listas(a, b)`: dos linked lists ordenadas; devuelve una sola lista ordenada reutilizando sus nodos.',
         level: 2,
         prelude: LISTA,
         starter: `
@@ -82,7 +82,7 @@ export default [
                       return True
               return False`,
         tests: [['tiene_ciclo(con_ciclo([3, 2, 0, -4], 1))', 'True'], ['tiene_ciclo(con_ciclo([1, 2], 0))', 'True'], ['tiene_ciclo(con_ciclo([1], -1))', 'False'], ['tiene_ciclo(con_ciclo([], -1))', 'False'], ['tiene_ciclo(con_ciclo(list(range(100000)), 50000))', 'True']],
-        hints: ['Guardar los nodos visitados en un set funciona, pero usa O(n) de memoria.', 'Usa dos punteros: uno avanza de uno en uno y otro de dos en dos.', 'Si hay un ciclo, el rápido acaba alcanzando al lento (`lento is rapido`). Si no, el rápido llega a None.'],
+        hints: ['Guardar los nodos visitados en un set funciona, pero usa O(n) de memoria.', 'Usa two pointers: uno avanza de uno en uno y otro de dos en dos.', 'Si hay un ciclo, el rápido acaba alcanzando al lento (`lento is rapido`). Si no, el rápido llega a None.'],
         why: 'Algoritmo de Floyd: O(n) de tiempo y O(1) de espacio.',
       }),
       problem({
@@ -105,10 +105,10 @@ export default [
               return dummy.next`,
         tests: [['a_lista(eliminar_n_final(de_lista([1, 2, 3, 4, 5]), 2))', '[1, 2, 3, 5]'], ['a_lista(eliminar_n_final(de_lista([1]), 1))', '[]'], ['a_lista(eliminar_n_final(de_lista([1, 2]), 2))', '[2]'], ['a_lista(eliminar_n_final(de_lista([1, 2]), 1))', '[1]']],
         hints: ['Si adelantas un puntero n pasos y luego mueves los dos a la vez, cuando el primero llegue al final, ¿dónde estará el segundo?', 'Usa un nodo ficticio para que borrar la cabeza no sea un caso especial.', 'Adelanta el rápido n + 1 pasos desde el ficticio: así el lento se queda justo **antes** del nodo a borrar.'],
-        why: 'Una pasada con dos punteros: O(n) de tiempo y O(1) de espacio.',
+        why: 'Una pasada con two pointers: O(n) de tiempo y O(1) de espacio.',
       }),
       problem({
-        q: 'Escribe `fusionar_k_listas(listas)`: recibe una lista de listas enlazadas ordenadas y devuelve una sola lista enlazada ordenada. Debe ser O(N log k), con N nodos en total.',
+        q: 'Escribe `fusionar_k_listas(listas)`: recibe una lista de linked lists ordenadas y devuelve una sola linked list ordenada. Debe ser O(N log k), con N nodos en total.',
         level: 4,
         prelude: LISTA,
         starter: `
@@ -138,7 +138,7 @@ export default [
 
     lesson('iv-tree', 'Árboles binarios', '', [
       mc('Para validar un BST, ¿basta con comprobar que cada nodo es mayor que su hijo izquierdo y menor que el derecho?', ['No: hay que pasar límites mínimo y máximo hacia abajo', 'Sí, siempre', 'Solo si el árbol está equilibrado', 'Solo si no hay repetidos'], 'Un nieto puede romper la regla respecto a su abuelo.'),
-      mc('¿Qué estructura usa el recorrido por niveles (BFS)?', ['Una cola', 'Una pila', 'Un heap', 'Un diccionario'], 'La cola respeta el orden de llegada: nivel por nivel.'),
+      mc('¿Qué estructura usa el recorrido por niveles (BFS)?', ['Una queue', 'Un stack', 'Un heap', 'Un diccionario'], 'La queue respeta el orden de llegada: nivel por nivel.'),
       problem({
         q: 'Escribe `profundidad_maxima(raiz)`: el número de nodos del camino más largo desde la raíz hasta una hoja. `TreeNode`, `de_niveles` y `a_niveles` ya están cargados.',
         level: 1,
@@ -172,7 +172,7 @@ export default [
         why: 'O(n) de tiempo y O(h) de espacio. Famoso porque el creador de Homebrew contó que lo suspendió en una entrevista de Google.',
       }),
       problem({
-        q: 'Escribe `es_bst(raiz)`: True si el árbol es un árbol binario de búsqueda válido (todo el subárbol izquierdo es estrictamente menor que el nodo y todo el derecho estrictamente mayor).',
+        q: 'Escribe `es_bst(raiz)`: True si el árbol es un BST válido (todo el subárbol izquierdo es estrictamente menor que el nodo y todo el derecho estrictamente mayor).',
         level: 3,
         prelude: ARBOL,
         starter: `
@@ -213,7 +213,7 @@ export default [
                   res.append(nivel)
               return res`,
         tests: [['por_niveles(de_niveles([3, 9, 20, None, None, 15, 7]))', '[[3], [9, 20], [15, 7]]'], ['por_niveles(de_niveles([1]))', '[[1]]'], ['por_niveles(None)', '[]'], ['por_niveles(de_niveles([1, 2, None, 3, None, 4]))', '[[1], [2], [3], [4]]']],
-        hints: ['Usa una cola (`deque` ya está importado).', 'Al empezar cada nivel, `len(cola)` te dice cuántos nodos tiene ese nivel.'],
+        hints: ['Usa una queue (`deque` ya está importado).', 'Al empezar cada nivel, `len(cola)` te dice cuántos nodos tiene ese nivel.'],
         why: 'BFS: O(n) de tiempo y O(ancho máximo) de espacio.',
       }),
       problem({
@@ -266,8 +266,8 @@ export default [
     ]),
   ]),
 
-  unit('iv6', 'Heaps y grafos', 'avanzado', 'Colas de prioridad para lo urgente y BFS, DFS y ordenación topológica para todo lo que está conectado.', [
-    lesson('iv-heap', 'Heaps y colas de prioridad', '', [
+  unit('iv6', 'Heaps y grafos', 'avanzado', 'Priority queues para lo urgente y BFS, DFS y ordenación topológica para todo lo que está conectado.', [
+    lesson('iv-heap', 'Heaps y priority queues', '', [
       mc('¿Qué complejidad tiene obtener los k mayores de n números con un heap mínimo de tamaño k?', ['O(n log k)', 'O(n²)', 'O(k log n)', 'O(1)'], 'Cada uno de los n números hace como mucho una operación O(log k) en el heap.'),
       mc('`heapq` de Python es un heap mínimo. ¿Cómo lo usas como heap máximo?', ['Guardando los números en negativo', 'Llamando a `heapq.reverse()`', 'Ordenando la lista al revés antes', 'No se puede'], 'El mínimo de los negativos es el máximo de los originales.'),
       problem({
@@ -367,14 +367,14 @@ export default [
                       return float(-self.bajos[0])
                   return (-self.bajos[0] + self.altos[0]) / 2`,
         tests: [['probar_mediana([1, 2, "?", 3, "?"])', '[1.5, 2.0]'], ['probar_mediana([5, "?", 15, "?", 1, "?", 3, "?"])', '[5.0, 10.0, 5.0, 4.0]'], ['probar_mediana([-1, "?", -2, "?"])', '[-1.0, -1.5]'], ['probar_mediana(list(range(50000)) + ["?"])', '[24999.5]']],
-        hints: ['Ordenar en cada consulta es O(n log n): demasiado lento.', 'Divide los números en dos mitades: los **bajos** en un heap **máximo** y los **altos** en un heap **mínimo**. La mediana está en las cimas.', 'Al agregar, mete el número en los bajos, pasa la cima de los bajos a los altos, y si los altos quedan con más elementos, devuelve uno. Así los bajos tienen igual o un elemento más.'],
+        hints: ['Ordenar en cada query es O(n log n): demasiado lento.', 'Divide los números en dos mitades: los **bajos** en un heap **máximo** y los **altos** en un heap **mínimo**. La mediana está en las cimas.', 'Al agregar, mete el número en los bajos, pasa la cima de los bajos a los altos, y si los altos quedan con más elementos, devuelve uno. Así los bajos tienen igual o un elemento más.'],
         why: '`agregar` hace un número constante de operaciones de heap: O(log n). `mediana` solo mira las cimas: O(1).',
       }),
     ]),
 
-    lesson('iv-graph', 'Grafos: BFS, DFS y orden topológico', '', [
-      mc('Buscas el número mínimo de movimientos en un laberinto donde cada movimiento cuesta lo mismo. ¿Qué algoritmo?', ['BFS', 'DFS', 'Ordenación topológica', 'Búsqueda binaria'], 'BFS explora por distancia creciente: lo primero que encuentra es lo más cercano.'),
-      mc('En la ordenación topológica de Kahn, ¿cómo detectas que hay un ciclo?', ['Si al terminar no se han procesado todos los nodos', 'Si la cola empieza vacía siempre', 'Si un nodo tiene grado 0', 'No se puede detectar'], 'Los nodos de un ciclo nunca llegan a grado de entrada 0.'),
+    lesson('iv-graph', 'Grafos: BFS, DFS y topological sort', '', [
+      mc('Buscas el número mínimo de movimientos en un laberinto donde cada movimiento cuesta lo mismo. ¿Qué algoritmo?', ['BFS', 'DFS', 'Ordenación topológica', 'Binary search'], 'BFS explora por distancia creciente: lo primero que encuentra es lo más cercano.'),
+      mc('En la ordenación topológica de Kahn, ¿cómo detectas que hay un ciclo?', ['Si al terminar no se han procesado todos los nodos', 'Si la queue empieza vacía siempre', 'Si un nodo tiene grado 0', 'No se puede detectar'], 'Los nodos de un ciclo nunca llegan a grado de entrada 0.'),
       problem({
         q: 'Escribe `num_islas(mapa)`: `mapa` es una lista de strings con `"1"` (tierra) y `"0"` (agua). Una isla es tierra conectada horizontal o verticalmente. Devuelve cuántas islas hay.',
         level: 3,
@@ -402,7 +402,7 @@ export default [
                                       pila.append((nx, ny))
               return islas`,
         tests: [['num_islas(["11110", "11010", "11000", "00000"])', '1'], ['num_islas(["11000", "11000", "00100", "00011"])', '3'], ['num_islas([])', '0'], ['num_islas(["101", "010", "101"])', '5'], ['num_islas(["1" * 300] * 300)', '1']],
-        hints: ['Recorre todas las celdas. Cuando encuentres tierra no visitada, has encontrado una isla nueva.', 'Desde ahí, explora toda la isla (DFS con una pila o BFS con una cola) marcando las celdas visitadas.', 'Usa una pila explícita en vez de recursión: las islas grandes pueden superar el límite de recursión de Python.'],
+        hints: ['Recorre todas las celdas. Cuando encuentres tierra no visitada, has encontrado una isla nueva.', 'Desde ahí, explora toda la isla (DFS con un stack o BFS con una queue) marcando las celdas visitadas.', 'Usa un stack explícita en vez de recursión: las islas grandes pueden superar el límite de recursión de Python.'],
         why: 'Cada celda se visita una vez: O(filas × columnas) de tiempo y espacio.',
       }),
       problem({
@@ -459,7 +459,7 @@ export default [
                           cola.append((nf, nc, d + 1))
               return -1`,
         tests: [['camino_corto(["..", ".."])', '2'], ['camino_corto(["..#", "#..", "#.."])', '4'], ['camino_corto([".#", "#."])', '-1'], ['camino_corto(["."])', '0'], ['camino_corto(["." * 300] * 300)', '598']],
-        hints: ['Cada celda es un nodo; los movimientos son aristas de coste 1.', 'Con coste igual en todas las aristas, BFS encuentra el camino más corto.', 'Guarda en la cola `(fila, columna, distancia)` y marca las celdas como visitadas al meterlas.'],
+        hints: ['Cada celda es un nodo; los movimientos son aristas de coste 1.', 'Con coste igual en todas las aristas, BFS encuentra el camino más corto.', 'Guarda en la queue `(fila, columna, distancia)` y marca las celdas como visitadas al meterlas.'],
         why: 'BFS: O(filas × columnas) de tiempo y espacio.',
       }),
       problem({
@@ -539,7 +539,7 @@ export default [
               return "".join(orden) if len(orden) == len(grado) else ""`,
         tests: [['es_orden_valido(["wrt", "wrf", "er", "ett", "rftt"], orden_alienigena(["wrt", "wrf", "er", "ett", "rftt"]))', 'True'], ['es_orden_valido(["z", "x"], orden_alienigena(["z", "x"]))', 'True'], ['orden_alienigena(["z", "x", "z"])', '""'], ['orden_alienigena(["abc", "ab"])', '""'], ['es_orden_valido(["ab", "adc"], orden_alienigena(["ab", "adc"]))', 'True']],
         hints: ['Compara cada par de palabras **consecutivas**: la primera letra en la que difieren te da una regla «x va antes que y».', 'Esas reglas forman un grafo dirigido entre letras. Un orden válido es una ordenación topológica; si hay ciclo, devuelve "".', 'Caso trampa: si una palabra es prefijo de la anterior (`"abc"` antes de `"ab"`), la entrada es imposible. Y no olvides incluir letras sin ninguna regla.'],
-        why: 'Construir las reglas es O(C), con C el total de caracteres, y el orden topológico O(letras + reglas). Combina cadenas, grafos y casos límite: por eso es temido.',
+        why: 'Construir las reglas es O(C), con C el total de caracteres, y el topological sort O(letras + reglas). Combina cadenas, grafos y edge cases: por eso es temido.',
       }),
     ]),
   ]),

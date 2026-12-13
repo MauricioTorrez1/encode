@@ -256,7 +256,7 @@ State {
 - **Tests unitarios** del motor (XP, racha, SRS, corrección, misiones) y del simulador de git
   (cada reto de git se valida ejecutando su solución).
 - **Validación estructural** del contenido (ids únicos, opciones, huecos = respuestas).
-- **Prueba de humo en navegador** (Playwright) del flujo completo.
+- **Smoke test en navegador** (Playwright) del flujo completo.
 - **CI:** typecheck + tests + build en cada push.
 
 ---
@@ -282,7 +282,7 @@ State {
 - [x] **F6** Simulador de git con grafo
 - [x] **F7** Contenido de las 9 rutas
 - [x] **F8** Gimnasio procedural, katas, Rosetta, mecanografía
-- [x] **F9** Verificación del contenido con toolchains, tests, prueba de humo
+- [x] **F9** Verificación del contenido con toolchains, tests, smoke test
 - [x] **F10** README, CI y despliegue
 
 ---

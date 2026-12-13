@@ -34,9 +34,9 @@ export default withTheory(track('redes', undefined, [
         ['MX', 'Servidor de correo del dominio'],
         ['TXT', 'Texto libre: SPF, verificaciones'],
       ]),
-      mc('Vas a migrar un servicio a otra IP. ¿Qué haces con el TTL del registro A?', ['Bajarlo con antelación para que el cambio se propague rápido', 'Subirlo al máximo', 'No importa', 'Borrar el registro'], 'Con un TTL bajo, las cachés caducan antes y el cambio se ve enseguida.'),
+      mc('Vas a migrar un servicio a otra IP. ¿Qué haces con el TTL del registro A?', ['Bajarlo con antelación para que el cambio se propague rápido', 'Subirlo al máximo', 'No importa', 'Borrar el registro'], 'Con un TTL bajo, las caches caducan antes y el cambio se ve enseguida.'),
       ask('¿Qué comando clásico consulta registros DNS desde la terminal? (herramienta de BIND)', ['dig'], '`nslookup` es la alternativa, y `host` la más sencilla.'),
-      order('Ordena una resolución DNS recursiva sin caché', ['El equipo pregunta a su resolver recursivo', 'El resolver pregunta a un servidor raíz', 'El resolver pregunta al servidor del TLD (.dev)', 'El resolver pregunta al servidor autoritativo del dominio', 'La respuesta vuelve al equipo y se cachea']),
+      order('Ordena una resolución DNS recursiva sin cache', ['El equipo pregunta a su resolver recursivo', 'El resolver pregunta a un servidor raíz', 'El resolver pregunta al servidor del TLD (.dev)', 'El resolver pregunta al servidor autoritativo del dominio', 'La respuesta vuelve al equipo y se cachea']),
       mc('¿Qué registro usarías para que `www.encode.dev` apunte al mismo sitio que `encode.dev`?', ['CNAME (o A)', 'MX', 'NS', 'TXT'], 'Un CNAME no puede convivir con otros registros en el mismo nombre (por eso no se usa en el apex del dominio).'),
       tf('DNS usa solo UDP.', false, 'Usa UDP (puerto 53) para consultas normales y TCP cuando la respuesta es grande o en transferencias de zona; DNS sobre HTTPS/TLS también existe.'),
     ]),
@@ -58,17 +58,17 @@ export default withTheory(track('redes', undefined, [
 
   unit('rd2', 'La web por dentro', 'intermedio', 'HTTP en profundidad, TLS, routing, NAT y las herramientas para diagnosticar problemas.', [
     lesson('rd-http', 'HTTP/1.1, HTTP/2 y HTTP/3', '', [
-      mc('¿Qué aporta la multiplexación de HTTP/2?', ['Varias peticiones concurrentes sobre una sola conexión', 'Cifrado obligatorio sin TLS', 'Usar UDP', 'Peticiones sin cabeceras'], 'Evita abrir muchas conexiones TCP.'),
+      mc('¿Qué aporta la multiplexación de HTTP/2?', ['Varios requests concurrentes sobre una sola conexión', 'Cifrado obligatorio sin TLS', 'Usar UDP', 'Requests sin headers'], 'Evita abrir muchas conexiones TCP.'),
       mc('¿Sobre qué transporte funciona HTTP/3?', ['QUIC, que se apoya en UDP', 'TCP', 'ICMP', 'SCTP'], 'QUIC reimplementa la fiabilidad y el cifrado sobre UDP, evitando el bloqueo entre flujos.'),
-      mc('Un navegador envía `If-None-Match: "abc"` y el recurso no ha cambiado. ¿Qué responde el servidor?', ['304 Not Modified, sin cuerpo', '200 OK con el cuerpo completo', '404 Not Found', '301 Moved Permanently'], 'Ahorra ancho de banda: el cliente reutiliza su copia en caché.'),
-      match('Empareja cada cabecera con su función', [
+      mc('Un navegador envía `If-None-Match: "abc"` y el recurso no ha cambiado. ¿Qué responde el servidor?', ['304 Not Modified, sin cuerpo', '200 OK con el cuerpo completo', '404 Not Found', '301 Moved Permanently'], 'Ahorra ancho de banda: el cliente reutiliza su copia en cache.'),
+      match('Empareja cada header con su función', [
         ['`Cache-Control`', 'Define cuánto y cómo se puede cachear'],
         ['`Authorization`', 'Lleva credenciales o un token'],
         ['`Content-Type`', 'Indica el formato del cuerpo'],
         ['`Location`', 'Indica la URL del recurso creado o a la que redirigir'],
       ]),
       mc('¿Para qué sirve una CDN?', ['Servir contenido desde servidores próximos al usuario, reduciendo latencia y carga del origen', 'Cifrar bases de datos', 'Resolver nombres DNS', 'Compilar el código'], 'Cachea estáticos en el borde (*edge*).'),
-      tf('CORS es un mecanismo de seguridad que aplica el navegador, no el servidor.', true, 'El servidor declara qué orígenes permite con cabeceras; el navegador las hace cumplir. `curl` no está sujeto a CORS.'),
+      tf('CORS es un mecanismo de seguridad que aplica el navegador, no el servidor.', true, 'El servidor declara qué orígenes permite con headers; el navegador las hace cumplir. `curl` no está sujeto a CORS.'),
     ]),
 
     lesson('rd-tls', 'TLS y HTTPS', '', [
@@ -81,7 +81,7 @@ export default withTheory(track('redes', undefined, [
       ]),
       mc('¿Qué es una CA (autoridad certificadora)?', ['Una entidad de confianza que firma certificados', 'Un tipo de cifrado', 'Un servidor DNS', 'Un navegador'], 'Los navegadores incluyen una lista de CAs de confianza.'),
       tf('HTTPS oculta qué dominio visitas a quien observa la red.', false, 'La IP destino y, normalmente, el nombre (SNI) siguen siendo visibles; el contenido y la ruta, no.'),
-      ask('¿Qué cabecera obliga al navegador a usar siempre HTTPS con un dominio? (sigla de 4 letras)', ['HSTS', 'Strict-Transport-Security'], '`Strict-Transport-Security: max-age=31536000`.'),
+      ask('¿Qué header obliga al navegador a usar siempre HTTPS con un dominio? (sigla de 4 letras)', ['HSTS', 'Strict-Transport-Security'], '`Strict-Transport-Security: max-age=31536000`.'),
     ]),
 
     lesson('rd-route', 'Routing, NAT y switching', '', [
@@ -94,13 +94,13 @@ export default withTheory(track('redes', undefined, [
       mc('Un router tiene las rutas `10.0.0.0/8 → A` y `10.1.0.0/16 → B`. Llega un paquete a `10.1.2.3`. ¿Por dónde sale?', ['Por B: el prefijo más específico', 'Por A: es la primera', 'Por ambas', 'Se descarta'], 'Se elige la ruta con el prefijo más largo que coincide.'),
       mc('¿Qué hace NAT en un router doméstico?', ['Traduce las IPs privadas de la LAN a la IP pública, usando puertos para distinguir conexiones', 'Cifra el tráfico', 'Asigna IPs a los dispositivos', 'Resuelve nombres'], 'Por eso no se puede acceder directamente a un equipo detrás de NAT sin redirección de puertos.'),
       mc('¿Qué protocolo intercambia rutas entre los grandes operadores de internet?', ['BGP', 'OSPF', 'DHCP', 'ARP'], 'BGP une los miles de sistemas autónomos.'),
-      mc('¿Para qué sirve el campo TTL de un paquete IP?', ['Descartar paquetes atrapados en bucles de enrutamiento', 'Cifrar el paquete', 'Medir el ancho de banda', 'Identificar la aplicación'], 'Cada router lo decrementa; `traceroute` lo aprovecha.'),
+      mc('¿Para qué sirve el campo TTL de un paquete IP?', ['Descartar paquetes atrapados en loops de enrutamiento', 'Cifrar el paquete', 'Medir el ancho de banda', 'Identificar la aplicación'], 'Cada router lo decrementa; `traceroute` lo aprovecha.'),
       tf('Un switch normal (capa 2) toma decisiones basadas en direcciones IP.', false, 'Reenvía por dirección MAC. Los «switches de capa 3» sí enrutan.'),
     ]),
 
     lesson('rd-tools', 'Herramientas de diagnóstico', '', [
       ask('¿Qué comando muestra los saltos que da un paquete hasta su destino? (Linux/macOS)', ['traceroute'], 'En Windows es `tracert`. Usa TTL crecientes.'),
-      mc('Quieres ver solo las cabeceras HTTP de una URL. ¿Qué usas?', ['`curl -I url`', '`ping url`', '`dig url`', '`ss -tulpn`'], '`-I` hace una petición HEAD.'),
+      mc('Quieres ver solo los headers HTTP de una URL. ¿Qué usas?', ['`curl -I url`', '`ping url`', '`dig url`', '`ss -tulpn`'], '`-I` hace un request HEAD.'),
       mc('Una web no carga y `ping 8.8.8.8` funciona, pero `ping encode.dev` dice «host desconocido». ¿Qué falla?', ['La resolución DNS', 'El cable de red', 'La tarjeta de red', 'El puerto 443'], 'Hay conectividad IP, pero no se traduce el nombre.'),
       match('Empareja cada herramienta con su uso', [
         ['`dig`', 'Consultar registros DNS'],
@@ -108,8 +108,8 @@ export default withTheory(track('redes', undefined, [
         ['`nc -zv host 443`', 'Comprobar si un puerto está accesible'],
         ['`tcpdump`', 'Capturar y analizar paquetes'],
       ]),
-      order('Ordena el diagnóstico de «no puedo abrir la web» de abajo arriba', ['Comprobar que hay IP y puerta de enlace', 'Hacer ping a una IP pública', 'Comprobar la resolución DNS', 'Comprobar que el puerto 443 está abierto', 'Inspeccionar la respuesta de la aplicación con `curl -v`']),
-      fill(`___ -v https://encode.dev`, ['curl'], '`curl -v` muestra el handshake TLS y las cabeceras de petición y respuesta.', undefined, 'Completa el comando que realiza una petición HTTP con detalle'),
+      order('Ordena el diagnóstico de «no puedo abrir la web» de abajo arriba', ['Comprobar que hay IP y gateway', 'Hacer ping a una IP pública', 'Comprobar la resolución DNS', 'Comprobar que el puerto 443 está abierto', 'Inspeccionar la respuesta de la aplicación con `curl -v`']),
+      fill(`___ -v https://encode.dev`, ['curl'], '`curl -v` muestra el handshake TLS y los headers de request y respuesta.', undefined, 'Completa el comando que realiza un request HTTP con detalle'),
     ]),
   ]),
 
@@ -120,7 +120,7 @@ export default withTheory(track('redes', undefined, [
       match('Empareja cada elemento con su función', [
         ['VLAN', 'Separar redes lógicas sobre infraestructura compartida'],
         ['VPN', 'Túnel cifrado entre redes o usuarios remotos'],
-        ['Proxy inverso', 'Recibir tráfico y repartirlo a servidores internos'],
+        ['Reverse proxy', 'Recibir tráfico y repartirlo a servidores internos'],
         ['Firewall stateful', 'Filtra recordando el estado de las conexiones'],
       ]),
       mc('La base de datos de tu aplicación, ¿dónde debería estar?', ['En una red privada, sin acceso directo desde internet', 'En la DMZ con IP pública', 'En el mismo servidor web sin firewall', 'En cualquier sitio'], 'Solo la aplicación necesita llegar a ella.'),
@@ -136,14 +136,14 @@ export default withTheory(track('redes', undefined, [
         ['Internet gateway', 'Da salida y entrada a internet a una VPC'],
         ['WAF', 'Filtra ataques web como inyecciones y XSS'],
       ]),
-      mc('¿Por qué se despliega una aplicación en varias zonas de disponibilidad?', ['Para seguir funcionando si falla un datacenter', 'Para pagar menos', 'Para que sea más lenta', 'Para evitar usar balanceadores'], 'Es la base de la alta disponibilidad.'),
-      mc('¿Qué diferencia hay entre un balanceador L4 y uno L7?', ['L4 reparte conexiones TCP/UDP; L7 entiende HTTP y puede enrutar por ruta o cabecera', 'No hay diferencia', 'L7 solo reparte por IP', 'L4 entiende cookies'], 'L7 permite, por ejemplo, `/api` → un servicio y `/img` → otro.'),
+      mc('¿Por qué se deploya una aplicación en varias zonas de disponibilidad?', ['Para seguir funcionando si falla un datacenter', 'Para pagar menos', 'Para que sea más lenta', 'Para evitar usar load balancers'], 'Es la base de la alta disponibilidad.'),
+      mc('¿Qué diferencia hay entre un load balancer L4 y uno L7?', ['L4 reparte conexiones TCP/UDP; L7 entiende HTTP y puede enrutar por ruta o header', 'No hay diferencia', 'L7 solo reparte por IP', 'L4 entiende cookies'], 'L7 permite, por ejemplo, `/api` → un servicio y `/img` → otro.'),
       mc('¿Qué rango CIDR es adecuado para una VPC que debe poder crecer sin solaparse con la red de la oficina `192.168.0.0/16`?', ['10.0.0.0/16', '192.168.1.0/24', '192.168.0.0/16', '0.0.0.0/0'], 'Los rangos solapados impiden conectar redes entre sí con VPN o peering.'),
       tf('Los datos que entran a la nube y los que salen se facturan siempre igual.', false, 'Normalmente la entrada es gratuita y el tráfico de salida (*egress*) se cobra.'),
     ]),
 
     lesson('rd-rt', 'Protocolos en tiempo real', '', [
-      mc('Quieres un chat donde el servidor y el cliente envíen mensajes en cualquier momento. ¿Qué eliges?', ['WebSocket', 'Una petición GET periódica cada hora', 'FTP', 'SMTP'], 'Mantiene una conexión abierta y bidireccional.'),
+      mc('Quieres un chat donde el servidor y el cliente envíen mensajes en cualquier momento. ¿Qué eliges?', ['WebSocket', 'Un request GET periódica cada hora', 'FTP', 'SMTP'], 'Mantiene una conexión abierta y bidireccional.'),
       mc('Mostrar el progreso de una tarea larga del servidor al navegador, solo en un sentido. ¿Qué tecnología es la más sencilla?', ['Server-Sent Events', 'WebRTC', 'gRPC con certificados mTLS', 'Long polling cada milisegundo'], 'SSE usa HTTP normal y reconexión automática.'),
       match('Empareja cada tecnología con su caso de uso', [
         ['WebRTC', 'Videollamadas entre navegadores'],

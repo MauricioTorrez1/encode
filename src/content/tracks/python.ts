@@ -2,7 +2,7 @@ import theory from '../theory/python.md?raw'
 import { ask, bug, code, fill, lesson, match, mc, order, parsons, predict, tf, track, unit, withTheory } from '../dsl'
 
 export default withTheory(track('python', 'python', [
-  unit('py1', 'Primeros pasos', 'basico', 'Variables, texto, decisiones, bucles y funciones: el vocabulario mínimo para escribir programas.', [
+  unit('py1', 'Primeros pasos', 'basico', 'Variables, texto, decisiones, loops y funciones: el vocabulario mínimo para escribir programas.', [
     lesson('py-vars', 'Variables y tipos', '', [
       predict(`
         a = 7
@@ -89,7 +89,7 @@ export default withTheory(track('python', 'python', [
             print("frio")`, undefined, 'calor'),
     ]),
 
-    lesson('py-loops', 'Bucles', '', [
+    lesson('py-loops', 'Loops', '', [
       predict(`
         total = 0
         for i in range(1, 5):
@@ -122,7 +122,7 @@ export default withTheory(track('python', 'python', [
         while n > 0:
             print(n)
             n += 1
-        print("fin")`, 4, 'El contador debe decrecer (`n -= 1`). Con `n += 1` la condición nunca deja de cumplirse: bucle infinito.'),
+        print("fin")`, 4, 'El contador debe decrecer (`n -= 1`). Con `n += 1` la condición nunca deja de cumplirse: loop infinito.'),
       mc('¿Cuántas veces se ejecuta el cuerpo de `for i in range(2, 8, 2)`?', ['3', '4', '6', '2'], 'Produce 2, 4 y 6: tres valores.'),
       code('Escribe `cuenta_atras(n)`: devuelve una lista desde n hasta 1. `cuenta_atras(3)` → `[3, 2, 1]`.', `
         def cuenta_atras(n):
@@ -522,7 +522,7 @@ export default withTheory(track('python', 'python', [
     ]),
   ]),
 
-  unit('py4', 'Python idiomático', 'avanzado', 'Generadores, decoradores, tipos y las herramientas funcionales de la biblioteca estándar.', [
+  unit('py4', 'Python idiomático', 'avanzado', 'Generadores, decoradores, tipos y las herramientas funcionales de la librería estándar.', [
     lesson('py-iter', 'Iteradores y generadores', '', [
       predict(`
         def pares(limite):
@@ -613,7 +613,7 @@ export default withTheory(track('python', 'python', [
     ]),
 
     lesson('py-types', 'Type hints', '', [
-      tf('Python lanza un error en tiempo de ejecución si pasas un `str` a un parámetro anotado como `int`.', false, 'Las anotaciones no se comprueban al ejecutar: son para herramientas como mypy/pyright y para los lectores del código.'),
+      tf('Python lanza un error en runtime si pasas un `str` a un parámetro anotado como `int`.', false, 'Las anotaciones no se comprueban al ejecutar: son para herramientas como mypy/pyright y para los lectores del código.'),
       mc('¿Qué significa el tipo de retorno `-> str | None`?', ['Devuelve un string o None', 'Devuelve un string y None a la vez', 'No devuelve nada', 'Devuelve un booleano'], 'Es una unión: quien llame debe contemplar el caso `None`.'),
       predict(`
         def duplicar(x: int) -> int:
@@ -669,7 +669,7 @@ export default withTheory(track('python', 'python', [
     ]),
   ]),
 
-  unit('py5', 'Nivel experto', 'experto', 'Concurrencia, testing profesional y rendimiento: cómo se comporta Python en producción.', [
+  unit('py5', 'Nivel experto', 'experto', 'Concurrencia, testing profesional y performance: cómo se comporta Python en producción.', [
     lesson('py-async', 'asyncio', '', [
       predict(`
         import asyncio
@@ -684,7 +684,7 @@ export default withTheory(track('python', 'python', [
         asyncio.run(main())`, `
         rapida
         lenta`, 'Ambas corren a la vez; termina primero la que espera menos.'),
-      mc('¿Qué ocurre si llamas a `time.sleep(5)` dentro de una corrutina?', ['Bloquea todo el bucle de eventos durante 5 s', 'Solo pausa esa corrutina', 'Lanza una excepción', 'Se convierte en `asyncio.sleep` automáticamente'], 'Solo hay un hilo: una llamada bloqueante impide avanzar a todas las tareas. Usa `await asyncio.sleep()`.'),
+      mc('¿Qué ocurre si llamas a `time.sleep(5)` dentro de una corrutina?', ['Bloquea todo el loop de eventos durante 5 s', 'Solo pausa esa corrutina', 'Lanza una excepción', 'Se convierte en `asyncio.sleep` automáticamente'], 'Solo hay un thread: una llamada bloqueante impide avanzar a todas las tareas. Usa `await asyncio.sleep()`.'),
       predict(`
         import asyncio
 
@@ -695,7 +695,7 @@ export default withTheory(track('python', 'python', [
             print(await asyncio.gather(doble(1), doble(2), doble(3)))
 
         asyncio.run(main())`, '[2, 4, 6]', '`gather` devuelve los resultados en el orden de los argumentos.'),
-      mc('¿Para qué tipo de carga es ideal asyncio?', ['Muchas operaciones de E/S concurrentes (peticiones HTTP, sockets)', 'Cálculo numérico intensivo', 'Procesamiento de imágenes en paralelo', 'Cualquier bucle `for` largo'], 'asyncio brilla cuando las tareas pasan la mayor parte del tiempo esperando. Para CPU usa procesos.'),
+      mc('¿Para qué tipo de carga es ideal asyncio?', ['Muchas operaciones de E/S concurrentes (requests HTTP, sockets)', 'Cálculo numérico intensivo', 'Procesamiento de imágenes en paralelo', 'Cualquier loop `for` largo'], 'asyncio brilla cuando las tareas pasan la mayor parte del tiempo esperando. Para CPU usa procesos.'),
       fill(`
         import asyncio
 
@@ -707,9 +707,9 @@ export default withTheory(track('python', 'python', [
       tf('Llamar a una función `async def` ejecuta su cuerpo inmediatamente.', false, 'Devuelve un objeto corrutina. No se ejecuta hasta que se le hace `await` o se programa como tarea.'),
     ]),
 
-    lesson('py-gil', 'GIL, hilos y procesos', '', [
-      mc('Tienes que redimensionar 10 000 imágenes (CPU intensivo). ¿Qué usas?', ['`ProcessPoolExecutor`', '`ThreadPoolExecutor`', '`asyncio.gather`', 'Un bucle `for` con `time.sleep`'], 'El trabajo de CPU necesita procesos para usar varios núcleos: los hilos compiten por el GIL.'),
-      mc('Tienes que hacer 500 peticiones HTTP. ¿Qué enfoque es el más adecuado?', ['asyncio o un pool de hilos', 'Un proceso del sistema por cada petición', 'Un bucle secuencial, una petición tras otra', 'Dividir el trabajo entre los núcleos con multiprocessing'], 'Es E/S: el tiempo se va esperando a la red. Hilos o asyncio son ligeros y suficientes; los procesos añaden coste sin beneficio.'),
+    lesson('py-gil', 'GIL, threads y procesos', '', [
+      mc('Tienes que redimensionar 10 000 imágenes (CPU intensivo). ¿Qué usas?', ['`ProcessPoolExecutor`', '`ThreadPoolExecutor`', '`asyncio.gather`', 'Un loop `for` con `time.sleep`'], 'El trabajo de CPU necesita procesos para usar varios núcleos: los threads compiten por el GIL.'),
+      mc('Tienes que hacer 500 requests HTTP. ¿Qué enfoque es el más adecuado?', ['asyncio o un thread pool', 'Un proceso del sistema por cada request', 'Un loop secuencial, un request tras otro', 'Dividir el trabajo entre los núcleos con multiprocessing'], 'Es E/S: el tiempo se va esperando a la red. Threads o asyncio son ligeros y suficientes; los procesos añaden coste sin beneficio.'),
       predict(`
         from concurrent.futures import ThreadPoolExecutor
 
@@ -718,9 +718,9 @@ export default withTheory(track('python', 'python', [
 
         with ThreadPoolExecutor() as pool:
             print(list(pool.map(cuadrado, [1, 2, 3])))`, '[1, 4, 9]', '`pool.map` conserva el orden de entrada.'),
-      tf('El GIL impide que dos hilos de Python ejecuten bytecode exactamente al mismo tiempo.', true, 'Por eso los hilos no aceleran el cómputo puro en CPython.'),
+      tf('El GIL impide que dos threads de Python ejecuten bytecode exactamente al mismo tiempo.', true, 'Por eso los threads no aceleran el cómputo puro en CPython.'),
       match('Empareja cada carga con la herramienta adecuada', [
-        ['Scraping de 1 000 URLs', 'asyncio o hilos'],
+        ['Scraping de 1 000 URLs', 'asyncio o threads'],
         ['Entrenar un modelo en CPU', 'Procesos'],
         ['Servidor con 10 000 websockets', 'asyncio'],
         ['Comprimir muchos archivos', 'ProcessPoolExecutor'],
@@ -745,7 +745,7 @@ export default withTheory(track('python', 'python', [
 
     lesson('py-test', 'Testing con pytest', '', [
       mc('¿Cómo compruebas en pytest que una función lanza `ValueError`?', ['`with pytest.raises(ValueError):`', '`assert ValueError`', '`try: ... except: pass`', '`pytest.expect(ValueError)`'], 'El test falla si dentro del bloque no se lanza esa excepción.'),
-      order('Ordena las fases de un test (patrón AAA)', ['Arrange: preparar los datos', 'Act: ejecutar el código bajo prueba', 'Assert: verificar el resultado']),
+      order('Ordena las fases de un test (patrón AAA)', ['Arrange: preparar los datos', 'Act: ejecutar el código bajo test', 'Assert: verificar el resultado']),
       mc('¿Qué es una fixture?', ['Una función que prepara datos o recursos para los tests', 'Un test que siempre falla', 'Un informe de cobertura', 'Un tipo de aserción'], 'pytest la ejecuta e inyecta su resultado en los tests que la piden por nombre.'),
       fill(`
         import pytest
@@ -753,7 +753,7 @@ export default withTheory(track('python', 'python', [
         @pytest.mark.___("n, esperado", [(1, 1), (2, 4), (3, 9)])
         def test_cuadrado(n, esperado):
             assert n * n == esperado`, ['parametrize'], 'Genera un test independiente por cada tupla de datos.'),
-      mc('Tu función llama a una API de pagos. ¿Cómo la pruebas en un test unitario?', ['Sustituyendo el cliente de la API por un mock', 'Llamando a la API real en cada test', 'No se puede probar', 'Añadiendo `time.sleep` antes de cada llamada'], 'Un test unitario debe ser rápido, determinista y sin efectos externos.'),
+      mc('Tu función llama a una API de pagos. ¿Cómo la pruebas en un unit test?', ['Sustituyendo el cliente de la API por un mock', 'Llamando a la API real en cada test', 'No se puede probar', 'Añadiendo `time.sleep` antes de cada llamada'], 'Un unit test debe ser rápido, determinista y sin efectos externos.'),
       match('Empareja cada tipo de test con su alcance', [
         ['Unitario', 'Una función o clase aislada'],
         ['Integración', 'Varios componentes juntos (p. ej. con la base de datos)'],
@@ -761,8 +761,8 @@ export default withTheory(track('python', 'python', [
       ]),
     ]),
 
-    lesson('py-perf', 'Rendimiento', '', [
-      mc('¿Cuál es la forma eficiente de construir un string a partir de 100 000 fragmentos?', ['`"".join(fragmentos)`', '`s += fragmento` dentro de un bucle', '`s = s + fragmento` dentro de un bucle', '`str(fragmentos)`'], '`join` calcula el tamaño final y copia una sola vez.'),
+    lesson('py-perf', 'Performance', '', [
+      mc('¿Cuál es la forma eficiente de construir un string a partir de 100 000 fragmentos?', ['`"".join(fragmentos)`', '`s += fragmento` dentro de un loop', '`s = s + fragmento` dentro de un loop', '`str(fragmentos)`'], '`join` calcula el tamaño final y copia una sola vez.'),
       mc('`x in coleccion` se ejecuta millones de veces. ¿Qué tipo debe tener `coleccion`?', ['`set`', '`list`', '`tuple`', '`str`'], 'La pertenencia en un set es O(1) de media; en list/tuple es O(n).'),
       predict(`
         from functools import lru_cache
@@ -776,9 +776,9 @@ export default withTheory(track('python', 'python', [
             return n * n
 
         lento(4); lento(4); lento(5)
-        print(llamadas)`, '2', 'La segunda llamada con 4 sale de la caché: el cuerpo solo se ejecuta dos veces.'),
+        print(llamadas)`, '2', 'La segunda llamada con 4 sale de la cache: el cuerpo solo se ejecuta dos veces.'),
       order('Ordena el proceso correcto para optimizar', ['Escribir código correcto y legible', 'Medir con un profiler para encontrar el cuello de botella', 'Optimizar solo ese punto', 'Volver a medir para confirmar la mejora']),
-      tf('`sum(lista)` suele ser más rápido que un bucle `for` que acumula en una variable.', true, 'Las funciones nativas iteran en C, sin el coste del bytecode por elemento.'),
+      tf('`sum(lista)` suele ser más rápido que un loop `for` que acumula en una variable.', true, 'Las funciones nativas iteran en C, sin el coste del bytecode por elemento.'),
       mc('¿Para qué sirve `__slots__` en una clase?', ['Reduce la memoria por instancia al eliminar el `__dict__`', 'Hace los métodos asíncronos', 'Permite herencia múltiple', 'Cifra los atributos'], 'Útil cuando hay millones de instancias pequeñas.'),
     ]),
   ]),

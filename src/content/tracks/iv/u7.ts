@@ -86,7 +86,7 @@ export default [
               explorar(0, objetivo)
               return res`,
         tests: [['sorted(suma_combinaciones([2, 3, 6, 7], 7))', '[[2, 2, 3], [7]]'], ['sorted(suma_combinaciones([2, 3, 5], 8))', '[[2, 2, 2, 2], [2, 3, 3], [3, 5]]'], ['suma_combinaciones([2], 1)', '[]']],
-        hints: ['Para no repetir combinaciones como [2, 3] y [3, 2], decide siempre en orden: desde el índice actual en adelante.', 'Como puedes reutilizar un número, al bajar en la recursión pasa el **mismo** índice `i`, no `i + 1`.', 'Ordena los candidatos: en cuanto uno sea mayor que lo que falta, corta el bucle (poda).'],
+        hints: ['Para no repetir combinaciones como [2, 3] y [3, 2], decide siempre en orden: desde el índice actual en adelante.', 'Como puedes reutilizar un número, al bajar en la recursión pasa el **mismo** índice `i`, no `i + 1`.', 'Ordena los candidatos: en cuanto uno sea mayor que lo que falta, corta el loop (poda).'],
         why: 'Exponencial en el peor caso, pero la poda elimina muchísimas ramas en la práctica.',
       }),
       problem({
@@ -163,7 +163,7 @@ export default [
 
     lesson('iv-dp1', 'Programación dinámica 1D', '', [
       order('Ordena los pasos para diseñar una solución de programación dinámica', ['Definir qué significa dp[i] en una frase', 'Encontrar la recurrencia a partir de estados más pequeños', 'Fijar los casos base', 'Rellenar la tabla en orden y devolver la posición de la respuesta']),
-      mc('¿Cuándo es buena idea la programación dinámica?', ['Cuando la fuerza bruta repite muchos subproblemas idénticos', 'Cuando los datos ya están ordenados', 'Cuando la respuesta es siempre 0 o 1', 'Siempre que haya un bucle'], 'Subproblemas solapados + estructura óptima = DP.'),
+      mc('¿Cuándo es buena idea la programación dinámica?', ['Cuando la fuerza bruta repite muchos subproblemas idénticos', 'Cuando los datos ya están ordenados', 'Cuando la respuesta es siempre 0 o 1', 'Siempre que haya un loop'], 'Subproblemas solapados + estructura óptima = DP.'),
       tf('En la escalera de 1 o 2 pasos, formas(n) = formas(n−1) + formas(n−2).', true, 'El último paso vino del escalón n−1 o del n−2.'),
       problem({
         q: 'Escribe `formas_escalera(n)`: ¿de cuántas formas puedes subir `n` escalones dando pasos de 1 o 2? Debe ser rápido para n = 80.',
@@ -179,7 +179,7 @@ export default [
               return a`,
         tests: [['formas_escalera(1)', '1'], ['formas_escalera(2)', '2'], ['formas_escalera(5)', '8'], ['formas_escalera(80)', '37889062373143906']],
         hints: ['Para llegar al escalón n, el último paso vino del n−1 o del n−2.', 'Solo necesitas los dos valores anteriores en cada momento.'],
-        why: 'O(n) de tiempo y O(1) de espacio. La recursión sin caché sería O(2ⁿ).',
+        why: 'O(n) de tiempo y O(1) de espacio. La recursión sin cache sería O(2ⁿ).',
       }),
       problem({
         q: 'Escribe `robar(casas)`: cada número es el dinero de una casa en una calle. No puedes robar dos casas vecinas. ¿Cuánto puedes conseguir como máximo?',
@@ -235,8 +235,8 @@ export default [
                       colas[i] = x
               return len(colas)`,
         tests: [['subsecuencia_creciente([10, 9, 2, 5, 3, 7, 101, 18])', '4'], ['subsecuencia_creciente([0, 1, 0, 3, 2, 3])', '4'], ['subsecuencia_creciente([7, 7, 7])', '1'], ['subsecuencia_creciente([])', '0'], ['subsecuencia_creciente(list(range(3000)))', '3000']],
-        hints: ['DP clásica: `dp[i]` = la más larga que **termina** en `i` = 1 + el máximo `dp[j]` con `j < i` y `nums[j] < nums[i]`. Eso es O(n²).', 'Para O(n log n): mantén una lista `colas` donde `colas[k]` es el menor final posible de una subsecuencia creciente de largo k + 1.', 'Para cada número, busca con búsqueda binaria dónde va en `colas`: si está al final, la alargas; si no, sustituyes (un final más pequeño siempre es mejor).'],
-        why: 'La versión con búsqueda binaria es O(n log n). La DP cuadrática también es válida en una entrevista si explicas la mejora.',
+        hints: ['DP clásica: `dp[i]` = la más larga que **termina** en `i` = 1 + el máximo `dp[j]` con `j < i` y `nums[j] < nums[i]`. Eso es O(n²).', 'Para O(n log n): mantén una lista `colas` donde `colas[k]` es el menor final posible de una subsecuencia creciente de largo k + 1.', 'Para cada número, busca con binary search dónde va en `colas`: si está al final, la alargas; si no, sustituyes (un final más pequeño siempre es mejor).'],
+        why: 'La versión con binary search es O(n log n). La DP cuadrática también es válida en una entrevista si explicas la mejora.',
       }),
       problem({
         q: 'Escribe `se_puede_partir(s, diccionario)`: True si `s` se puede dividir en una secuencia de palabras del diccionario (se pueden repetir). Ej.: `"leetcode"` con `["leet", "code"]` → True.',

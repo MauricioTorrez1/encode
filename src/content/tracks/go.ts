@@ -61,7 +61,7 @@ export default withTheory(track('go', 'go', [
         for i := ___ 3 {
             fmt.Print(i, " ")
         }`, ['range'], 'Desde Go 1.22 se puede hacer `range` sobre un entero.', '0 1 2'),
-      mc('¿Cuántas palabras clave de bucle tiene Go?', ['Una: `for`', 'Dos: `for` y `while`', 'Tres: `for`, `while` y `do`', 'Una: `loop`'], 'Todas las formas de iterar se escriben con `for`.'),
+      mc('¿Cuántas palabras clave de loop tiene Go?', ['Una: `for`', 'Dos: `for` y `while`', 'Tres: `for`, `while` y `do`', 'Una: `loop`'], 'Todas las formas de iterar se escriben con `for`.'),
       bug(`
         x := 3
         if (x > 2)
@@ -461,9 +461,9 @@ export default withTheory(track('go', 'go', [
             }()
         }
         wg.Wait()
-        fmt.Println(total)`, '5050', 'El `Mutex` evita la condición de carrera sobre `total`.'),
-      tf('Lanzar mil goroutines es costoso, como lanzar mil hilos del sistema operativo.', false, 'Cada goroutine empieza con una pila de pocos KB que crece según se necesita; es barato lanzar cientos de miles.'),
-      mc('¿Qué herramienta detecta condiciones de carrera en Go?', ['`go run -race` / `go test -race`', '`go vet` únicamente', '`gofmt`', '`go mod tidy`'], 'El *race detector* instrumenta el programa y avisa de accesos concurrentes sin sincronizar.'),
+        fmt.Println(total)`, '5050', 'El `Mutex` evita la race condition sobre `total`.'),
+      tf('Lanzar mil goroutines es costoso, como lanzar mil threads del sistema operativo.', false, 'Cada goroutine empieza con un stack de pocos KB que crece según se necesita; es barato lanzar cientos de miles.'),
+      mc('¿Qué herramienta detecta race conditions en Go?', ['`go run -race` / `go test -race`', '`go vet` únicamente', '`gofmt`', '`go mod tidy`'], 'El *race detector* instrumenta el programa y avisa de accesos concurrentes sin sincronizar.'),
     ]),
 
     lesson('go-chan', 'Channels', '', [
@@ -508,7 +508,7 @@ export default withTheory(track('go', 'go', [
             ch := make(chan int)
             ch <- 1
             fmt.Println(<-ch)
-        }`, 3, 'Con un channel sin búfer, el envío bloquea esperando a un receptor que nunca llega: *deadlock*.'),
+        }`, 3, 'Con un channel sin buffer, el envío bloquea esperando a un receptor que nunca llega: *deadlock*.'),
       mc('¿Quién debería cerrar un channel?', ['El emisor, cuando no enviará más', 'El receptor', 'Cualquiera, da igual', 'Nadie: se cierra solo'], 'Cerrar un channel dos veces, o enviar a uno cerrado, provoca *panic*.'),
       fill(`
         func main() {
@@ -601,7 +601,7 @@ export default withTheory(track('go', 'go', [
                 fmt.Println("tarde")
             }
         }`, 'context deadline exceeded'),
-      mc('¿Dónde debe ir `context.Context` en la firma de una función?', ['Como primer parámetro', 'Como último parámetro', 'Como campo de un struct', 'Como variable global'], 'Es la convención de toda la biblioteca estándar y del ecosistema.'),
+      mc('¿Dónde debe ir `context.Context` en la firma de una función?', ['Como primer parámetro', 'Como último parámetro', 'Como campo de un struct', 'Como variable global'], 'Es la convención de toda la librería estándar y del ecosistema.'),
       mc('¿Por qué hacer `defer cancel()` justo después de crear un contexto con timeout?', ['Libera los recursos asociados aunque no se llegue al plazo', 'Para que el timeout dure más', 'Para evitar que otras goroutines lo usen', 'Es solo una costumbre sin efecto'], 'Sin `cancel`, el temporizador y los hijos del contexto siguen vivos hasta que vence.'),
       fill(`
         func trabajar(ctx context.Context) string {
@@ -618,12 +618,12 @@ export default withTheory(track('go', 'go', [
             cancel()
             fmt.Println(trabajar(ctx))
         }`, ['Done'], undefined, 'cancelado'),
-      tf('Cancelar un contexto padre cancela también a todos sus contextos hijos.', true, 'Así se detiene en cascada todo el trabajo asociado a una petición.'),
+      tf('Cancelar un contexto padre cancela también a todos sus contextos hijos.', true, 'Así se detiene en cascada todo el trabajo asociado a un request.'),
     ]),
   ]),
 
-  unit('go4', 'Go profesional', 'experto', 'Genéricos, testing, HTTP/JSON y rendimiento: Go en producción.', [
-    lesson('go-gen', 'Genéricos', '', [
+  unit('go4', 'Go profesional', 'experto', 'Generics, testing, HTTP/JSON y performance: Go en producción.', [
+    lesson('go-gen', 'Generics', '', [
       predict(`
         func Sumar[T int | float64](xs []T) T {
             var total T
@@ -689,7 +689,7 @@ export default withTheory(track('go', 'go', [
       mc('¿Qué es un *table-driven test*?', ['Un test que recorre una tabla de casos (entrada y resultado esperado)', 'Un test de una base de datos', 'Un test que solo se ejecuta en Linux', 'Un test generado automáticamente'], 'Es el estilo idiomático en Go: añadir un caso es añadir una fila.'),
       match('Empareja cada herramienta con su función', [
         ['`go vet`', 'Detecta construcciones sospechosas'],
-        ['`go test -race`', 'Detecta condiciones de carrera'],
+        ['`go test -race`', 'Detecta race conditions'],
         ['`go mod tidy`', 'Sincroniza las dependencias del go.mod'],
         ['`go build`', 'Compila el programa a un binario'],
       ]),
@@ -739,7 +739,7 @@ export default withTheory(track('go', 'go', [
       mc('¿Qué riesgo tiene `http.ListenAndServe` con un `http.Server` sin timeouts configurados?', ['Un cliente lento puede mantener conexiones abiertas indefinidamente', 'No arranca el servidor', 'Solo acepta una conexión', 'No puede devolver JSON'], 'En producción se configuran `ReadTimeout`, `WriteTimeout` e `IdleTimeout`.'),
     ]),
 
-    lesson('go-perf', 'Rendimiento', '', [
+    lesson('go-perf', 'Performance', '', [
       predict(`
         var sb strings.Builder
         for i := 0; i < 3; i++ {
@@ -750,7 +750,7 @@ export default withTheory(track('go', 'go', [
       mc('¿Qué herramienta muestra qué funciones consumen más CPU?', ['`pprof`', '`gofmt`', '`go vet`', '`go doc`'], '`go tool pprof` analiza perfiles de CPU y memoria.'),
       order('Ordena el proceso correcto de optimización', ['Escribir un benchmark que reproduzca el problema', 'Perfilar para localizar el cuello de botella', 'Optimizar solo ese punto', 'Volver a ejecutar el benchmark para comprobar la mejora']),
       tf('Una variable local siempre vive en el stack en Go.', false, 'Si «escapa» (p. ej. se devuelve su puntero), el compilador la coloca en el heap. `-gcflags=-m` lo muestra.'),
-      mc('¿Para qué sirve `sync.Pool`?', ['Reutilizar objetos temporales para reducir la presión sobre el GC', 'Limitar el número de goroutines', 'Compartir datos entre procesos', 'Hacer un pool de conexiones a la base de datos'], 'Es ideal para búferes que se crean y descartan constantemente.'),
+      mc('¿Para qué sirve `sync.Pool`?', ['Reutilizar objetos temporales para reducir la presión sobre el GC', 'Limitar el número de goroutines', 'Compartir datos entre procesos', 'Hacer un pool de conexiones a la base de datos'], 'Es ideal para buffers que se crean y descartan constantemente.'),
     ]),
   ]),
 ]), theory)

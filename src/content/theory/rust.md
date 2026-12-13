@@ -2,7 +2,7 @@
 
 ## La idea: rápido y seguro a la vez
 
-**Rust** es tan rápido como C o C++, pero el compilador **impide** los errores de memoria más peligrosos (usar memoria liberada, condiciones de carrera) **antes de ejecutar**. Por eso lo usan Mozilla, Microsoft, Amazon, Cloudflare, Discord y el propio kernel de Linux.
+**Rust** es tan rápido como C o C++, pero el compilador **impide** los errores de memoria más peligrosos (usar memoria liberada, race conditions) **antes de ejecutar**. Por eso lo usan Mozilla, Microsoft, Amazon, Cloudflare, Discord y el propio kernel de Linux.
 
 A cambio, el compilador es exigente: al principio te dirá «no» a menudo. Sus mensajes de error son muy buenos y casi siempre te sugieren la solución.
 
@@ -126,7 +126,7 @@ Las dos ramas deben devolver el **mismo tipo**. Sin paréntesis en la condición
 
 ---
 
-## Bucles
+## Loops
 
 ```
 for i in 1..4 {                 // 1, 2, 3 (excluye el 4)
@@ -291,19 +291,19 @@ fn main() {
 
 === rs-own ===
 
-## La idea: cada valor tiene un único dueño
+## La idea: cada valor tiene un único owner
 
 Este es **el** concepto de Rust. Sin entenderlo, el compilador parece caprichoso; entendiéndolo, todo encaja.
 
-En otros lenguajes, o liberas la memoria a mano (C, propenso a errores) o lo hace un **recolector de basura** (Java, Python, Go; cuesta rendimiento). Rust usa un tercer camino: **ownership** (propiedad).
+En otros lenguajes, o liberas la memoria a mano (C, propenso a errores) o lo hace un **garbage collector** (Java, Python, Go; cuesta performance). Rust usa un tercer camino: **ownership** (propiedad).
 
 Tres reglas:
 
-1. Cada valor tiene **un dueño** (una variable).
-2. Solo puede haber **un dueño a la vez**.
-3. Cuando el dueño sale de su ámbito (la llave `}`), el valor **se libera** automáticamente.
+1. Cada valor tiene **un owner** (una variable).
+2. Solo puede haber **un owner a la vez**.
+3. Cuando el owner sale de su ámbito (la llave `}`), el valor **se libera** automáticamente.
 
-> Es como un libro de la biblioteca: solo una persona lo tiene en préstamo. Cuando lo devuelve, deja de ser suyo.
+> Es como un libro de la biblioteca: solo una persona lo tiene en borrow. Cuando lo devuelve, deja de ser suyo.
 
 ---
 
@@ -376,16 +376,16 @@ fn main() {
 4
 ```
 
-Mover y devolver todo el rato sería incomodísimo. Por eso existe el **préstamo** (*borrowing*), la siguiente lección.
+Mover y devolver todo el rato sería incomodísimo. Por eso existe el **borrowing** (*préstamo*), la siguiente lección.
 
 ---
 
 ## Resumen
 
-- Cada valor tiene un único dueño; al salir de ámbito, se libera.
+- Cada valor tiene un único owner; al salir de ámbito, se libera.
 - Asignar o pasar un `String`/`Vec` lo **mueve**; el original queda inválido.
 - Los tipos simples (`Copy`) se copian; `.clone()` copia explícitamente lo demás.
-- Sin recolector de basura y sin liberar a mano.
+- Sin garbage collector y sin liberar a mano.
 
 ?> «¿Qué es ownership y qué problema resuelve?» es la pregunta clásica en entrevistas de Rust.
 
@@ -413,10 +413,10 @@ encode tiene 6 letras
 
 ---
 
-## Préstamos de lectura y de escritura
+## Borrows de lectura y de escritura
 
-- `&T`: **préstamo compartido**: solo lectura. Puede haber **muchos** a la vez.
-- `&mut T`: **préstamo exclusivo**: lectura y escritura. Solo **uno** a la vez.
+- `&T`: **borrow compartido**: solo lectura. Puede haber **muchos** a la vez.
+- `&mut T`: **borrow exclusivo**: lectura y escritura. Solo **uno** a la vez.
 
 ```
 fn exclamar(s: &mut String) {
@@ -447,7 +447,7 @@ En cualquier momento puedes tener:
 
 > Como un documento compartido: muchos pueden leerlo a la vez, pero si alguien lo está editando, nadie más puede leer ni editar hasta que termine.
 
-Esta regla elimina **en compilación** las condiciones de carrera y errores como modificar una lista mientras la recorres:
+Esta regla elimina **en compilación** las race conditions y errores como modificar una lista mientras la recorres:
 
 ```rust
 let mut v = vec![1, 2, 3];
@@ -692,7 +692,7 @@ fizzbuzz
 
 ## La idea: sin null ni excepciones
 
-Rust **no tiene `null`** ni **excepciones**. En su lugar usa dos enums de la biblioteca estándar, y el compilador te **obliga** a tratar los dos casos.
+Rust **no tiene `null`** ni **excepciones**. En su lugar usa dos enums de la librería estándar, y el compilador te **obliga** a tratar los dos casos.
 
 ```rust
 enum Option<T> { Some(T), None }        // puede que no haya valor
@@ -868,7 +868,7 @@ hola mundo | hola | HOLA MUNDO
 | Lista dinámica | `Vec<T>` |
 | Clave → valor | `HashMap` / `BTreeMap` (ordenado) |
 | Sin duplicados | `HashSet` / `BTreeSet` |
-| Cola por ambos extremos | `VecDeque` |
+| Queue por ambos extremos | `VecDeque` |
 | Texto propio / vista | `String` / `&str` |
 
 === rs-err ===
@@ -880,7 +880,7 @@ Rust distingue dos tipos de errores:
 - **Irrecuperables**: un bug, un estado imposible. Se usa `panic!` y el programa se detiene.
 - **Recuperables**: un archivo que no existe, un dato mal formado. Se devuelve un `Result` y quien llama decide.
 
-En una biblioteca o servicio serio, casi todo debe ser `Result`.
+En una librería o servicio serio, casi todo debe ser `Result`.
 
 ---
 
@@ -972,7 +972,7 @@ true
 
 Escribir todo esto a mano es repetitivo, así que se usan dos crates muy populares:
 
-- **`thiserror`** (en **bibliotecas**): genera `Display` y `From` con anotaciones: `#[error("no queda stock de {0}")]`.
+- **`thiserror`** (en **librerías**): genera `Display` y `From` con anotaciones: `#[error("no queda stock de {0}")]`.
 - **`anyhow`** (en **aplicaciones**): un `anyhow::Result<T>` que acepta cualquier error y permite añadir contexto: `.context("leyendo la configuración")?`.
 
 `Box<dyn std::error::Error>` es la opción sin dependencias para aceptar «cualquier error».
@@ -984,7 +984,7 @@ Escribir todo esto a mano es repetitivo, así que se usan dos crates muy popular
 - `panic!` para bugs; `Result` para lo recuperable.
 - Un `enum` de errores + `Display` para mensajes claros.
 - `From` para que `?` convierta errores automáticamente.
-- `thiserror` en bibliotecas, `anyhow` en aplicaciones.
+- `thiserror` en librerías, `anyhow` en aplicaciones.
 
 === rs-trait ===
 
@@ -1053,12 +1053,12 @@ fn main() {
 7
 ```
 
-- **`impl Trait`** / genéricos: el compilador genera código especializado. **Coste cero** en ejecución.
+- **`impl Trait`** / generics: el compilador genera código especializado. **Coste cero** en ejecución.
 - **`dyn Trait`**: se decide en ejecución (una tabla de punteros). Permite mezclar tipos distintos en una misma colección.
 
 ---
 
-## Los traits de la biblioteca estándar
+## Los traits de la librería estándar
 
 | Trait | Te da |
 |---|---|
@@ -1104,7 +1104,7 @@ fn main() {
 
 ## La idea: escribir una vez para muchos tipos
 
-Los **genéricos** permiten escribir funciones y tipos que funcionan con cualquier tipo que cumpla ciertas condiciones (**límites de trait**):
+Los **generics** permiten escribir funciones y tipos que funcionan con cualquier tipo que cumpla ciertas condiciones (**límites de trait**):
 
 ```
 fn mayor<T: PartialOrd>(a: T, b: T) -> T {
@@ -1163,9 +1163,9 @@ fn main() {
 
 ## Monomorfización: sin coste
 
-Cuando usas `mayor` con `i32` y con `f64`, el compilador genera **dos versiones** especializadas, como si las hubieras escrito a mano. Por eso los genéricos de Rust no cuestan nada en ejecución.
+Cuando usas `mayor` con `i32` y con `f64`, el compilador genera **dos versiones** especializadas, como si las hubieras escrito a mano. Por eso los generics de Rust no cuestan nada en ejecución.
 
-`Option<T>`, `Result<T, E>`, `Vec<T>` y `HashMap<K, V>` son genéricos de la biblioteca estándar.
+`Option<T>`, `Result<T, E>`, `Vec<T>` y `HashMap<K, V>` son genéricos de la librería estándar.
 
 > El precio de la monomorfización: binarios algo más grandes y compilación algo más lenta. Por eso a veces se prefiere `dyn Trait`.
 
@@ -1271,7 +1271,7 @@ Llamadme Ismael (2 palabras)
 
 ## La idea: cadenas de transformaciones
 
-Los **iteradores** de Rust permiten procesar colecciones encadenando operaciones, y compilan a código **tan rápido como un bucle escrito a mano** (*abstracciones de coste cero*).
+Los **iteradores** de Rust permiten procesar colecciones encadenando operaciones, y compilan a código **tan rápido como un loop escrito a mano** (*abstracciones de coste cero*).
 
 ```
 let numeros = vec![1, 2, 3, 4, 5, 6];
@@ -1365,7 +1365,7 @@ println!("{contador}");
 2
 ```
 
-`move` antes de la closure (`move || ...`) hace que se **apropie** de lo que captura: necesario al enviarla a otro hilo.
+`move` antes de la closure (`move || ...`) hace que se **apropie** de lo que captura: necesario al enviarla a otro thread.
 
 ---
 
@@ -1380,21 +1380,21 @@ println!("{contador}");
 
 ## La idea: punteros con superpoderes
 
-A veces las reglas de un único dueño se quedan cortas: necesitas un tipo recursivo, varios dueños o modificar algo compartido. Para eso existen los **smart pointers**: structs que se comportan como punteros y añaden capacidades.
+A veces las reglas de un único owner se quedan cortas: necesitas un tipo recursivo, varios owners o modificar algo compartido. Para eso existen los **smart pointers**: structs que se comportan como punteros y añaden capacidades.
 
 | Tipo | Para qué |
 |---|---|
-| `Box<T>` | Guardar un valor en el heap con un solo dueño |
-| `Rc<T>` | Varios dueños (un solo hilo) |
-| `Arc<T>` | Varios dueños entre hilos |
+| `Box<T>` | Guardar un valor en el heap con un solo owner |
+| `Rc<T>` | Varios owners (un solo thread) |
+| `Arc<T>` | Varios owners entre threads |
 | `RefCell<T>` | Modificar algo aunque esté prestado (comprobado en ejecución) |
-| `Mutex<T>` | Modificar algo compartido entre hilos |
+| `Mutex<T>` | Modificar algo compartido entre threads |
 
 ---
 
 ## Box: tipos recursivos
 
-Una lista enlazada contiene otra lista dentro. El compilador necesita saber el tamaño de cada tipo, y un tipo que se contiene a sí mismo sería infinito. `Box` lo resuelve: guarda el contenido en el heap y el struct solo tiene un puntero (de tamaño fijo).
+Una linked list contiene otra lista dentro. El compilador necesita saber el tamaño de cada tipo, y un tipo que se contiene a sí mismo sería infinito. `Box` lo resuelve: guarda el contenido en el heap y el struct solo tiene un puntero (de tamaño fijo).
 
 ```
 enum Lista {
@@ -1423,7 +1423,7 @@ fn main() {
 
 ## Rc y RefCell: compartir y modificar
 
-`Rc` (*reference counted*) cuenta cuántos dueños hay; el valor se libera cuando el contador llega a cero. `RefCell` permite modificar el contenido aunque haya varias referencias, comprobando las reglas de préstamo **en ejecución**.
+`Rc` (*reference counted*) cuenta cuántos owners hay; el valor se libera cuando el contador llega a cero. `RefCell` permite modificar el contenido aunque haya varias referencias, comprobando las reglas de borrow **en ejecución**.
 
 ```
 use std::cell::RefCell;
@@ -1449,16 +1449,16 @@ dueños: 2
 
 ## Resumen
 
-- `Box`: heap y un dueño; imprescindible para tipos recursivos y `dyn Trait`.
-- `Rc` + `RefCell`: varios dueños y mutabilidad en un hilo.
-- `Arc` + `Mutex`: lo mismo entre hilos.
+- `Box`: heap y un owner; imprescindible para tipos recursivos y `dyn Trait`.
+- `Rc` + `RefCell`: varios owners y mutabilidad en un thread.
+- `Arc` + `Mutex`: lo mismo entre threads.
 - Los smart pointers se liberan solos cuando ya nadie los usa.
 
 === rs-conc ===
 
 ## La idea: concurrencia sin miedo
 
-En la mayoría de lenguajes, las condiciones de carrera aparecen en producción, de madrugada. En Rust, el sistema de tipos las convierte en **errores de compilación**. A eso lo llaman «*fearless concurrency*».
+En la mayoría de lenguajes, las race conditions aparecen en producción, de madrugada. En Rust, el sistema de tipos las convierte en **errores de compilación**. A eso lo llaman «*fearless concurrency*».
 
 ```
 use std::thread;
@@ -1476,16 +1476,16 @@ fn main() {
 [1, 4, 9]
 ```
 
-`join()` espera a que el hilo termine y devuelve su resultado.
+`join()` espera a que el thread termine y devuelve su resultado.
 
 ---
 
 ## Compartir estado: Arc y Mutex
 
-Para que varios hilos modifiquen el mismo dato:
+Para que varios threads modifiquen el mismo dato:
 
-- **`Arc`** (*atomic reference counting*): varios dueños, seguro entre hilos.
-- **`Mutex`**: solo un hilo a la vez puede acceder al contenido.
+- **`Arc`** (*atomic reference counting*): varios owners, seguro entre threads.
+- **`Mutex`**: solo un thread a la vez puede acceder al contenido.
 
 ```
 use std::sync::{Arc, Mutex};
@@ -1513,13 +1513,13 @@ fn main() {
 4000
 ```
 
-Si intentas compartir un `Rc` (no seguro entre hilos) o modificar sin `Mutex`, **no compila**. Lo garantizan los traits `Send` y `Sync`.
+Si intentas compartir un `Rc` (no seguro entre threads) o modificar sin `Mutex`, **no compila**. Lo garantizan los traits `Send` y `Sync`.
 
 ---
 
-## Canales
+## Channels
 
-Como en Go, puedes comunicar hilos pasando mensajes por un **canal** en lugar de compartir memoria:
+Como en Go, puedes comunicar threads pasando mensajes por un **channel** en lugar de compartir memoria:
 
 ```
 use std::sync::mpsc;
@@ -1542,7 +1542,7 @@ fn main() {
 [10, 20, 30]
 ```
 
-**`thread::scope`** permite hilos que **prestan** datos locales sin `Arc`, porque garantiza que terminan antes de salir del bloque. Para paralelizar cálculos sobre colecciones, la crate **rayon** cambia `.iter()` por `.par_iter()`.
+**`thread::scope`** permite threads que **prestan** datos locales sin `Arc`, porque garantiza que terminan antes de salir del bloque. Para paralelizar cálculos sobre colecciones, la crate **rayon** cambia `.iter()` por `.par_iter()`.
 
 ---
 
@@ -1550,14 +1550,14 @@ fn main() {
 
 - `thread::spawn(move || ...)` y `join()`.
 - `Arc<Mutex<T>>` para estado compartido y mutable.
-- Canales `mpsc` para pasar mensajes.
+- Channels `mpsc` para pasar mensajes.
 - `Send` y `Sync` hacen que las carreras de datos no compilen.
 
 === rs-async ===
 
 ## La idea: miles de esperas a la vez
 
-Para un servidor que atiende miles de conexiones de red, un hilo por conexión es caro. **async/await** permite que un puñado de hilos gestione miles de tareas que pasan la mayor parte del tiempo **esperando** (red, base de datos).
+Para un servidor que atiende miles de conexiones de red, un thread por conexión es caro. **async/await** permite que un puñado de threads gestione miles de tareas que pasan la mayor parte del tiempo **esperando** (red, base de datos).
 
 ```rust
 async fn descargar(url: &str) -> String {
@@ -1600,10 +1600,10 @@ async fn main() {
 
 ## Reglas para no equivocarse
 
-!> Nunca hagas trabajo **bloqueante** dentro de una tarea async (`std::thread::sleep`, leer archivos con la API normal, cálculos de varios segundos): congelas el hilo y todas las tareas que comparte. Usa las versiones async (`tokio::time::sleep`, `tokio::fs`) o `tokio::task::spawn_blocking` para el trabajo pesado.
+!> Nunca hagas trabajo **bloqueante** dentro de una tarea async (`std::thread::sleep`, leer archivos con la API normal, cálculos de varios segundos): congelas el thread y todas las tareas que comparte. Usa las versiones async (`tokio::time::sleep`, `tokio::fs`) o `tokio::task::spawn_blocking` para el trabajo pesado.
 
 - async es para **E/S concurrente**: servidores web (Axum, Actix), clientes HTTP (reqwest), bases de datos (sqlx).
-- Para **cálculo intensivo**, usa hilos o rayon.
+- Para **cálculo intensivo**, usa threads o rayon.
 
 Este código de ejemplo necesita la dependencia `tokio`, así que no se ejecuta aquí; lo probarías en un proyecto con `cargo add tokio --features full`.
 
@@ -1611,10 +1611,10 @@ Este código de ejemplo necesita la dependencia `tokio`, así que no se ejecuta 
 
 ## Resumen
 
-- `async fn` devuelve un `Future`; `.await` espera sin bloquear el hilo.
+- `async fn` devuelve un `Future`; `.await` espera sin bloquear el thread.
 - Hace falta un runtime: Tokio.
 - `join!`, `spawn`, `select!` para coordinar tareas.
-- Nada bloqueante dentro de async; async para E/S, hilos para CPU.
+- Nada bloqueante dentro de async; async para E/S, threads para CPU.
 
 === rs-cargo ===
 
@@ -1676,7 +1676,7 @@ En proyectos reales cada módulo va en su archivo (`src/banco.rs`) y se declara 
 
 ## Tests junto al código
 
-Los tests unitarios viven en el mismo archivo, en un módulo que solo se compila al testear:
+Los unit tests viven en el mismo archivo, en un módulo que solo se compila al testear:
 
 ```rust
 pub fn sumar(a: i32, b: i32) -> i32 { a + b }

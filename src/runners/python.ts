@@ -37,7 +37,7 @@ export async function runPython(code: string, tests: [string, string][] = [], pr
     const timer = setTimeout(() => {
       w.removeEventListener('message', onMsg)
       kill()
-      resolve({ stdout: '', tests: [], error: 'Tiempo agotado: ¿hay un bucle infinito? El intérprete se reinició.' })
+      resolve({ stdout: '', tests: [], error: 'Timeout: ¿hay un loop infinito? El intérprete se reinició.' })
     }, RUN_TIMEOUT)
     const onMsg = (e: MessageEvent) => {
       if (e.data.id !== id) return
