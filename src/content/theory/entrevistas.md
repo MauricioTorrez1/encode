@@ -1482,6 +1482,17 @@ print(list(cache))
 ['a', 'c']
 ```
 
+---
+
+## Otras estructuras que te pueden pedir
+
+- **Almacén con versiones en el tiempo**: guardar `(clave, valor, instante)` y consultar «el valor vigente en el instante t». Para cada clave, una lista de instantes ordenada + **búsqueda binaria**.
+- **Contador de visitas recientes** o **limitador de peticiones** (*rate limiter*): una **cola** con los instantes; al consultar, descartas los que salieron de la ventana.
+- **Pila con mínimo**: cada elemento guarda el mínimo en su momento.
+- **Mediana en flujo**: dos heaps.
+
+La pregunta que siempre debes hacerte: **¿qué operación tiene que ser rápida, y qué estructura (o combinación) la hace rápida?**
+
 ?> en la entrevista, si usas `OrderedDict`, menciona que por dentro es un diccionario más una lista doblemente enlazada; te pueden pedir que lo implementes a mano.
 
 === iv-sysdesign ===
@@ -1516,6 +1527,20 @@ Estructura recomendada:
 > La ruta **Diseño de sistemas** desarrolla cada pieza a fondo. Aquí practicas el formato de la entrevista.
 
 !> Errores comunes: lanzarte a dibujar sin aclarar requisitos, no hacer estimaciones, y llenar el diagrama de tecnologías sin justificar por qué.
+
+---
+
+## Un ejemplo de estimación en voz alta
+
+«Diseña un acortador de URLs con 100 millones de URLs nuevas al mes»:
+
+```text
+Escrituras: 100 M / (30 días × 86 400 s) ≈ 40 por segundo
+Lecturas (100:1): ≈ 4 000 por segundo; picos ×3 ≈ 12 000
+Almacenamiento: 100 M × 12 meses × 5 años × 500 B ≈ 3 TB
+```
+
+Conclusión que dices en voz alta: «Es un sistema de muchas lecturas: pondré una caché delante de la base de datos. 3 TB caben en una base de datos particionada por el código corto. Las escrituras son pocas, así que no son el cuello de botella».
 
 ?> habla de **compromisos**: «uso caché porque hay 100 lecturas por cada escritura, a cambio de que los datos puedan tener unos segundos de antigüedad».
 

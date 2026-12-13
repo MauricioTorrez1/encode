@@ -172,7 +172,7 @@ export default [
               return res`,
         tests: [['invertir_bits(0b00000010100101000001111010011100)', '0b00111001011110000010100101000000'], ['invertir_bits(1)', '2 ** 31'], ['invertir_bits(0)', '0'], ['invertir_bits(2 ** 32 - 1)', '2 ** 32 - 1']],
         hints: ['Repite 32 veces: toma el último bit de `n` con `n & 1`.', 'Empuja ese bit al resultado: `res = (res << 1) | bit`, y desplaza `n` a la derecha.'],
-        why: 'Siempre 32 iteraciones: O(1).',
+        why: 'Siempre 32 iteraciones, sea cual sea n: O(1) de tiempo y de espacio.',
       }),
       problem({
         q: 'Escribe `sumar_sin_mas(a, b)`: suma dos enteros de **32 bits con signo** sin usar `+` ni `-`. Devuelve el resultado como entero de Python con signo.',
