@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { trackMeta, useContent, type Content } from '../content'
 import { KATAS } from '../content/katas'
-import type { Lesson } from '../content/types'
+import { DIFFICULTY_LABEL, type Lesson } from '../content/types'
 import { grade, solutionText, type Answer } from '../engine/check'
 import { today } from '../engine/dates'
 import { DRILLS } from '../engine/drills'
@@ -12,7 +12,7 @@ import { BOSS_PASS, finishSession, getState, recordAnswer, rollover, type Answer
 import { back, go } from '../router'
 import { confetti } from '../ui/confetti'
 import { ExerciseView, SELF_GRADED, TYPE_LABEL } from '../ui/exercises'
-import { Bar, Chip, CodeBlock, Icon, Key, Mascot, Md, inline } from '../ui/kit'
+import { Bar, Chip, CodeBlock, Icon, Key, Mascot, Md, Theory, inline, splitPages } from '../ui/kit'
 import { sfx } from '../ui/sound'
 
 interface Plan { kind: SessionKind; ref?: string; trackId?: string; title: string; items: Item[]; lesson?: Lesson; exit: string; free?: boolean }
@@ -77,6 +77,11 @@ function Empty({ title, text }: { title: string; text: string }) {
 
 function Player({ plan, onRetry }: { plan: Plan; onRetry: () => void }) {
   const [phase, setPhase] = useState<'intro' | 'play' | 'done'>(plan.lesson ? 'intro' : 'play')
+  const pages = useMemo(() => (plan.lesson ? splitPages(plan.lesson.theory) : []), [plan.lesson])
+  const [page, setPage] = useState(0)
+  const nextPage = useCallback(() => {
+    if (page + 1 < pages.length) { setPage(page + 1); window.scrollTo(0, 0) } else setPhase('play')
+  }, [page, pages.length])
   const [queue, setQueue] = useState<Item[]>(plan.items)
   const [pos, setPos] = useState(0)
   const [answer, setAnswer] = useState<Answer | null>(null)
@@ -144,13 +149,13 @@ function Player({ plan, onRetry }: { plan: Plan; onRetry: () => void }) {
       if (el.closest?.('.term, .editor')) return
       if (el instanceof HTMLButtonElement && !el.classList.contains('opt')) return
       e.preventDefault()
-      if (phase === 'intro') setPhase('play')
+      if (phase === 'intro') nextPage()
       else if (result !== null) next()
       else check()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [phase, result, next, check, quitting, notes])
+  }, [phase, result, next, check, quitting, notes, nextPage])
 
   if (phase === 'done' && summary) return <SummaryView plan={plan} sum={summary} seconds={Math.round((Date.now() - start.current) / 1000)} onRetry={onRetry} />
 
@@ -165,15 +170,28 @@ function Player({ plan, onRetry }: { plan: Plan; onRetry: () => void }) {
   )
 
   if (phase === 'intro' && plan.lesson) {
+    const p = pages[page] ?? { body: '' }
+    const last = page === pages.length - 1
+    const alreadyDone = (getState().lessons[plan.lesson.id]?.done ?? 0) > 0
     return (
       <div className="session">
         {header}
-        <main className="session-body">
-          <div className="eyebrow">Concepto · {trackMeta(plan.lesson.trackId).name}</div>
-          <h1 className="session-title">{plan.lesson.title}</h1>
-          <Md text={plan.lesson.theory} lang={trackMeta(plan.lesson.trackId).lang} />
+        <main className="session-body" key={`page-${page}`}>
+          <div className="row between">
+            <span className="eyebrow">Concepto · {trackMeta(plan.lesson.trackId).name}{pages.length > 1 ? ` · ${page + 1}/${pages.length}` : ''}</span>
+            {(alreadyDone || pages.length > 2) && !last && <button type="button" className="linkbtn" onClick={() => setPhase('play')}>Ir a practicar</button>}
+          </div>
+          {page === 0 && <h1 className="session-title">{plan.lesson.title}</h1>}
+          {p.title && <h2 className={page === 0 ? 'theory-h' : 'page-h'}>{p.title}</h2>}
+          <Md text={p.body} lang={trackMeta(plan.lesson.trackId).lang} />
         </main>
-        <footer className="session-foot"><div className="session-foot-in"><span /><Key size="lg" onClick={() => setPhase('play')}>Practicar <Icon name="right" size={20} /></Key></div></footer>
+        <footer className="session-foot">
+          <div className="session-foot-in">
+            {page > 0 ? <Key variant="ghost" onClick={() => { setPage(page - 1); window.scrollTo(0, 0) }}><Icon name="chevLeft" size={18} /> Atrás</Key> : <span />}
+            {pages.length > 1 && <div className="pages-dots" aria-hidden>{pages.map((_, i) => <span key={i} className={i === page ? 'on' : i < page ? 'seen' : ''} />)}</div>}
+            <Key size="lg" onClick={nextPage}>{last ? <>Practicar <Icon name="right" size={20} /></> : <>Siguiente <Icon name="right" size={20} /></>}</Key>
+          </div>
+        </footer>
       </div>
     )
   }
@@ -188,6 +206,7 @@ function Player({ plan, onRetry }: { plan: Plan; onRetry: () => void }) {
         <div className="row gap wrap">
           <span className="eyebrow">{TYPE_LABEL[ex.t]}</span>
           {meta && plan.kind !== 'lesson' && <Chip color={meta.color}>{meta.name}</Chip>}
+          {ex.t === 'code' && ex.level && <span className={`lvl lvl-${ex.level}`}>{DIFFICULTY_LABEL[ex.level]}</span>}
           {retry && <Chip icon="redo">Otra oportunidad</Chip>}
         </div>
         <h2 className="q">{inline(ex.q)}</h2>
@@ -221,7 +240,7 @@ function Player({ plan, onRetry }: { plan: Plan; onRetry: () => void }) {
         <div className="modal" onClick={() => setNotes(false)}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="row between"><h3>{plan.lesson.title}</h3><button type="button" className="iconbtn" aria-label="Cerrar" onClick={() => setNotes(false)}><Icon name="x" /></button></div>
-            <Md text={plan.lesson.theory} lang={trackMeta(plan.lesson.trackId).lang} />
+            <Theory text={plan.lesson.theory} lang={trackMeta(plan.lesson.trackId).lang} />
           </div>
         </div>
       )}

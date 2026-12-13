@@ -2,21 +2,13 @@
 import { describe, expect, it } from 'vitest'
 import { KATAS } from '../src/content/katas'
 import { indexContent } from '../src/content'
-import fund from '../src/content/tracks/fund'
-import git from '../src/content/tracks/git'
-import go from '../src/content/tracks/go'
-import ingles from '../src/content/tracks/ingles'
-import java from '../src/content/tracks/java'
-import python from '../src/content/tracks/python'
-import redes from '../src/content/tracks/redes'
-import rust from '../src/content/tracks/rust'
-import sistemas from '../src/content/tracks/sistemas'
+import { ALL_TRACKS } from '../src/content/all'
 import type { Ex } from '../src/content/types'
 import { scenario } from '../src/git/engine'
 import { ALT } from '../src/runners/wrap'
 import { grade, type Answer } from '../src/engine/check'
 
-const tracks = [fund, python, java, go, rust, git, redes, sistemas, ingles]
+const tracks = ALL_TRACKS
 const content = indexContent(tracks)
 const all = [...content.ex.values()]
 

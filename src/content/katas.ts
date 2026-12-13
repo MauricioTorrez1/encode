@@ -1,13 +1,13 @@
 // Katas: problemas clásicos con tests reales (Python en el navegador).
 import { dedent } from './dsl'
-import type { CodeEx } from './types'
+import type { CodeEx, Difficulty } from './types'
 import { hashStr } from '../engine/rng'
 
-export interface Kata { id: string; title: string; level: 1 | 2 | 3; ex: CodeEx }
+export interface Kata { id: string; title: string; level: Difficulty; ex: CodeEx }
 
-const k = (id: string, title: string, level: 1 | 2 | 3, q: string, starter: string, solution: string, tests: [string, string][], why?: string): Kata => ({
+const k = (id: string, title: string, level: Difficulty, q: string, starter: string, solution: string, tests: [string, string][], why?: string): Kata => ({
   id, title, level,
-  ex: { id: `kata:${id}`, t: 'code', lang: 'python', q, starter: dedent(starter), solution: dedent(solution), tests, why },
+  ex: { id: `kata:${id}`, t: 'code', lang: 'python', level, q, starter: dedent(starter), solution: dedent(solution), tests, why },
 })
 
 export const KATAS: Kata[] = [

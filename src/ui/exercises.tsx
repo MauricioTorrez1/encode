@@ -239,6 +239,8 @@ function CodeLab({ ex, checked, submit }: ExProps<CodeEx>) {
   const [src, setSrc] = useState(ex.starter)
   const [run, setRun] = useState<RunState>({ kind: 'idle' })
   const [reveal, setReveal] = useState(false)
+  const [hintsShown, setHintsShown] = useState(0)
+  const hints = ex.hints ?? []
   const isPy = ex.lang === 'python'
   useEffect(() => { if (isPy) warmPython() }, [isPy])
 
@@ -264,10 +266,18 @@ function CodeLab({ ex, checked, submit }: ExProps<CodeEx>) {
       <Editor value={src} onChange={setSrc} lang={ex.lang} disabled={checked} />
       {ex.out !== undefined && <div className="lab-expect"><span className="field-label">Salida esperada</span><pre className="code out">{ex.out}</pre></div>}
       {!checked && (
-        <div className="row gap">
+        <div className="row gap wrap">
           <Key onClick={execute} disabled={run.kind === 'running'}><Icon name="play" size={18} fill /> {run.kind === 'running' ? 'Ejecutando…' : 'Ejecutar'}</Key>
+          {hintsShown < hints.length && <Key variant="ghost" onClick={() => setHintsShown(hintsShown + 1)}><Icon name="bulb" size={18} /> Pista {hintsShown + 1}/{hints.length}</Key>}
           <Key variant="ghost" onClick={() => setSrc(ex.starter)}><Icon name="redo" size={18} /> Reiniciar</Key>
-          {!reveal && <Key variant="ghost" onClick={() => setReveal(true)}><Icon name="eye" size={18} /> Ver solución</Key>}
+          {!reveal && (hintsShown >= hints.length || run.kind !== 'idle') && <Key variant="ghost" onClick={() => setReveal(true)}><Icon name="eye" size={18} /> Ver solución</Key>}
+        </div>
+      )}
+      {hintsShown > 0 && (
+        <div className="hint-box">
+          {hints.slice(0, hintsShown).map((h, i) => (
+            <div key={i} className="hint-item"><Icon name="bulb" size={18} /><p><span className="hint-n">PISTA {i + 1} · </span>{inline(h)}</p></div>
+          ))}
         </div>
       )}
       {run.kind === 'running' && <p className="hint">{run.note}</p>}

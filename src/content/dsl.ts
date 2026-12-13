@@ -2,7 +2,7 @@
 // `track()` asigna ids estables (`<lessonId>#<n>`) y el lenguaje por defecto de la ruta.
 import type { GitSim } from '../git/engine'
 import type {
-  AskEx, BugEx, CodeEx, Ex, FillEx, GitEx, Lang, Lesson, Level, ListenEx, MatchEx, McEx, NumEx,
+  AskEx, BugEx, CodeEx, Difficulty, Ex, FillEx, GitEx, Lang, Lesson, Level, ListenEx, MatchEx, McEx, NumEx,
   OrderEx, ParsonsEx, PredictEx, Track, Unit, WordsEx,
 } from './types'
 
@@ -65,6 +65,13 @@ export const code = (
 ): Draft<CodeEx> => ({
   t: 'code', q, starter: dedent(starter), solution: dedent(solution), why,
   ...(typeof check === 'string' ? { out: dedent(check) } : { tests: check }),
+})
+
+/** Problema de entrevista: código Python con tests, nivel de 1 a 5 y pistas progresivas. */
+export const problem = (p: {
+  q: string; level: Difficulty; starter: string; solution: string; tests: [string, string][]; hints: string[]; why: string
+}): Draft<CodeEx> => ({
+  t: 'code', q: p.q, level: p.level, starter: dedent(p.starter), solution: dedent(p.solution), tests: p.tests, hints: p.hints, why: p.why, lang: 'python',
 })
 
 export const git = (

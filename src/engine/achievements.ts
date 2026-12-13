@@ -15,7 +15,7 @@ export interface AchievementDef {
 
 const TRACK_NAMES: Record<string, string> = {
   fund: 'Fundamentos', python: 'Python', java: 'Java', go: 'Go', rust: 'Rust', git: 'Git',
-  redes: 'Redes', sistemas: 'Diseño de sistemas', ingles: 'Inglés',
+  redes: 'Redes', sistemas: 'Diseño de sistemas', ingles: 'Inglés', entrevistas: 'Entrevistas',
 }
 
 const doneIn = (s: State, ids: string[] = []) => ids.filter((id) => (s.lessons[id]?.done ?? 0) > 0).length

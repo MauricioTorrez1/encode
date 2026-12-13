@@ -30,7 +30,9 @@ export interface AskEx extends Base { t: 'ask'; ans: string[]; code?: string }
 /** Respuesta numérica con tolerancia relativa. */
 export interface NumEx extends Base { t: 'num'; ans: number; tol: number }
 /** Escribir código. `tests` (Python) son pares [expresión, valor esperado]; `out` es stdout esperado. */
-export interface CodeEx extends Base { t: 'code'; starter: string; solution: string; tests?: [string, string][]; out?: string }
+export type Difficulty = 1 | 2 | 3 | 4 | 5
+/** Escribir código. `hints` se revelan de una en una; `level` va de Fácil (1) a Casi imposible (5). */
+export interface CodeEx extends Base { t: 'code'; starter: string; solution: string; tests?: [string, string][]; out?: string; hints?: string[]; level?: Difficulty }
 /** Reto en el simulador de git. */
 export interface GitEx extends Base { t: 'git'; setup: string[]; solution: string[]; check: (g: GitSim) => boolean; hint?: string }
 /** Construir una frase con banco de palabras. */
@@ -84,3 +86,5 @@ export const LEVEL_LABEL: Record<Level, string> = {
   avanzado: 'Avanzado',
   experto: 'Experto',
 }
+
+export const DIFFICULTY_LABEL: Record<Difficulty, string> = { 1: 'Fácil', 2: 'Media', 3: 'Difícil', 4: 'Experto', 5: 'Casi imposible' }

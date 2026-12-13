@@ -7,10 +7,10 @@ import { DRILLS } from '../engine/drills'
 import { DRILL_SIZE, dueCount } from '../engine/session'
 import { matureRatio } from '../engine/srs'
 import { useStore } from '../engine/store'
+import { DIFFICULTY_LABEL as KATA_LEVEL } from '../content/types'
 import { go } from '../router'
 import { Icon, Key } from '../ui/kit'
 
-const KATA_LEVEL = ['', 'Fácil', 'Media', 'Difícil']
 
 export function Train() {
   const s = useStore((x) => x)
