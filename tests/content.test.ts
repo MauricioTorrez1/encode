@@ -107,7 +107,7 @@ describe('la respuesta correcta de cada ejercicio es aceptada por el corrector',
 
 describe('calidad pedagógica', () => {
   // Rutas cuya teoría ya está reescrita en tarjetas (src/content/theory/<ruta>.md).
-  const DEEP = ['fund', 'entrevistas', 'python', 'git']
+  const DEEP = ['fund', 'entrevistas', 'python', 'git', 'redes']
   for (const t of ALL_TRACKS.filter((x) => DEEP.includes(x.id))) {
     it(`${t.id}: cada lección tiene teoría en varias tarjetas con resumen o consejo`, () => {
       for (const u of t.units) for (const l of u.lessons) {
