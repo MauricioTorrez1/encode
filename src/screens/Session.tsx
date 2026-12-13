@@ -117,7 +117,8 @@ function Player({ plan, onRetry }: { plan: Plan; onRetry: () => void }) {
     else {
       if (!SELF_GRADED.has(ex.t)) sfx.bad()
       // Dominio: los fallos vuelven al final (salvo en el jefe), con un máximo de dos reintentos.
-      if (plan.kind !== 'boss' && n < 3) setQueue((q) => [...q, item])
+      // Los problemas largos (código, git) no se repiten al final: se reintentan cuando el usuario quiera.
+      if (plan.kind !== 'boss' && n < 3 && ex.t !== 'code' && ex.t !== 'git') setQueue((q) => [...q, item])
       else setCleared((x) => x + 1)
     }
     setResult(ok)

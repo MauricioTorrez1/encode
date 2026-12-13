@@ -29,7 +29,7 @@ function kill() { worker?.terminate(); worker = undefined; ready = undefined }
 /** Empieza a cargar Python en segundo plano (p. ej. al abrir una lección de Python). */
 export function warmPython() { boot().catch(() => {}) }
 
-export async function runPython(code: string, tests: [string, string][] = []): Promise<PyResult> {
+export async function runPython(code: string, tests: [string, string][] = [], prelude = ''): Promise<PyResult> {
   await boot()
   const id = ++seq
   return new Promise<PyResult>((resolve) => {
@@ -46,6 +46,6 @@ export async function runPython(code: string, tests: [string, string][] = []): P
       resolve(e.data.type === 'result' ? e.data.result : { stdout: '', tests: [], error: e.data.error })
     }
     w.addEventListener('message', onMsg)
-    w.postMessage({ type: 'run', id, code, tests })
+    w.postMessage({ type: 'run', id, code, tests, prelude })
   })
 }

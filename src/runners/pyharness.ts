@@ -3,13 +3,15 @@
 export const PY_HARNESS = `
 import sys, io, json, traceback
 
-def __encode_run(code, tests):
+def __encode_run(code, tests, prelude=""):
     out = io.StringIO()
     res = {"stdout": "", "error": None, "tests": []}
     old = sys.stdout
     sys.stdout = out
     ns = {"__name__": "__main__"}
     try:
+        if prelude:
+            exec(compile(prelude, "apoyo.py", "exec"), ns)
         exec(compile(code, "main.py", "exec"), ns)
         for expr, expected in tests:
             try:

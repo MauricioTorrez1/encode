@@ -138,6 +138,9 @@ textarea.input { resize: vertical; line-height: 1.5; }
 .pages-dots { display: flex; gap: 6px; } .pages-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--line2); transition: all 0.2s; }
 .pages-dots span.on { width: 22px; background: var(--brand); } .pages-dots span.seen { background: color-mix(in oklab, var(--brand) 45%, var(--line2)); }
 .page-h { font-size: 1.45rem; line-height: 1.2; margin-top: -4px; }
+.prelude { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+.prelude summary { cursor: pointer; font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+.prelude .code { margin-top: 10px; font-size: 0.8rem; }
 .hint-box { display: flex; flex-direction: column; gap: 8px; }
 .hint-item { display: flex; gap: 10px; background: color-mix(in oklab, var(--gold) 12%, var(--surface)); border-radius: 12px; padding: 11px 14px; font-size: 0.95rem; animation: rise 0.2s; }
 .hint-item svg { color: var(--gold); margin-top: 3px; } .hint-n { font: 700 0.72rem/1.6 var(--mono); color: var(--gold); white-space: nowrap; }

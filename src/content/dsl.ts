@@ -69,9 +69,9 @@ export const code = (
 
 /** Problema de entrevista: código Python con tests, nivel de 1 a 5 y pistas progresivas. */
 export const problem = (p: {
-  q: string; level: Difficulty; starter: string; solution: string; tests: [string, string][]; hints: string[]; why: string
+  q: string; level: Difficulty; starter: string; solution: string; tests: [string, string][]; hints: string[]; why: string; prelude?: string
 }): Draft<CodeEx> => ({
-  t: 'code', q: p.q, level: p.level, starter: dedent(p.starter), solution: dedent(p.solution), tests: p.tests, hints: p.hints, why: p.why, lang: 'python',
+  t: 'code', q: p.q, level: p.level, starter: dedent(p.starter), solution: dedent(p.solution), tests: p.tests, hints: p.hints, why: p.why, lang: 'python', prelude: p.prelude ? dedent(p.prelude) : undefined,
 })
 
 export const git = (

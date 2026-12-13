@@ -248,7 +248,7 @@ function CodeLab({ ex, checked, submit }: ExProps<CodeEx>) {
     setRun({ kind: 'running', note: isPy ? 'Ejecutando Python en tu navegador…' : 'Compilando en el playground…' })
     if (isPy) {
       let res: PyResult
-      try { res = await runPython(src, ex.tests ?? []) } catch (e) { res = { stdout: '', tests: [], error: (e as Error).message } }
+      try { res = await runPython(src, ex.tests ?? [], ex.prelude ?? '') } catch (e) { res = { stdout: '', tests: [], error: (e as Error).message } }
       const pass = !res.error && (ex.tests ? res.tests.every((t) => t.ok) : normOut(res.stdout) === normOut(ex.out ?? ''))
       setRun({ kind: 'py', res, pass })
       if (pass) { sfx.ok(); submit(true) } else sfx.bad()
@@ -263,6 +263,12 @@ function CodeLab({ ex, checked, submit }: ExProps<CodeEx>) {
 
   return (
     <div className="lab">
+      {ex.prelude && (
+        <details className="prelude">
+          <summary>Código de apoyo ya cargado (puedes usarlo)</summary>
+          <CodeBlock code={ex.prelude} lang={ex.lang} />
+        </details>
+      )}
       <Editor value={src} onChange={setSrc} lang={ex.lang} disabled={checked} />
       {ex.out !== undefined && <div className="lab-expect"><span className="field-label">Salida esperada</span><pre className="code out">{ex.out}</pre></div>}
       {!checked && (

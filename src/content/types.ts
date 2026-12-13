@@ -32,7 +32,7 @@ export interface NumEx extends Base { t: 'num'; ans: number; tol: number }
 /** Escribir código. `tests` (Python) son pares [expresión, valor esperado]; `out` es stdout esperado. */
 export type Difficulty = 1 | 2 | 3 | 4 | 5
 /** Escribir código. `hints` se revelan de una en una; `level` va de Fácil (1) a Casi imposible (5). */
-export interface CodeEx extends Base { t: 'code'; starter: string; solution: string; tests?: [string, string][]; out?: string; hints?: string[]; level?: Difficulty }
+export interface CodeEx extends Base { t: 'code'; starter: string; solution: string; tests?: [string, string][]; out?: string; hints?: string[]; level?: Difficulty; prelude?: string }
 /** Reto en el simulador de git. */
 export interface GitEx extends Base { t: 'git'; setup: string[]; solution: string[]; check: (g: GitSim) => boolean; hint?: string }
 /** Construir una frase con banco de palabras. */

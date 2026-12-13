@@ -16,7 +16,7 @@ import { PY_HARNESS, type PyResult } from '../src/runners/pyharness'
 import { fillBlanks, normOut, wrap } from '../src/runners/wrap'
 
 const RUNNABLE: Lang[] = ['python', 'java', 'go', 'rust']
-interface Job { id: string; lang: Lang; code: string; expect?: string; tests?: [string, string][] }
+interface Job { id: string; lang: Lang; code: string; expect?: string; tests?: [string, string][]; prelude?: string }
 
 const jobs: Job[] = []
 for (const t of ALL_TRACKS) {
@@ -25,7 +25,7 @@ for (const t of ALL_TRACKS) {
     if (e.t === 'predict') jobs.push({ id: e.id, lang: e.lang, code: e.code, expect: e.out })
     if (e.t === 'fill' && e.out !== undefined) jobs.push({ id: e.id, lang: e.lang, code: fillBlanks(e.code, e.ans), expect: e.out })
     if (e.t === 'parsons' && e.out !== undefined) jobs.push({ id: e.id, lang: e.lang, code: e.lines.join('\n'), expect: e.out })
-    if (e.t === 'code') jobs.push({ id: e.id, lang: e.lang, code: e.solution, expect: e.out, tests: e.tests })
+    if (e.t === 'code') jobs.push({ id: e.id, lang: e.lang, code: e.solution, expect: e.out, tests: e.tests, prelude: e.prelude })
   }
 }
 // Ejemplos de la teoría: un bloque de código seguido de un bloque ```out se ejecuta y se compara.
@@ -70,8 +70,8 @@ async function run(job: Job): Promise<string> {
     const src = wrap(job.lang, job.code)
     let res: { stdout: string; stderr: string; code: number }
     if (job.lang === 'python' && job.tests) {
-      const driver = `${PY_HARNESS}\nimport sys, json\njob = json.load(sys.stdin)\nprint(__encode_run(job["code"], job["tests"]))`
-      res = await sh('python3', ['-c', driver], dir, JSON.stringify({ code: src, tests: job.tests }))
+      const driver = `${PY_HARNESS}\nimport sys, json\njob = json.load(sys.stdin)\nprint(__encode_run(job["code"], job["tests"], job.get("prelude") or ""))`
+      res = await sh('python3', ['-c', driver], dir, JSON.stringify({ code: src, tests: job.tests, prelude: job.prelude }))
       const r = JSON.parse(res.stdout) as PyResult
       if (r.error) problem = `error: ${r.error}`
       else {
