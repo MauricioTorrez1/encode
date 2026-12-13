@@ -1009,3 +1009,557 @@ print(orden(4, [(1, 0), (2, 0), (3, 1), (3, 2)]))
 ```
 
 ?> pistas: «islas», «regiones», «conectados» → DFS/BFS; «mínimo número de pasos» → BFS; «prerrequisitos», «orden de compilación», «dependencias» → ordenación topológica.
+
+=== iv-back ===
+
+## La idea: probar, avanzar y deshacer
+
+**Backtracking** es explorar **todas** las opciones de forma ordenada, como recorrer un laberinto: en cada cruce eliges un camino; si llegas a un callejón sin salida, **vuelves atrás** (deshaces la elección) y pruebas el siguiente.
+
+Se usa cuando te piden **todas** las combinaciones, permutaciones o soluciones, o cuando hay que encontrar una configuración que cumpla reglas (sudoku, N reinas).
+
+> Es fuerza bruta inteligente: sigue siendo exponencial, pero **poda** las ramas que ya no pueden funcionar.
+
+---
+
+## La plantilla
+
+```text
+def explorar(estado):
+    si estado es una solución completa:
+        guardar una copia; return
+    para cada opción posible:
+        si la opción es válida:
+            elegir(opción)
+            explorar(estado)
+            deshacer(opción)        ← la vuelta atrás
+```
+
+Ejemplo: todos los subconjuntos de `[1, 2, 3]`. En cada elemento decides **incluirlo o no**:
+
+```python
+def subconjuntos(nums):
+    res, actual = [], []
+    def explorar(i):
+        if i == len(nums):
+            res.append(actual[:])     # copia
+            return
+        actual.append(nums[i])        # incluir
+        explorar(i + 1)
+        actual.pop()                  # deshacer
+        explorar(i + 1)               # no incluir
+    explorar(0)
+    return res
+
+print(subconjuntos([1, 2, 3]))
+```
+
+```out
+[[1, 2, 3], [1, 2], [1, 3], [1], [2, 3], [2], [3], []]
+```
+
+---
+
+## El árbol de decisiones
+
+```text
+                 []
+          +1 /        \ no
+          [1]          []
+      +2 /  \       +2 /  \
+     [1,2]  [1]    [2]   []
+     /  \   / \    / \   / \
+  [123][12][13][1][23][2][3][]
+```
+
+Cada camino de la raíz a una hoja es una combinación. Con n elementos hay 2ⁿ hojas: por eso estos problemas solo se piden con n pequeño (≤ 20).
+
+!> El error más común: guardar `actual` en vez de una **copia** (`actual[:]`). Como luego la modificas, todas las soluciones guardadas acabarían siendo la misma lista vacía.
+
+---
+
+## Podar: no explores lo imposible
+
+En «combinaciones que suman 7», si la suma ya pasa de 7, no sigas por ahí. Ordenar las opciones ayuda: en cuanto una opción es demasiado grande, todas las siguientes también lo son y puedes cortar el bucle.
+
+?> palabras clave: «todas las combinaciones/permutaciones/subconjuntos», «genera todos los…», «coloca N reinas», «resuelve el sudoku». Di siempre que la complejidad es exponencial y por qué.
+
+=== iv-dp1 ===
+
+## La idea: no resolver dos veces lo mismo
+
+La **programación dinámica** (DP) resuelve problemas que se pueden dividir en **subproblemas que se repiten**. En vez de recalcularlos, guarda cada respuesta en una tabla.
+
+Ejemplo: ¿de cuántas formas puedes subir una escalera de n escalones dando pasos de 1 o 2?
+
+Para llegar al escalón n, el último paso vino del escalón n−1 (paso de 1) o del n−2 (paso de 2). Entonces:
+
+```text
+formas(n) = formas(n - 1) + formas(n - 2)
+```
+
+¡Es Fibonacci! La recursión directa recalcula lo mismo millones de veces; con una tabla, cada valor se calcula una vez.
+
+---
+
+## Los 4 pasos para cualquier DP
+
+1. **Define el estado**: ¿qué significa `dp[i]`? Escríbelo en una frase. Ej.: «`dp[i]` = formas de llegar al escalón i».
+2. **Encuentra la recurrencia**: cómo se calcula `dp[i]` a partir de estados más pequeños.
+3. **Casos base**: los valores que sabes sin calcular (`dp[0] = 1`, `dp[1] = 1`).
+4. **Orden y respuesta**: rellena la tabla de pequeño a grande y di qué posición es la respuesta.
+
+```python
+def formas(n):
+    dp = [0] * (n + 1)
+    dp[0] = 1
+    for i in range(1, n + 1):
+        dp[i] = dp[i - 1] + (dp[i - 2] if i >= 2 else 0)
+    return dp[n]
+
+print([formas(n) for n in range(1, 8)])
+```
+
+```out
+[1, 2, 3, 5, 8, 13, 21]
+```
+
+---
+
+## Decidir en cada paso: el ladrón
+
+Un ladrón recorre una calle de casas con dinero, pero no puede robar dos casas **vecinas**. ¿Cuánto puede llevarse como máximo?
+
+Estado: `dp[i]` = lo máximo robando entre las primeras i casas. En la casa i hay dos opciones:
+
+- **No robarla**: te quedas con `dp[i-1]`.
+- **Robarla**: ganas `casas[i]` más lo mejor hasta `i-2`.
+
+```python
+def robar(casas):
+    antes, ahora = 0, 0          # dp[i-2], dp[i-1]
+    for dinero in casas:
+        antes, ahora = ahora, max(ahora, antes + dinero)
+    return ahora
+
+print(robar([2, 7, 9, 3, 1]))
+```
+
+```out
+12
+```
+
+Roba 2 + 9 + 1. Fíjate en que solo necesitamos los dos últimos valores: espacio O(1).
+
+---
+
+## Arriba-abajo o abajo-arriba
+
+- **Memoización** (arriba-abajo): escribes la recursión natural y añades una caché (`@lru_cache`). Más fácil de pensar.
+- **Tabulación** (abajo-arriba): rellenas una tabla con un bucle. Sin riesgo de desbordar la pila y a menudo con menos memoria.
+
+En una entrevista, empezar con memoización y luego convertirla a tabla es una forma excelente de mostrar dominio.
+
+?> pistas de DP: «número de formas», «mínimo/máximo coste», «¿es posible…?» con decisiones que dependen de las anteriores, y una fuerza bruta exponencial con subproblemas repetidos.
+
+=== iv-dp2 ===
+
+## La idea: tablas de dos dimensiones
+
+Cuando el estado depende de **dos cosas** (dos posiciones en dos palabras, una fila y una columna, un elemento y una capacidad), la tabla es 2D: `dp[i][j]`.
+
+Ejemplo: caminos en una cuadrícula moviéndote solo a la derecha o hacia abajo. A cada celda se llega desde arriba o desde la izquierda:
+
+```text
+dp[f][c] = dp[f-1][c] + dp[f][c-1]
+
+1  1  1  1
+1  2  3  4
+1  3  6  10
+```
+
+---
+
+## Dos textos: la subsecuencia común
+
+La **subsecuencia común más larga** (LCS) de `"abcde"` y `"ace"` es `"ace"` (3). Estado: `dp[i][j]` = LCS de los primeros `i` caracteres de `a` y los primeros `j` de `b`.
+
+- Si `a[i-1] == b[j-1]`: ese carácter cuenta → `dp[i-1][j-1] + 1`.
+- Si no: descarta uno de los dos → `max(dp[i-1][j], dp[i][j-1])`.
+
+```python
+def lcs(a, b):
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    return dp[-1][-1]
+
+print(lcs("abcde", "ace"), lcs("abc", "def"))
+```
+
+```out
+3 0
+```
+
+Es la base de `git diff` y de los correctores de ADN.
+
+---
+
+## Distancia de edición
+
+¿Cuántas operaciones (insertar, borrar o cambiar una letra) se necesitan para convertir una palabra en otra? Es lo que usa un corrector ortográfico para sugerir palabras.
+
+`dp[i][j]` = operaciones para convertir los primeros `i` caracteres de `a` en los primeros `j` de `b`:
+
+- Si las letras coinciden: `dp[i-1][j-1]` (no cuesta nada).
+- Si no: `1 + min(borrar, insertar, cambiar)` = `1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])`.
+- Casos base: convertir algo en vacío cuesta tantos borrados como letras tenga.
+
+!> En DP 2D, el error más común está en los índices: `dp` tiene una fila y una columna más que los textos (para el caso vacío), así que la letra de la posición `i` del dp es `a[i-1]`.
+
+?> si te piden comparar dos secuencias (diff, corrector, alineamiento) o recorrer una cuadrícula con decisiones, piensa en una tabla 2D.
+
+=== iv-greedy ===
+
+## La idea: elegir lo mejor ahora
+
+Un algoritmo **voraz** (*greedy*) toma en cada paso la decisión que **parece mejor en ese momento**, sin volver atrás. Cuando funciona, da soluciones simples y rápidas (a menudo O(n) u O(n log n)).
+
+El problema: **no siempre funciona**. Para dar cambio con monedas de 1, 3 y 4, la estrategia «toma siempre la moneda más grande» da 4+1+1 para 6, cuando 3+3 usa menos monedas. Ahí hace falta DP.
+
+> Antes de usar greedy, busca un contraejemplo pequeño. Si no lo encuentras y puedes argumentar por qué la elección local nunca empeora el futuro, adelante.
+
+---
+
+## Intervalos: ordena primero
+
+Muchos problemas voraces son de **intervalos** (reuniones, reservas, rangos). El primer paso casi siempre es **ordenarlos por inicio** (o por fin).
+
+Fusionar intervalos solapados:
+
+```python
+def fusionar(intervalos):
+    res = []
+    for ini, fin in sorted(intervalos):
+        if res and ini <= res[-1][1]:
+            res[-1][1] = max(res[-1][1], fin)   # se solapa: amplía
+        else:
+            res.append([ini, fin])
+    return res
+
+print(fusionar([[1, 3], [8, 10], [2, 6], [15, 18]]))
+```
+
+```out
+[[1, 6], [8, 10], [15, 18]]
+```
+
+Tras ordenar, cada intervalo solo puede solaparse con el último del resultado.
+
+---
+
+## ¿Cuántas salas necesito?
+
+Si cada reunión es `[inicio, fin]`, el número de salas es el **máximo de reuniones simultáneas**. Truco: convierte cada reunión en dos eventos (+1 al empezar, −1 al terminar), ordénalos y recórrelos:
+
+```python
+def salas(reuniones):
+    eventos = []
+    for ini, fin in reuniones:
+        eventos.append((ini, 1))
+        eventos.append((fin, -1))
+    actual = maximo = 0
+    for _, cambio in sorted(eventos):
+        actual += cambio
+        maximo = max(maximo, actual)
+    return maximo
+
+print(salas([[0, 30], [5, 10], [15, 20]]))
+```
+
+```out
+2
+```
+
+Al ordenar, en empate el `-1` va antes que el `+1`: una reunión que acaba a las 10 libera la sala para otra que empieza a las 10.
+
+?> pistas de greedy: «intervalos», «el mínimo número de…», «¿se puede llegar?», «programar tareas». Ordena y pregúntate qué elección nunca puede ser peor.
+
+=== iv-bits ===
+
+## La idea: trabajar con los bits
+
+Los enteros se guardan en binario, y los lenguajes permiten operar **bit a bit**:
+
+| Operador | Nombre | Ejemplo | Resultado |
+|---|---|---|---|
+| `&` | AND | `6 & 3` (110 & 011) | `2` (010) |
+| `\|` | OR | `6 \| 3` | `7` (111) |
+| `^` | XOR | `6 ^ 3` | `5` (101) |
+| `<<` | desplazar izquierda | `1 << 4` | `16` |
+| `>>` | desplazar derecha | `16 >> 2` | `4` |
+
+> `x << k` multiplica por 2ᵏ; `x >> k` divide (entera) entre 2ᵏ.
+
+---
+
+## Los trucos que hay que saber
+
+- **XOR anula pares**: `a ^ a = 0` y `a ^ 0 = a`. Si haces XOR de todos los números de una lista donde todos se repiten dos veces menos uno, el resultado es el que está solo.
+- **`n & (n - 1)` apaga el bit 1 más bajo**. Si el resultado es 0, n era potencia de 2.
+- **Bit `i` encendido**: `(n >> i) & 1`.
+- **Encender / apagar el bit `i`**: `n | (1 << i)` / `n & ~(1 << i)`.
+
+```python
+nums = [4, 1, 2, 1, 2]
+solo = 0
+for x in nums:
+    solo ^= x
+print(solo)
+print(16 & 15 == 0, 12 & 11 == 0)
+print(bin(13), bin(13).count("1"))
+```
+
+```out
+4
+True False
+0b1101 3
+```
+
+---
+
+## Para qué sirven
+
+- Problemas de entrevista con soluciones de **O(1) de espacio**.
+- **Máscaras de bits** para representar conjuntos pequeños: con 20 elementos, cada subconjunto es un número entre 0 y 2²⁰.
+- **Permisos** (como `chmod`), banderas y protocolos de red.
+
+?> si el enunciado dice «sin memoria extra» y «todos aparecen dos veces excepto uno», piensa en XOR.
+
+=== iv-trie ===
+
+## Trie: el árbol de prefijos
+
+Un **trie** guarda palabras letra a letra en un árbol: las palabras que comparten prefijo comparten camino. Es la estructura detrás del **autocompletado**.
+
+```text
+       (raíz)
+       /    \
+      c      d
+      |      |
+      a      o
+     / \     |
+    r*  s*   g*
+```
+
+Guarda `car`, `cas` y `dog` (`*` = aquí termina una palabra). Buscar si existe una palabra o un prefijo cuesta O(longitud), sin importar cuántas palabras haya.
+
+```python
+class Trie:
+    def __init__(self):
+        self.raiz = {}
+
+    def insertar(self, palabra):
+        nodo = self.raiz
+        for c in palabra:
+            nodo = nodo.setdefault(c, {})
+        nodo["$"] = True             # fin de palabra
+
+    def empieza_con(self, prefijo):
+        nodo = self.raiz
+        for c in prefijo:
+            if c not in nodo:
+                return False
+            nodo = nodo[c]
+        return True
+
+t = Trie()
+for p in ["car", "cas", "dog"]:
+    t.insertar(p)
+print(t.empieza_con("ca"), t.empieza_con("cx"))
+```
+
+```out
+True False
+```
+
+---
+
+## Union-Find: ¿están conectados?
+
+**Union-Find** (conjuntos disjuntos) mantiene grupos de elementos y responde muy rápido dos preguntas:
+
+- `unir(a, b)`: junta los grupos de a y b.
+- `encontrar(a)`: ¿a qué grupo pertenece a? (devuelve un «representante»).
+
+Cada elemento apunta a un padre; el representante es la raíz. Dos mejoras lo hacen casi O(1): **compresión de caminos** (al buscar, apunta directo a la raíz) y **unión por tamaño**.
+
+```python
+padre = list(range(5))
+
+def encontrar(x):
+    while padre[x] != x:
+        padre[x] = padre[padre[x]]   # compresión
+        x = padre[x]
+    return x
+
+def unir(a, b):
+    ra, rb = encontrar(a), encontrar(b)
+    if ra == rb:
+        return False                 # ya estaban juntos
+    padre[ra] = rb
+    return True
+
+unir(0, 1)
+unir(3, 4)
+print(encontrar(0) == encontrar(1), encontrar(1) == encontrar(3))
+print(unir(1, 0))
+```
+
+```out
+True False
+False
+```
+
+Si `unir` devuelve False, la conexión ya existía: ¡esa arista forma un **ciclo**!
+
+---
+
+## Resumen
+
+| Estructura | Responde rápido a… | Coste |
+|---|---|---|
+| Trie | ¿Existe esta palabra o este prefijo? | O(longitud) |
+| Union-Find | ¿Están a y b conectados? ¿Esta arista crea un ciclo? | Casi O(1) |
+
+!> En union-find, olvidar la compresión de caminos hace que las búsquedas degeneren a O(n) en cadenas largas.
+
+?> trie: «autocompletar», «prefijos», «buscar muchas palabras a la vez». Union-Find: «grupos conectados», «¿esta conexión crea un ciclo?», redes que se van uniendo.
+
+=== iv-lru ===
+
+## Diseño orientado a objetos en entrevistas
+
+Algunas entrevistas piden **diseñar e implementar una clase** con requisitos de eficiencia: una caché, un limitador de peticiones, un contador por ventana de tiempo…
+
+El método:
+
+1. **Aclara la interfaz**: qué métodos, qué reciben y qué devuelven.
+2. **Fija la complejidad que piden** (por ejemplo, «todo en O(1)»).
+3. **Combina estructuras**: a menudo una sola no basta, pero dos juntas sí.
+
+---
+
+## La caché LRU
+
+Una caché de tamaño limitado guarda los resultados más usados. Cuando se llena, expulsa el **menos usado recientemente** (*Least Recently Used*). La usan navegadores, bases de datos y CPUs.
+
+Requisitos: `get(clave)` y `put(clave, valor)` en **O(1)**.
+
+- Un **diccionario** da acceso O(1) por clave… pero no sabe qué es lo más antiguo.
+- Una **lista doblemente enlazada** mantiene el orden de uso y permite mover un nodo al final en O(1)… pero buscar en ella es O(n).
+- **Juntos**: el diccionario apunta a los nodos de la lista.
+
+En Python, `OrderedDict` ya es exactamente esa combinación:
+
+```python
+from collections import OrderedDict
+
+cache = OrderedDict()
+cache["a"] = 1
+cache["b"] = 2
+cache.move_to_end("a")          # "a" se usó: pasa a ser la más reciente
+cache["c"] = 3
+cache.popitem(last=False)       # expulsa la menos reciente
+print(list(cache))
+```
+
+```out
+['a', 'c']
+```
+
+?> en la entrevista, si usas `OrderedDict`, menciona que por dentro es un diccionario más una lista doblemente enlazada; te pueden pedir que lo implementes a mano.
+
+=== iv-sysdesign ===
+
+## La entrevista de diseño de sistemas
+
+Para perfiles con experiencia (y cada vez más para juniors), hay una ronda de 45–60 minutos donde te piden **diseñar un sistema**: «diseña Twitter», «un acortador de URLs», «un chat». No hay una única respuesta correcta: se evalúa **cómo razonas los compromisos**.
+
+Estructura recomendada:
+
+1. **Requisitos** (5 min): funcionales (qué hace) y no funcionales (escala, latencia, disponibilidad, consistencia).
+2. **Estimaciones** (5 min): usuarios, peticiones por segundo, almacenamiento.
+3. **API** (5 min): los endpoints principales.
+4. **Diseño de alto nivel** (10–15 min): cliente → balanceador → servicios → bases de datos, caché, colas.
+5. **Profundizar** (15 min): el cuello de botella principal, el modelo de datos, cómo escalar.
+6. **Cierre**: compromisos, fallos posibles y mejoras.
+
+---
+
+## Las piezas que siempre aparecen
+
+| Problema | Pieza típica |
+|---|---|
+| Mucho tráfico | Balanceador + servidores sin estado |
+| Lecturas repetidas | Caché (Redis) y CDN |
+| Muchos datos | Réplicas de lectura, particionado (*sharding*) |
+| Trabajo lento o picos | Colas de mensajes y workers |
+| Tiempo real | WebSockets |
+| Búsqueda de texto | Elasticsearch |
+| Fallos | Réplicas, varias zonas, reintentos |
+
+> La ruta **Diseño de sistemas** desarrolla cada pieza a fondo. Aquí practicas el formato de la entrevista.
+
+!> Errores comunes: lanzarte a dibujar sin aclarar requisitos, no hacer estimaciones, y llenar el diagrama de tecnologías sin justificar por qué.
+
+?> habla de **compromisos**: «uso caché porque hay 100 lecturas por cada escritura, a cambio de que los datos puedan tener unos segundos de antigüedad».
+
+=== iv-behavior ===
+
+## La entrevista conductual
+
+Las empresas grandes dedican rondas enteras a preguntas como «cuéntame una vez que tuviste un conflicto con un compañero». Buscan evidencia de **cómo trabajas**: colaboración, responsabilidad, aprendizaje, liderazgo y comunicación.
+
+Amazon las basa en sus *Leadership Principles*; Google evalúa *Googleyness*; casi todas preguntan lo mismo con otras palabras.
+
+---
+
+## El método STAR
+
+Responde siempre con una historia concreta y estructurada:
+
+- **S**ituación: el contexto, en una o dos frases.
+- **T**area: cuál era tu responsabilidad.
+- **A**cción: qué hiciste **tú** (di «yo», no «nosotros»), con detalle.
+- **R**esultado: qué pasó, con **números** si puedes, y qué aprendiste.
+
+```text
+S: Nuestro servicio de pagos caía cada viernes.
+T: Me encargaron encontrar la causa.
+A: Añadí métricas, vi que la base de datos se saturaba
+   por un informe semanal y lo moví a una réplica.
+R: Cero caídas en 3 meses; la latencia bajó un 40 %.
+```
+
+---
+
+## Prepara tu banco de historias
+
+Ten preparadas 6–8 historias reales que puedas adaptar a distintas preguntas:
+
+1. Un proyecto del que estés orgulloso.
+2. Un error que cometiste y qué aprendiste.
+3. Un conflicto o desacuerdo técnico.
+4. Una vez que lideraste algo sin ser el jefe.
+5. Un plazo muy ajustado.
+6. Una vez que ayudaste a otra persona a crecer.
+7. Una decisión con información incompleta.
+
+!> Errores comunes: hablar en abstracto («yo siempre comunico bien»), culpar a otros, no tener resultado, o elegir un «error» que en realidad es una virtud disfrazada.
+
+?> al final siempre te preguntarán «¿tienes alguna pregunta para nosotros?». Lleva 2–3 preparadas: cómo es un día normal del equipo, cómo miden el éxito, qué retos técnicos tienen ahora.

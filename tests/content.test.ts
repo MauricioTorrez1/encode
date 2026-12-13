@@ -104,3 +104,29 @@ describe('la respuesta correcta de cada ejercicio es aceptada por el corrector',
     for (const e of mcs) if (e.t === 'mc') expect(grade(e, (e.ans + 1) % e.opts.length)).toBe(false)
   })
 })
+
+describe('calidad pedagógica', () => {
+  // Rutas cuya teoría ya está reescrita en tarjetas (src/content/theory/<ruta>.md).
+  const DEEP = ['fund', 'entrevistas']
+  for (const t of ALL_TRACKS.filter((x) => DEEP.includes(x.id))) {
+    it(`${t.id}: cada lección tiene teoría en varias tarjetas con resumen o consejo`, () => {
+      for (const u of t.units) for (const l of u.lessons) {
+        const pages = l.theory.split(/\n-{3,}\n/)
+        expect(pages.length, `${l.id}: tarjetas`).toBeGreaterThanOrEqual(3)
+        expect(l.theory.length, `${l.id}: longitud`).toBeGreaterThan(1200)
+      }
+    })
+  }
+  it('los problemas con nivel tienen pistas, tests y explicación', () => {
+    const problems = all.map((x) => x.ex).filter((e) => e.t === 'code' && e.level)
+    expect(problems.length).toBeGreaterThanOrEqual(60)
+    for (const e of problems) {
+      if (e.t !== 'code') continue
+      expect(e.hints?.length ?? 0, `${e.id}: pistas`).toBeGreaterThanOrEqual(2)
+      expect(e.tests?.length ?? 0, `${e.id}: tests`).toBeGreaterThanOrEqual(2)
+      expect((e.why ?? '').length, `${e.id}: explicación`).toBeGreaterThan(30)
+    }
+    const levels = new Set(problems.map((e) => (e.t === 'code' ? e.level : 0)))
+    expect([...levels].sort()).toEqual([1, 2, 3, 4, 5])
+  })
+})
