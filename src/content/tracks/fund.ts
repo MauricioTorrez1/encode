@@ -1,29 +1,14 @@
-import { as, ask, bug, code, fill, lesson, match, mc, num, order, predict, tf, track, unit } from '../dsl'
+import theory from '../theory/fund.md?raw'
+import { as, ask, bug, code, fill, lesson, match, mc, num, order, predict, tf, track, unit, withTheory } from '../dsl'
 
 type D = Parameters<typeof as>[1]
 const py = <T extends D>(e: T): T => as('python', e)
 const sh = <T extends D>(e: T): T => as('bash', e)
 const sql = <T extends D>(e: T): T => as('sql', e)
 
-export default track('fund', undefined, [
+export default withTheory(track('fund', undefined, [
   unit('fu1', 'La máquina', 'basico', 'Cómo representa y ejecuta información un ordenador: bits, tipos, memoria y compilación.', [
-    lesson('fu-bin', 'Binario y hexadecimal', `
-      Un ordenador solo entiende **bits** (0 y 1). Un número en **binario** usa potencias de 2:
-
-      \`\`\`
-      1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11
-      \`\`\`
-
-      El **hexadecimal** (base 16: 0-9 y A-F) agrupa 4 bits en un dígito: lo verás en colores (\`#FF8800\`), direcciones de memoria y hashes.
-
-      \`\`\`
-      0xFF = 15×16 + 15 = 255        1111 1111₂ = FF₁₆
-      \`\`\`
-
-      - Con **n bits** se representan 2ⁿ valores: 8 bits → 256 (0 a 255).
-      - Un **byte** = 8 bits. 1 KiB = 1024 bytes.
-      - Los negativos se guardan en **complemento a dos**: con 8 bits, \`-1\` es \`11111111\`.
-    `, [
+    lesson('fu-bin', 'Binario y hexadecimal', '', [
       py(predict(`print(bin(10), hex(255), int("ff", 16))`, '0b1010 0xff 255')),
       num('¿Cuántos valores distintos se pueden representar con 10 bits?', 1024, '2¹⁰ = 1024.'),
       ask('Convierte 13 a binario', ['1101', '0b1101', '00001101'], '13 = 8 + 4 + 1 → 1101.'),
@@ -33,20 +18,7 @@ export default track('fund', undefined, [
       mc('En complemento a dos con 8 bits, ¿cómo se representa -1?', ['11111111', '10000001', '00000001', '10000000'], 'Es el patrón con todos los bits a 1: sumar 1 da 0 (con desbordamiento).'),
     ]),
 
-    lesson('fu-types', 'Bits, bytes y tipos de datos', `
-      Todo es bytes; el **tipo** dice cómo interpretarlos:
-
-      - **Enteros** de tamaño fijo (8/16/32/64 bits): pueden **desbordarse**.
-      - **Coma flotante** (IEEE 754): aproxima decimales con error. \`0.1 + 0.2 ≠ 0.3\`.
-      - **Texto**: cada carácter se mapea a un número (Unicode) y se guarda con una **codificación**. UTF-8 usa 1 a 4 bytes por carácter: la \`A\` ocupa 1 byte, la \`ñ\` 2, el emoji 4.
-      - **Booleanos**, **nulos** y estructuras compuestas.
-
-      \`\`\`
-      ord("A") == 65        chr(65) == "A"
-      \`\`\`
-
-      > Para **dinero** nunca uses \`float\`: usa enteros (céntimos) o tipos decimales exactos.
-    `, [
+    lesson('fu-types', 'Bits, bytes y tipos de datos', '', [
       py(predict(`print(0.1 + 0.2 == 0.3)
 print(round(0.1 + 0.2, 2) == 0.3)`, `
         False
@@ -64,22 +36,7 @@ print(round(0.1 + 0.2, 2) == 0.3)`, `
       tf('Un emoji ocupa siempre 1 byte en UTF-8.', false, 'Ocupa normalmente 4 bytes. UTF-8 es de longitud variable (1 a 4).'),
     ]),
 
-    lesson('fu-mem', 'Memoria: stack y heap', `
-      Un programa en ejecución usa dos zonas principales de memoria:
-
-      | | **Stack (pila)** | **Heap (montón)** |
-      |---|---|---|
-      | Contenido | Variables locales, llamadas | Objetos de tamaño dinámico |
-      | Gestión | Automática (LIFO) | Manual o recolector de basura |
-      | Velocidad | Muy rápida | Más lenta |
-      | Tamaño | Pequeño y fijo | Grande |
-
-      - Cada llamada a función apila un **marco** (*frame*); al volver, se desapila.
-      - Recursión sin fin → **stack overflow**.
-      - Memoria que reservas y nunca liberas → **fuga de memoria** (*memory leak*).
-      - Un **puntero/referencia** es una dirección que apunta a datos en el heap.
-      - Python, Java y Go liberan con **recolector de basura**; Rust, con **propiedad**; C, a mano.
-    `, [
+    lesson('fu-mem', 'Memoria: stack y heap', '', [
       mc('¿Qué ocurre con una función recursiva sin caso base?', ['Desborda la pila (*stack overflow*)', 'Agota el heap', 'Se detiene sola', 'Se convierte en un bucle'], 'Cada llamada añade un marco a la pila hasta agotarla.'),
       py(predict(`a = [1, 2]
 b = a
@@ -101,21 +58,7 @@ print(a)`, '[[1], [2]]', '`deepcopy` duplica también los objetos anidados.')),
       tf('Una variable local de tipo `int` en una función normalmente vive en el stack.', true, 'Y desaparece al terminar la función.'),
     ]),
 
-    lesson('fu-comp', 'Compilado vs. interpretado', `
-      El código fuente debe convertirse en algo que la CPU ejecute:
-
-      - **Compilado** (C, Go, Rust): un compilador traduce todo a **código máquina** antes de ejecutar. Rápido y sin dependencias; hay que recompilar por plataforma.
-      - **Interpretado** (Python): un intérprete lee y ejecuta el código línea a línea. Flexible y portable; más lento.
-      - **Híbrido** (Java, C#): se compila a **bytecode** portable, y una máquina virtual (JVM) lo ejecuta y lo optimiza con **JIT** mientras corre.
-
-      \`\`\`
-      fuente → [compilador] → binario nativo → CPU
-      fuente → [javac] → bytecode → [JVM + JIT] → CPU
-      fuente → [intérprete] → CPU
-      \`\`\`
-
-      **Tipado estático** (Java, Go, Rust) detecta errores de tipo al compilar; **dinámico** (Python) los detecta al ejecutar.
-    `, [
+    lesson('fu-comp', 'Compilado vs. interpretado', '', [
       mc('¿Qué produce el compilador de Go o Rust?', ['Un binario con código máquina nativo', 'Bytecode para una VM', 'Texto HTML', 'Nada: ejecuta línea a línea'], 'Por eso se distribuye como un ejecutable único.'),
       mc('¿Qué es el bytecode de Java?', ['Un código intermedio portable que ejecuta la JVM', 'Código máquina de Windows', 'Código fuente minificado', 'Un formato de imagen'], 'El mismo `.class` corre en cualquier sistema con JVM.'),
       match('Empareja cada lenguaje con su modelo de ejecución', [
@@ -131,23 +74,7 @@ print(a)`, '[[1], [2]]', '`deepcopy` duplica también los objetos anidados.')),
   ]),
 
   unit('fu2', 'La terminal', 'basico', 'Navegar, buscar y encadenar comandos: la herramienta que más usarás como developer.', [
-    lesson('fu-files', 'Archivos y navegación', `
-      \`\`\`bash
-      pwd                    # dónde estoy
-      ls -la                 # lista todo, con detalles y archivos ocultos
-      cd proyecto/src        # entra en una carpeta  (cd .. sube, cd ~ va al home)
-      mkdir -p a/b/c         # crea carpetas anidadas
-      touch notas.txt        # crea un archivo vacío
-      cp a.txt b.txt         # copia      mv a.txt carpeta/   # mueve o renombra
-      rm archivo             # borra (¡sin papelera!)     rm -r carpeta
-      cat archivo            # muestra el contenido       less archivo   # paginado
-      \`\`\`
-
-      - Rutas **absolutas** empiezan en \`/\`; **relativas** parten del directorio actual.
-      - \`.\` es «aquí» y \`..\` es «el directorio padre».
-      - Un archivo cuyo nombre empieza por \`.\` está oculto (\`.gitignore\`, \`.env\`).
-      - Usa **Tab** para autocompletar y **↑** para recuperar comandos anteriores.
-    `, [
+    lesson('fu-files', 'Archivos y navegación', '', [
       sh(ask('¿Qué comando muestra el directorio actual?', ['pwd'], '`pwd` = *print working directory*.')),
       sh(ask('Lista todos los archivos, incluidos los ocultos, en formato largo.', ['ls -la', 'ls -al', 'ls -l -a', 'ls -a -l'], '`-l` formato largo, `-a` incluye ocultos.')),
       sh(ask('Crea las carpetas anidadas `a/b/c` de una sola vez.', ['mkdir -p a/b/c'], '`-p` crea también las carpetas intermedias.')),
@@ -161,23 +88,7 @@ print(a)`, '[[1], [2]]', '`deepcopy` duplica también los objetos anidados.')),
       ]),
     ]),
 
-    lesson('fu-pipes', 'Pipes, redirección y búsqueda', `
-      La filosofía Unix: **programas pequeños que hacen una cosa bien y se encadenan**.
-
-      \`\`\`bash
-      ls | wc -l                       # | pasa la salida de uno a la entrada de otro
-      echo "hola" > a.txt              # > escribe (sobrescribe) en un archivo
-      echo "mundo" >> a.txt            # >> añade al final
-      comando 2> errores.log           # 2> redirige los errores (stderr)
-      comando > todo.log 2>&1          # stdout y stderr al mismo sitio
-
-      grep -rn "TODO" src/             # busca texto (recursivo, con nº de línea)
-      grep -i error app.log | sort | uniq -c | sort -rn | head
-      find . -name "*.py" -mtime -1    # busca archivos
-      \`\`\`
-
-      Utilidades clave: \`head\`, \`tail -f\` (seguir un log), \`sort\`, \`uniq -c\`, \`cut\`, \`wc -l\`, \`sed\`, \`awk\`, \`xargs\`, \`jq\` (JSON).
-    `, [
+    lesson('fu-pipes', 'Pipes, redirección y búsqueda', '', [
       sh(ask('Cuenta cuántos archivos hay en el directorio actual usando un pipe entre `ls` y otro comando.', ['ls | wc -l', 'ls|wc -l'], '`wc -l` cuenta líneas.')),
       sh(ask('Busca recursivamente el texto `TODO` en la carpeta `src`.', ['grep -r TODO src', 'grep -rn TODO src', 'grep -R TODO src', 'grep -rn "TODO" src', 'grep -r "TODO" src'], '`-r` recorre las subcarpetas; `-n` añade el número de línea.')),
       mc('¿Qué diferencia hay entre `>` y `>>`?', ['`>` sobrescribe el archivo; `>>` añade al final', '`>` añade; `>>` sobrescribe', 'Ninguna', '`>>` redirige los errores'], 'Con `>` un archivo existente se pierde.'),
@@ -191,27 +102,7 @@ print(a)`, '[[1], [2]]', '`deepcopy` duplica también los objetos anidados.')),
       ]),
     ]),
 
-    lesson('fu-perm', 'Permisos, procesos y entorno', `
-      **Permisos**: cada archivo tiene dueño, grupo y permisos para *dueño / grupo / otros*: lectura (r=4), escritura (w=2) y ejecución (x=1).
-
-      \`\`\`
-      -rwxr-xr--  →  7 5 4  →  chmod 754 script.sh
-      chmod +x script.sh        # hacerlo ejecutable
-      chown usuario archivo
-      \`\`\`
-
-      **Procesos**: \`ps aux\`, \`top\`/\`htop\`, \`kill PID\` (\`kill -9\` fuerza), \`comando &\` (segundo plano), \`Ctrl+C\` interrumpe.
-
-      **Variables de entorno**: configuración fuera del código.
-
-      \`\`\`
-      export API_KEY="secreto"
-      echo $API_KEY      # lo lee la shell y los procesos hijos
-      echo $?            # código de salida del último comando (0 = éxito)
-      \`\`\`
-
-      \`PATH\` es la lista de carpetas donde la shell busca ejecutables. \`sudo\` ejecuta como administrador: úsalo con cuidado.
-    `, [
+    lesson('fu-perm', 'Permisos, procesos y entorno', '', [
       num('¿Qué número octal representa los permisos `rwxr-xr--`?', 754, 'rwx = 7, r-x = 5, r-- = 4.'),
       sh(ask('Dale permiso de ejecución a `script.sh` (formato corto con `+x`).', ['chmod +x script.sh'], 'Sin `x` no se puede ejecutar con `./script.sh`.')),
       mc('¿Qué indica el código de salida `0` de un comando?', ['Que terminó con éxito', 'Que falló', 'Que fue cancelado', 'Que no produjo salida'], 'Cualquier valor distinto de 0 indica error. Se consulta con `$?`.'),
@@ -222,22 +113,7 @@ print(a)`, '[[1], [2]]', '`deepcopy` duplica también los objetos anidados.')),
   ]),
 
   unit('fu3', 'Algoritmos y estructuras', 'intermedio', 'Complejidad, estructuras de datos clásicas y las técnicas de las entrevistas técnicas.', [
-    lesson('fu-bigo', 'Complejidad: Big-O', `
-      **Big-O** describe cómo **crece el coste** (tiempo o memoria) al crecer la entrada *n*, ignorando constantes:
-
-      | Notación | Nombre | Ejemplo |
-      |---|---|---|
-      | O(1) | Constante | Acceder a \`array[i]\`, buscar en un hash |
-      | O(log n) | Logarítmica | Búsqueda binaria |
-      | O(n) | Lineal | Recorrer una lista |
-      | O(n log n) | Casi lineal | Ordenar (merge sort) |
-      | O(n²) | Cuadrática | Dos bucles anidados |
-      | O(2ⁿ) | Exponencial | Subconjuntos, Fibonacci ingenuo |
-
-      - Para n = 1 000 000: O(n) ≈ 10⁶ pasos; O(n²) ≈ 10¹² (¡inviable!).
-      - Se suele analizar el **peor caso**. Los bucles **anidados** multiplican; los **secuenciales** suman.
-      - También hay **complejidad espacial**: cuánta memoria extra usas.
-    `, [
+    lesson('fu-bigo', 'Complejidad: Big-O', '', [
       py(predict(`n = 4
 pasos = 0
 for i in range(n):
@@ -264,23 +140,7 @@ print(pasos_binaria(1024), pasos_binaria(1_000_000))`, '10 19', 'Dividir entre 2
       mc('Un algoritmo O(n²) tarda 1 s con n = 1 000. ¿Cuánto tardará aproximadamente con n = 10 000?', ['100 s', '10 s', '1 000 s', '1 s'], 'Multiplicar n por 10 multiplica el tiempo por 10² = 100.'),
     ]),
 
-    lesson('fu-lists', 'Arrays, listas, pilas y colas', `
-      | Estructura | Acceso | Insertar/borrar | Notas |
-      |---|---|---|---|
-      | **Array / lista dinámica** | O(1) por índice | O(n) en medio, O(1) amortizado al final | Memoria contigua |
-      | **Lista enlazada** | O(n) | O(1) con el nodo en mano | Nodos con punteros |
-      | **Pila (stack)** | — | push/pop O(1) | **LIFO**: último en entrar, primero en salir |
-      | **Cola (queue)** | — | enqueue/dequeue O(1) | **FIFO**: primero en entrar, primero en salir |
-
-      Usos: la pila sirve para **deshacer**, paréntesis balanceados y recursión; la cola, para **tareas pendientes** y recorridos en anchura.
-
-      \`\`\`
-      from collections import deque
-      cola = deque(); cola.append(1); cola.popleft()    # O(1) por ambos extremos
-      \`\`\`
-
-      En Python, \`list.pop(0)\` es O(n): para colas usa \`deque\`.
-    `, [
+    lesson('fu-lists', 'Arrays, listas, pilas y colas', '', [
       py(predict(`pila = []
 pila.append(1)
 pila.append(2)
@@ -309,20 +169,7 @@ print(cola.popleft(), list(cola))`, '1 [2, 3, 4]', 'FIFO: sale primero lo primer
             return not pila`, [['balanceado("(a(b)c)")', 'True'], ['balanceado("(()")', 'False'], ['balanceado(")(")', 'False'], ['balanceado("")', 'True']], 'Con un contador bastaría aquí; con varios tipos de paréntesis hace falta una pila.'),
     ]),
 
-    lesson('fu-hash', 'Hash maps y sets', `
-      Una **tabla hash** convierte la clave en un número (*hash*) que indica en qué «cubo» guardar el valor: acceso, inserción y borrado en **O(1) de media**.
-
-      \`\`\`
-      "ana" → hash → 7 → cubo[7] = {"ana": 30}
-      \`\`\`
-
-      - **Colisión**: dos claves caen en el mismo cubo; se resuelve con listas o sondeo.
-      - Las claves deben ser **inmutables y hasheables**.
-      - Un **set** es un hash sin valores: ideal para pertenencia y duplicados.
-      - Es la herramienta más rentable en entrevistas y en la práctica: convierte búsquedas O(n) en O(1).
-
-      Patrones típicos: **contar frecuencias**, **detectar duplicados**, **agrupar** y buscar el **complemento** (*two-sum*).
-    `, [
+    lesson('fu-hash', 'Hash maps y sets', '', [
       py(predict(`vistos = set()
 for n in [3, 1, 3, 2, 1]:
     if n in vistos:
@@ -346,18 +193,7 @@ print(Counter("mississippi").most_common(2))`, "[('i', 4), ('s', 4)]", 'En empat
                 vistos[n] = i`, [['dos_suma([2, 7, 11, 15], 9)', '(0, 1)'], ['dos_suma([3, 3], 6)', '(0, 1)'], ['dos_suma([1, 2, 3, 4], 7)', '(2, 3)']]),
     ]),
 
-    lesson('fu-tree', 'Árboles y grafos', `
-      Un **árbol** es una jerarquía de nodos (raíz → hijos). En un **árbol binario de búsqueda** (BST), a la izquierda están los menores y a la derecha los mayores: buscar cuesta O(altura), O(log n) si está equilibrado.
-
-      **Recorridos**:
-
-      - **En profundidad (DFS)**: baja hasta el fondo antes de volver. Con recursión o una **pila**. *Inorden* en un BST da los valores ordenados.
-      - **En anchura (BFS)**: nivel a nivel, con una **cola**. Encuentra el camino más corto en grafos sin pesos.
-
-      Un **grafo** son nodos y aristas: redes sociales, mapas, dependencias. Se guarda con una **lista de adyacencia**: \`{"A": ["B", "C"], "B": ["D"]}\`.
-
-      Otros: **heap** (cola de prioridad, el mínimo en O(1)), **trie** (autocompletado).
-    `, [
+    lesson('fu-tree', 'Árboles y grafos', '', [
       py(predict(`class Nodo:
     def __init__(self, valor, izq=None, der=None):
         self.valor, self.izq, self.der = valor, izq, der
@@ -391,19 +227,7 @@ print(visitados)`, "['A', 'B', 'C', 'D']", 'BFS visita por niveles: primero los 
       tf('Un BST desequilibrado (por ejemplo con datos ya ordenados) puede degradarse a O(n) en las búsquedas.', true, 'Por eso existen los árboles autoequilibrados (AVL, rojo-negro).'),
     ]),
 
-    lesson('fu-sort', 'Búsqueda y ordenamiento', `
-      - **Búsqueda lineal**: O(n). **Binaria** (requiere datos ordenados): O(log n).
-      - **Ordenamientos simples** (burbuja, inserción, selección): O(n²).
-      - **Eficientes**: **merge sort** (divide, ordena y mezcla; O(n log n) siempre, estable) y **quicksort** (pivote; O(n log n) de media, O(n²) en el peor caso).
-      - Un ordenamiento por comparación **no puede** mejorar O(n log n).
-      - Un ordenamiento **estable** conserva el orden relativo de elementos iguales.
-
-      \`\`\`
-      sorted(items, key=lambda x: x[1])      # Timsort: híbrido, estable, O(n log n)
-      \`\`\`
-
-      > En la práctica casi nunca escribes un sort: usas el de la biblioteca. Entenderlo te enseña **divide y vencerás**.
-    `, [
+    lesson('fu-sort', 'Búsqueda y ordenamiento', '', [
       py(predict(`datos = [("ana", 3), ("luis", 1), ("eva", 3), ("bea", 2)]
 print([n for n, _ in sorted(datos, key=lambda d: d[1])])`, "['luis', 'bea', 'ana', 'eva']", 'El sort es estable: ana y eva, ambos con 3, conservan su orden original.')),
       mc('¿Qué requisito previo tiene la búsqueda binaria?', ['Que los datos estén ordenados', 'Que haya pocos datos', 'Que sean números', 'Que no haya repetidos'], 'Sin orden no se puede descartar la mitad.'),
@@ -440,30 +264,7 @@ print(mezclar([1, 4, 7], [2, 3, 9]))`, '[1, 2, 3, 4, 7, 9]', 'La mezcla de merge
             return -1`, [['buscar([1, 3, 5, 7], 5)', '2'], ['buscar([1, 3, 5, 7], 4)', '-1'], ['buscar([], 1)', '-1']]),
     ]),
 
-    lesson('fu-rec', 'Recursión y programación dinámica', `
-      Una función **recursiva** se llama a sí misma con un problema más pequeño. Necesita:
-
-      1. **Caso base**: cuándo parar.
-      2. **Paso recursivo**: reducir el problema.
-
-      \`\`\`
-      def factorial(n):
-          if n <= 1:           # caso base
-              return 1
-          return n * factorial(n - 1)
-      \`\`\`
-
-      Si los subproblemas **se repiten** (Fibonacci), la recursión ingenua es exponencial. La **programación dinámica** guarda resultados:
-
-      - **Memoización** (arriba-abajo): recursión + caché (\`@lru_cache\`).
-      - **Tabulación** (abajo-arriba): llenar una tabla iterativamente.
-
-      \`\`\`
-      from functools import lru_cache
-      @lru_cache(maxsize=None)
-      def fib(n): return n if n < 2 else fib(n-1) + fib(n-2)     # de O(2ⁿ) a O(n)
-      \`\`\`
-    `, [
+    lesson('fu-rec', 'Recursión y programación dinámica', '', [
       py(predict(`def suma(n):
     if n == 0:
         return 0
@@ -508,24 +309,7 @@ print(caminos(3, 3), caminos(10, 10))`, '6 48620', 'Cada celda se alcanza desde 
   ]),
 
   unit('fu4', 'El oficio', 'avanzado', 'Código limpio, pruebas, depuración, diseño orientado a objetos y patrones.', [
-    lesson('fu-clean', 'Código limpio', `
-      El código se **lee** muchísimas más veces de las que se escribe.
-
-      - **Nombres que revelan intención**: \`dias_hasta_caducidad\`, no \`d\`.
-      - **Funciones pequeñas con una sola responsabilidad**; pocos parámetros.
-      - **Evita la duplicación** (DRY), pero no abstraigas demasiado pronto (YAGNI).
-      - **Sin números mágicos**: \`IVA = 0.21\`.
-      - **Comentarios**: explican el *porqué*, no el *qué*. Si necesitas explicar el qué, renombra.
-      - **Retornos tempranos** en lugar de anidar \`if\`.
-      - **KISS**: la solución más simple que funcione.
-
-      \`\`\`
-      # Antes                      # Después
-      if user:                     if not user: return
-          if user.active:          if not user.active: return
-              enviar(user)         enviar(user)
-      \`\`\`
-    `, [
+    lesson('fu-clean', 'Código limpio', '', [
       mc('¿Qué nombre es mejor para una función que calcula el precio con IVA?', ['`precio_con_iva`', '`calc`', '`f1`', '`hazlo`'], 'El nombre dice qué hace y qué devuelve.'),
       py(bug(`def procesar(x):
     return x * 1.21 + 3.5`, 2, 'Números mágicos: ¿qué son 1.21 y 3.5? Extráelos a constantes con nombre (`IVA`, `GASTOS_ENVIO`).')),
@@ -547,18 +331,7 @@ print(clasificar(-2), clasificar(0), clasificar(9))`, 'negativo cero positivo', 
       tf('Una función de 200 líneas con 8 parámetros es señal de que hace demasiadas cosas.', true, 'Divídela en piezas pequeñas con nombres que cuenten la historia.'),
     ]),
 
-    lesson('fu-test', 'Testing', `
-      Las pruebas automáticas te dejan **cambiar código sin miedo**.
-
-      **Pirámide de tests**: muchos **unitarios** (rápidos, aislados), algunos de **integración** (varias piezas, p. ej. con la base de datos) y pocos **end-to-end** (flujo completo, lentos y frágiles).
-
-      Un buen test es **FIRST**: Fast, Independent, Repeatable, Self-validating, Timely. Sigue el patrón **Arrange–Act–Assert**.
-
-      - **Mock / stub / fake**: sustituyen dependencias externas (red, reloj, BD).
-      - **TDD**: escribir primero un test que falla (rojo), hacerlo pasar (verde) y refactorizar.
-      - **Cobertura**: % de código ejecutado por los tests. Una cobertura alta **no garantiza** buenos tests.
-      - Prueba **casos límite**: vacío, un elemento, negativos, nulos, muy grande.
-    `, [
+    lesson('fu-test', 'Testing', '', [
       order('Ordena el ciclo de TDD', ['Escribir un test que falla (rojo)', 'Escribir el código mínimo para que pase (verde)', 'Refactorizar manteniendo los tests en verde']),
       mc('¿Qué tipo de test debería haber en mayor cantidad?', ['Unitarios', 'End-to-end', 'Manuales', 'De carga'], 'Son rápidos, baratos y localizan bien el fallo.'),
       mc('Tu función llama a una API de pago. ¿Cómo la pruebas de forma unitaria?', ['Sustituyendo el cliente de la API por un doble (mock/fake)', 'Haciendo pagos reales en cada test', 'No probándola', 'Esperando a producción'], 'Un test unitario debe ser determinista y sin efectos externos.'),
@@ -575,19 +348,7 @@ print(clasificar(-2), clasificar(0), clasificar(9))`, 'negativo cero positivo', 
       ]),
     ]),
 
-    lesson('fu-debug', 'Depuración', `
-      Depurar es **ciencia**, no suerte:
-
-      1. **Reproduce** el fallo de forma fiable (y escríbelo como test).
-      2. **Aísla**: reduce el caso hasta lo mínimo que falla.
-      3. **Formula una hipótesis** y compruébala (no cambies cosas al azar).
-      4. **Corrige la causa raíz**, no el síntoma.
-      5. **Añade un test** para que no vuelva.
-
-      Herramientas: **lectura del *stack trace*** (empieza por el final: ahí está el error; busca la primera línea de *tu* código), **logs** con niveles (DEBUG, INFO, WARNING, ERROR), **depurador** con puntos de interrupción (\`breakpoint()\` en Python), **\`git bisect\`** para localizar el commit culpable y el método del **patito de goma**: explicar el problema en voz alta.
-
-      > Si un bug «desaparece» cuando añades un \`print\`, sospecha de concurrencia o de orden de ejecución.
-    `, [
+    lesson('fu-debug', 'Depuración', '', [
       order('Ordena los pasos de una depuración sistemática', ['Reproducir el fallo de forma fiable', 'Aislar el caso mínimo que falla', 'Formular y comprobar una hipótesis', 'Corregir la causa raíz', 'Añadir un test de regresión']),
       mc('Ante un *stack trace* largo, ¿por dónde empiezas a leer?', ['Por el final: el error y la última llamada, buscando la primera línea de tu código', 'Por el principio', 'Por la línea más larga', 'Por la primera librería'], 'En Python, el error está en la última línea; en Java, arriba.'),
       py(bug(`def media(nums):
@@ -602,22 +363,7 @@ print(media([]))`, 5, 'Con una lista vacía, `len(nums)` es 0: ZeroDivisionError
       tf('Cuando arreglas un bug, basta con corregir el síntoma visible.', false, 'Corrige la causa raíz y añade un test, o el bug reaparecerá con otro aspecto.'),
     ]),
 
-    lesson('fu-oop', 'POO y SOLID', `
-      **Programación orientada a objetos**: modelar con objetos que combinan datos y comportamiento.
-
-      - **Encapsulación**: ocultar el estado interno y exponer una interfaz.
-      - **Abstracción**: mostrar solo lo esencial.
-      - **Herencia**: reutilizar y especializar. *Prefiere composición a herencia*.
-      - **Polimorfismo**: el mismo mensaje, distintas respuestas según el objeto.
-
-      **SOLID**:
-
-      - **S** — Responsabilidad única: una clase, un motivo para cambiar.
-      - **O** — Abierto/cerrado: abierto a extensión, cerrado a modificación.
-      - **L** — Sustitución de Liskov: una subclase debe poder usarse donde se espera la base.
-      - **I** — Segregación de interfaces: interfaces pequeñas y específicas.
-      - **D** — Inversión de dependencias: depende de abstracciones, no de implementaciones concretas.
-    `, [
+    lesson('fu-oop', 'POO y SOLID', '', [
       match('Empareja cada letra de SOLID con su principio', [
         ['S', 'Una clase, una responsabilidad'],
         ['O', 'Extender sin modificar el código existente'],
@@ -646,20 +392,7 @@ for n in [Email(), SMS()]:
       tf('«Depender de abstracciones» permite cambiar la implementación (p. ej. de PostgreSQL a otra BD) sin tocar la lógica de negocio.', true, 'Es el principio de inversión de dependencias.'),
     ]),
 
-    lesson('fu-pat', 'Patrones de diseño', `
-      Un **patrón** es una solución probada a un problema recurrente de diseño. Los más usados:
-
-      - **Strategy**: intercambiar algoritmos en tiempo de ejecución (p. ej. métodos de pago).
-      - **Observer**: un objeto notifica a sus suscriptores cuando cambia (eventos).
-      - **Factory**: centraliza la creación de objetos.
-      - **Decorator**: añade comportamiento envolviendo un objeto (como los decoradores de Python).
-      - **Adapter**: hace compatible una interfaz con otra.
-      - **Singleton**: una única instancia global (¡úsalo con moderación!).
-      - **Repository**: oculta el acceso a datos tras una interfaz.
-      - **Dependency Injection**: recibir las dependencias desde fuera en vez de crearlas dentro.
-
-      > No uses patrones por usarlos: aparecen cuando el problema los pide.
-    `, [
+    lesson('fu-pat', 'Patrones de diseño', '', [
       match('Empareja cada patrón con el problema que resuelve', [
         ['Strategy', 'Elegir entre varios algoritmos intercambiables'],
         ['Observer', 'Avisar a varios objetos cuando algo cambia'],
@@ -696,26 +429,7 @@ print(Servicio(RepoFalso()).nombre(1))`, 'ADA', 'Inyección de dependencias: en 
   ]),
 
   unit('fu5', 'Backend del día a día', 'experto', 'HTTP, bases de datos, seguridad, concurrencia, contenedores y CI/CD: el kit de un desarrollador profesional.', [
-    lesson('fu-http', 'HTTP y APIs REST', `
-      **HTTP** es el protocolo de la web: petición → respuesta, sin estado.
-
-      \`\`\`http
-      GET /api/usuarios/42 HTTP/1.1
-      Host: ejemplo.com
-      Authorization: Bearer <token>
-      Accept: application/json
-
-      HTTP/1.1 200 OK
-      Content-Type: application/json
-      {"id": 42, "nombre": "Ada"}
-      \`\`\`
-
-      **Métodos**: \`GET\` (leer, **idempotente**), \`POST\` (crear), \`PUT\` (reemplazar), \`PATCH\` (modificar), \`DELETE\`.
-
-      **Códigos**: 2xx éxito (200, 201, 204) · 3xx redirección (301, 304) · 4xx error del cliente (400, 401, 403, 404, 409, 422, 429) · 5xx error del servidor (500, 502, 503).
-
-      **REST**: recursos con URLs en plural (\`/usuarios/42/pedidos\`), verbos HTTP para las acciones, JSON, paginación (\`?page=2&limit=20\`) y versionado (\`/v1\`).
-    `, [
+    lesson('fu-http', 'HTTP y APIs REST', '', [
       mc('Creas un usuario con `POST /usuarios` y todo va bien. ¿Qué código devuelves?', ['201 Created', '200 OK', '204 No Content', '302 Found'], '201 indica que se creó un recurso (idealmente con la cabecera `Location`).'),
       mc('Un cliente envía un token válido pero no tiene permiso para ese recurso. ¿Código?', ['403 Forbidden', '401 Unauthorized', '404 Not Found', '400 Bad Request'], '401: no sabemos quién eres. 403: sabemos quién eres, pero no puedes.'),
       match('Empareja cada método con su semántica', [
@@ -729,33 +443,7 @@ print(Servicio(RepoFalso()).nombre(1))`, 'ADA', 'Inyección de dependencias: en 
       ask('¿Qué código HTTP devuelve un servidor cuando un cliente supera el límite de peticiones (rate limit)?', ['429'], '429 Too Many Requests; suele acompañarse de `Retry-After`.'),
     ]),
 
-    lesson('fu-sql', 'SQL esencial', `
-      Una **base de datos relacional** guarda datos en **tablas** (filas y columnas) con relaciones entre ellas.
-
-      \`\`\`sql
-      CREATE TABLE usuarios (
-        id    INTEGER PRIMARY KEY,
-        nombre TEXT NOT NULL,
-        email  TEXT UNIQUE,
-        edad   INTEGER
-      );
-
-      INSERT INTO usuarios (nombre, email, edad) VALUES ('Ada', 'ada@x.dev', 36);
-
-      SELECT nombre, edad FROM usuarios
-      WHERE edad >= 18 AND nombre LIKE 'A%'
-      ORDER BY edad DESC
-      LIMIT 10;
-
-      UPDATE usuarios SET edad = 37 WHERE id = 1;
-      DELETE FROM usuarios WHERE id = 1;       -- ¡cuidado sin WHERE!
-
-      SELECT COUNT(*), AVG(edad) FROM usuarios;
-      SELECT pais, COUNT(*) FROM usuarios GROUP BY pais HAVING COUNT(*) > 5;
-      \`\`\`
-
-      \`WHERE\` filtra filas **antes** de agrupar; \`HAVING\` filtra **grupos**. \`NULL\` no es igual a nada: usa \`IS NULL\`.
-    `, [
+    lesson('fu-sql', 'SQL esencial', '', [
       sql(ask('Escribe la cláusula que filtra las filas con edad mayor o igual que 18: `SELECT * FROM usuarios ___ edad >= 18`.', ['WHERE'], '`WHERE` filtra filas.')),
       sql(mc('¿Qué hace `DELETE FROM usuarios;` sin `WHERE`?', ['Borra TODAS las filas de la tabla', 'No hace nada', 'Borra la tabla', 'Da un error'], 'Es uno de los errores más caros: usa siempre `WHERE` y prueba antes con un `SELECT`.')),
       sql(mc('¿Cuál es la diferencia entre `WHERE` y `HAVING`?', ['`WHERE` filtra filas antes de agrupar; `HAVING` filtra los grupos', 'Ninguna', '`HAVING` filtra antes que `WHERE`', '`WHERE` solo funciona con números'], '`HAVING COUNT(*) > 5` solo tiene sentido tras un `GROUP BY`.')),
@@ -771,34 +459,7 @@ FROM usuarios
 GROUP BY pais;`, ['COUNT'], undefined, undefined, 'Completa la consulta que cuenta usuarios por país')),
     ]),
 
-    lesson('fu-sql2', 'Joins, índices y transacciones', `
-      **JOIN** combina tablas relacionadas por una **clave foránea**:
-
-      \`\`\`sql
-      SELECT u.nombre, p.total
-      FROM usuarios u
-      INNER JOIN pedidos p ON p.usuario_id = u.id;     -- solo coincidencias
-      -- LEFT JOIN: todos los usuarios, aunque no tengan pedidos (columnas NULL)
-      \`\`\`
-
-      **Índices**: estructuras (típicamente B-tree) que aceleran las búsquedas de O(n) a O(log n) a costa de espacio y escrituras más lentas.
-
-      \`\`\`sql
-      CREATE INDEX idx_pedidos_usuario ON pedidos(usuario_id);
-      EXPLAIN ANALYZE SELECT ...;     -- muestra el plan de ejecución
-      \`\`\`
-
-      **Transacciones** agrupan operaciones de forma **ACID**: *Atómicas* (todo o nada), *Consistentes*, *Aisladas* y *Duraderas*.
-
-      \`\`\`sql
-      BEGIN;
-      UPDATE cuentas SET saldo = saldo - 100 WHERE id = 1;
-      UPDATE cuentas SET saldo = saldo + 100 WHERE id = 2;
-      COMMIT;          -- o ROLLBACK si algo falla
-      \`\`\`
-
-      **Problema N+1**: una consulta por cada fila de una lista. Resuélvelo con un JOIN o cargando en bloque.
-    `, [
+    lesson('fu-sql2', 'Joins, índices y transacciones', '', [
       sql(mc('Quieres listar todos los usuarios, tengan o no pedidos. ¿Qué JOIN usas?', ['`LEFT JOIN`', '`INNER JOIN`', '`CROSS JOIN` únicamente', '`UNION`'], '`INNER JOIN` descartaría a los usuarios sin pedidos.')),
       mc('¿Qué garantiza la **A** de ACID (atomicidad)?', ['Que la transacción se aplica entera o no se aplica nada', 'Que los datos están cifrados', 'Que las consultas son rápidas', 'Que dos usuarios no pueden leer a la vez'], 'En una transferencia bancaria, o se hacen los dos movimientos o ninguno.'),
       mc('Una consulta con `WHERE email = ...` es lenta en una tabla de 50 millones de filas. ¿Qué haces?', ['Crear un índice sobre `email`', 'Añadir más columnas', 'Quitar el `WHERE`', 'Reiniciar la base de datos'], 'El índice permite localizar la fila sin recorrer toda la tabla.'),
@@ -807,21 +468,7 @@ GROUP BY pais;`, ['COUNT'], undefined, undefined, 'Completa la consulta que cuen
       order('Ordena una transferencia bancaria segura', ['`BEGIN`', 'Restar 100 de la cuenta origen', 'Sumar 100 a la cuenta destino', '`COMMIT` (o `ROLLBACK` si algo falló)']),
     ]),
 
-    lesson('fu-sec', 'Autenticación y seguridad', `
-      - **Autenticación** (*quién eres*) vs. **autorización** (*qué puedes hacer*).
-      - **Contraseñas**: nunca en claro. Guarda un **hash lento con sal** (bcrypt, scrypt, Argon2). Un hash rápido (MD5, SHA-1) no sirve para contraseñas.
-      - **Sesiones** (cookie con un ID en el servidor) vs. **tokens JWT** (firmados, sin estado, con caducidad).
-      - **OAuth 2.0 / OpenID Connect**: «Iniciar sesión con Google» sin compartir la contraseña.
-      - **HTTPS** siempre (TLS cifra el tráfico).
-
-      **Vulnerabilidades clásicas (OWASP Top 10)**:
-
-      - **Inyección SQL**: usa **consultas parametrizadas**, nunca concatenes entrada del usuario.
-      - **XSS**: escapa/sanitiza lo que muestras en HTML.
-      - **CSRF**: tokens anti-CSRF y cookies \`SameSite\`.
-      - **Control de acceso roto**: comprueba permisos en el servidor, siempre.
-      - **Secretos expuestos**: variables de entorno y gestores de secretos, nunca en git.
-    `, [
+    lesson('fu-sec', 'Autenticación y seguridad', '', [
       mc('¿Cómo guardas la contraseña de un usuario?', ['Hash lento con sal (bcrypt/Argon2)', 'En texto plano', 'Cifrada con una clave simétrica reversible', 'Hash MD5'], 'Si la base de datos se filtra, el hash lento con sal hace inviable recuperar las contraseñas.'),
       py(bug(`def buscar(cursor, nombre):
     cursor.execute("SELECT * FROM usuarios WHERE nombre = '" + nombre + "'")
@@ -837,16 +484,7 @@ GROUP BY pais;`, ['COUNT'], undefined, undefined, 'Completa la consulta que cuen
       tf('Basta con ocultar un botón de «Eliminar» en la interfaz para que un usuario no autorizado no pueda borrar datos.', false, 'La comprobación de permisos debe hacerse siempre en el servidor: la interfaz se puede saltar.'),
     ]),
 
-    lesson('fu-conc', 'Concurrencia y sistemas en ejecución', `
-      - **Concurrencia**: gestionar varias tareas que progresan a la vez (solapadas). **Paralelismo**: ejecutarlas literalmente a la vez en varios núcleos.
-      - **Condición de carrera**: el resultado depende del orden de ejecución de hilos sin sincronizar.
-      - **Exclusión mutua** (mutex): solo un hilo en la sección crítica.
-      - **Deadlock**: ciclo de espera entre candados. Se evita con un **orden fijo** de adquisición.
-      - **E/S bloqueante vs. asíncrona**: mientras esperas la red, no gastes un hilo entero.
-      - **Colas de mensajes** (RabbitMQ, SQS, Kafka): desacoplan productores y consumidores y absorben picos de carga.
-      - **Idempotencia**: una operación repetible sin efectos duplicados, imprescindible con reintentos.
-      - **Timeouts y reintentos con *backoff* exponencial** en toda llamada de red.
-    `, [
+    lesson('fu-conc', 'Concurrencia y sistemas en ejecución', '', [
       py(predict(`import threading
 
 total = 0
@@ -874,31 +512,7 @@ print(total)`, '2000', 'El candado protege `total += 1`, que no es atómico.')),
       tf('Concurrencia y paralelismo son exactamente lo mismo.', false, 'Concurrencia es estructura (varias tareas en progreso); paralelismo es ejecución simultánea en varios núcleos.'),
     ]),
 
-    lesson('fu-ops', 'Docker y CI/CD', `
-      **Docker** empaqueta una aplicación con sus dependencias en una **imagen** que se ejecuta idéntica en cualquier sitio; un **contenedor** es una instancia en ejecución, aislada y ligera.
-
-      \`\`\`dockerfile
-      FROM python:3.12-slim
-      WORKDIR /app
-      COPY requirements.txt .
-      RUN pip install -r requirements.txt
-      COPY . .
-      CMD ["python", "main.py"]
-      \`\`\`
-
-      \`\`\`bash
-      docker build -t miapp .
-      docker run -p 8080:80 miapp
-      docker compose up         # varios servicios (app + base de datos)
-      \`\`\`
-
-      **CI/CD**: en cada push, un pipeline automático **construye, prueba y despliega**.
-
-      - **CI** (Integración Continua): compilar + tests + linters en cada cambio.
-      - **CD** (Entrega/Despliegue Continuo): publicar a producción de forma automatizada.
-      - Estrategias de despliegue: **blue/green**, **canary**, **rolling**, con *rollback* rápido.
-      - **Infraestructura como código** (Terraform) y **Kubernetes** para orquestar contenedores.
-    `, [
+    lesson('fu-ops', 'Docker y CI/CD', '', [
       mc('¿Qué diferencia hay entre una imagen y un contenedor de Docker?', ['La imagen es la plantilla; el contenedor es una instancia en ejecución', 'Son lo mismo', 'El contenedor es la plantilla', 'La imagen solo existe en producción'], 'De una imagen se pueden lanzar muchos contenedores.'),
       order('Ordena un pipeline de CI/CD típico', ['Push del código al repositorio', 'Construir y ejecutar tests y linters', 'Construir la imagen y publicarla en un registro', 'Desplegar en un entorno de pruebas / producción']),
       mc('En un Dockerfile, ¿por qué se copia `requirements.txt` e instala dependencias antes de copiar el resto del código?', ['Para aprovechar la caché de capas: las dependencias solo se reinstalan si cambian', 'Porque Docker lo exige', 'Para que la imagen sea más pequeña siempre', 'Para evitar errores de sintaxis'], 'Cada instrucción es una capa en caché; el código cambia mucho más que las dependencias.'),
@@ -911,28 +525,7 @@ print(total)`, '2000', 'El candado protege `total += 1`, que no es atómico.')),
       tf('Un pipeline de CI en rojo no debería impedir fusionar el PR.', false, 'La rama principal debe mantenerse siempre desplegable: el CI en rojo bloquea la fusión.'),
     ]),
 
-    lesson('fu-regex', 'Expresiones regulares', `
-      Una **regex** describe patrones de texto. Imprescindible para validar, buscar y extraer.
-
-      | Patrón | Significado |
-      |---|---|
-      | \`.\` | cualquier carácter |
-      | \`\\d\` \`\\w\` \`\\s\` | dígito, letra/número/_, espacio |
-      | \`[abc]\` \`[a-z]\` \`[^0-9]\` | clase de caracteres / negada |
-      | \`* + ?\` | 0 o más, 1 o más, 0 o 1 |
-      | \`{3}\` \`{2,4}\` | repeticiones exactas / rango |
-      | \`^\` \`$\` | inicio / fin |
-      | \`( )\` y \`a\\|b\` | grupo / alternativa |
-
-      \`\`\`
-      import re
-      re.findall(r"\\d+", "tengo 3 gatos y 12 perros")        # ['3', '12']
-      re.match(r"^[\\w.]+@[\\w.]+\\.\\w+$", "ada@x.dev")          # válido
-      re.sub(r"\\s+", " ", "a   b    c")                       # 'a b c'
-      \`\`\`
-
-      > Las regex pueden volverse ilegibles y, mal escritas, provocar *backtracking catastrófico* (ReDoS). Pruébalas con casos reales.
-    `, [
+    lesson('fu-regex', 'Expresiones regulares', '', [
       py(predict(`import re
 
 print(re.findall(r"\\d+", "tengo 3 gatos y 12 perros"))`, "['3', '12']")),
@@ -964,4 +557,4 @@ print(bool(re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", "2026-01-15")), bool(re.fullmat
             return re.findall(r"#(\\w+)", texto)`, [['extraer_hashtags("hoy #python y #Go2")', '["python", "Go2"]'], ['extraer_hashtags("sin etiquetas")', '[]']]),
     ]),
   ]),
-])
+]), theory)

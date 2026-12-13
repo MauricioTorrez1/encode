@@ -112,3 +112,21 @@ export function track(id: string, lang: Lang | undefined, units: UnitDraft[]): T
     })),
   }
 }
+
+/**
+ * Sustituye la teoría de las lecciones por la de un archivo Markdown con secciones `=== id-de-lección ===`.
+ * Así la teoría larga se escribe como Markdown normal, sin escapar comillas invertidas.
+ */
+export function withTheory(t: Track, md: string): Track {
+  const sections = new Map<string, string>()
+  const parts = md.split(/^=== ([\w-]+) ===\s*$/m)
+  for (let i = 1; i < parts.length; i += 2) sections.set(parts[i], parts[i + 1].trim())
+  for (const id of sections.keys()) {
+    if (!t.units.some((u) => u.lessons.some((l) => l.id === id))) throw new Error(`Teoría para una lección inexistente: ${id}`)
+  }
+  for (const u of t.units) for (const l of u.lessons) {
+    const th = sections.get(l.id)
+    if (th) l.theory = th
+  }
+  return t
+}
